@@ -23,34 +23,85 @@
       },
       "6": {
         "type": "challenge",
-        "content": "Priprav si svoj obľúbený teplý nápoj, pusti si príjemnú pesničku a venuj chvíľku len sebe."
+        "content": "Dnes má Ninka malú mikulášsku misiu: urob niekomu nečakanú radosť. Stačí milá správa, úsmev alebo kúsok čokolády. A potom nezabudni na jednu sladkú maličkosť aj pre seba. Aj do tvojich čižmičiek predsa niečo patrí."
       },
       "7": {
         "type": "riddle",
-        "content": "Čo má ciferník a dve ručičky, ale nemá ruky ani nohy?",
-        "answer": "Hodiny!"
+        "content": "Na stole si tíško sedím,\nštyri svetielka si strážim.\nKaždú nedeľu viac žiarim,\nk Vianociam ti cestu spravím.\nČo som?",
+        "answer": "Adventný veniec. Každú adventnú nedeľu na ňom pribudne jedna zapálená sviečka."
       },
       "8": {
         "type": "coupon",
-        "content": "Tento malý kupón platí na spoločný útulný filmový večer.",
+        "content": "Ninka dnes získava kupón na spoločný filmový večer. Film vyberáš ty, deka a niečo dobré nesmú chýbať. Ulož si ho a dohodneme si večer, keď sa nikam neponáhľame.",
         "image": "/images/cozy-evening-badge.svg"
       },
       "9": {
         "type": "joke",
-        "content": "Čo zostane zo snehuliaka v lete?",
-        "punchline": "Mláka!"
+        "content": "Prečo si snehuliak nikdy neberie do Bruselu kufor?",
+        "punchline": "Lebo cestuje naľahko. Má len mrkvu, šál a trochu obavy z odmäku."
       },
       "10": {
         "type": "link",
-        "content": "https://www.example.com"
+        "content": "https://sk.wikipedia.org/wiki/Advent"
       },
       "11": {
         "type": "quote",
-        "content": "Vianočná radosť je ešte krajšia, keď sa o ňu delíme."
+        "content": "Aj keď je december uponáhľaný, nemusíš s ním pretekať. Niekedy je najkrajšou prípravou na Vianoce chvíľka, v ktorej len pokojne si."
       },
       "12": {
         "type": "sudoku",
-        "content": "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        "content": "003020600900305001001806400008102900700000008006708200002609500800203009005010300"
+      },
+      "13": {
+        "type": "poem",
+        "content": "Za oknom sa mesto tíši,\nvečer kreslí tiene v skrýši.\nNinka hrnček v dlaniach hreje,\nmalé svetlo sa jej smeje.\nNech je dnes aj v srdci tíško,\nVianoce sú zase blízko."
+      },
+      "14": {
+        "type": "fact",
+        "content": "Snehová vločka sa začína tvoriť okolo drobnej čiastočky v oblaku. Molekuly vody sa pri mrznutí usporadúvajú do šesťuholníkovej štruktúry, preto má veľa snehových kryštálikov šesť ramien. Ich tvar potom mení teplota a vlhkosť. Aj taká drobnosť si teda nesie príbeh celej svojej cesty."
+      },
+      "15": {
+        "type": "challenge",
+        "content": "Dnešná bruselská výprava má jedinú úlohu: všimnúť si tri malé pekné veci. Svetielka v okne, vôňu z pekárne alebo niekoho úsmev. Jednu si odfoť alebo zapíš, nech ti z dneška zostane malý kúsok radosti."
+      },
+      "16": {
+        "type": "riddle",
+        "content": "Nemám nohy, predsa letím,\nna rukáve chvíľku svietim.\nStačí teplá dlaň a zrazu\nniet ma ani na obrázku.\nČo som?",
+        "answer": "Snehová vločka. Ak sa nejaká objaví aj v Bruseli, skús ju na chvíľku zachytiť pohľadom."
+      },
+      "17": {
+        "type": "quote",
+        "content": "Domov nemusí byť vždy miesto na mape. Niekedy je to hlas, pri ktorom si vydýchneš, a človek, pri ktorom môžeš byť celkom sama sebou."
+      },
+      "18": {
+        "type": "joke",
+        "content": "Čo povie vianočná oblátka, keď jej niekto ponúkne ďalší med?",
+        "punchline": "Tak toto je na mňa už príliš sladké. Ale dobre, ešte kvapku."
+      },
+      "19": {
+        "type": "challenge",
+        "content": "Dnes si dopraj adventnú prestávku bez výčitiek. Priprav si čaj alebo kakao, zabaľ sa do deky a na desať minút odlož mobil. Nič nemusíš stihnúť, nič nemusíš vymyslieť. Len nech je ti chvíľku dobre."
+      },
+      "20": {
+        "type": "poem",
+        "content": "Štyri sviečky tíško hrejú,\nmalé plamienky sa smejú.\nKaždá stráži kúsok priania,\npokojného očakávania.\nNech ich svetlo Ninku hladí,\nnech jej žiadny zhon nevadí."
+      },
+      "21": {
+        "type": "fact",
+        "content": "Okolo 21. decembra nastáva na severnej pologuli zimný slnovrat, keď máme najkratší deň v roku. Potom začne denného svetla pomaly pribúdať. Aj keď si to spočiatku takmer nevšimneme, svetlejšie dni už budú na ceste."
+      },
+      "22": {
+        "type": "riddle",
+        "content": "Som zabalený, no nie je mi zima.\nNiekedy ma prezradí mašľa jediná.\nNemusím byť veľký, aby radosť bola,\nnajviac poteším, keď je vo mne pozornosť schovaná.\nČo som?",
+        "answer": "Darček. A občas ním môže byť aj čas, objatie alebo pár úprimných slov."
+      },
+      "23": {
+        "type": "challenge",
+        "content": "Už len jedno vyspatie. Dnes pošli niekomu, na kom ti záleží, jednu konkrétnu vec, za ktorú si mu vďačná. Nemusí to byť veľký prejav. Stačí veta, ktorú by bolo škoda nechať si pre seba."
+      },
+      "24": {
+        "type": "poem",
+        "content": "Posledné sa dvierka otvárajú,\nsvetielka sa v očiach ligotajú.\nNinka, nech ťa pokoj objíme,\nvšetko ťažké nech dnes odplynie.\nJežiško nech radosť k tebe nesie,\nnech ti láska v srdci ticho plesá.\nNech je večer plný svetla, smiechu,\nnech máš blízko lásku aj útechu.\nKrásne Vianoce."
       }
     }
   ]

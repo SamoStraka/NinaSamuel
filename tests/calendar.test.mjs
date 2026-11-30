@@ -284,16 +284,26 @@ test('new surprise types render accessible controls and errors for invalid data'
   assert.ok(!riddle.includes('lucide-lightbulb'))
 })
 
-test('sample calendar includes usable local audio and a downloadable badge', async () => {
+test('calendar fills all 24 days with every supported type and usable local assets', async () => {
   const sample = JSON.parse(await readFile(new URL('../public/advent-calendar.json', import.meta.url), 'utf8'))
   const parsed = advent.parseAdventContent(sample)
-  assert.deepEqual([5, 6, 7, 8, 9, 10].map((day) => parsed[day].type), ['audio', 'challenge', 'riddle', 'coupon', 'joke', 'fact'])
-  assert.deepEqual(parsed[11], {
-    type: 'quote',
-    content: 'Vianočná radosť je ešte krajšia, keď sa o ňu delíme.',
-    author: null,
-  })
-  assert.equal(parsed[12].type, 'sudoku')
+  assert.deepEqual(Object.keys(parsed).map(Number), Array.from({ length: 24 }, (_, index) => index + 1))
+  assert.deepEqual(new Set(Object.values(parsed).map((entry) => entry.type)),
+    new Set(['poem', 'fact', 'sudoku', 'image', 'audio', 'challenge', 'riddle', 'coupon', 'joke', 'link', 'quote']))
+  for (const entry of Object.values(parsed)) {
+    assert.ok(entry.content.trim())
+    if (entry.type === 'sudoku') assert.ok(sudoku.parseSudokuPuzzle(entry.content))
+    if (entry.type === 'riddle') assert.ok(entry.answer?.trim())
+    if (entry.type === 'joke') assert.ok(entry.punchline?.trim())
+    if (entry.type === 'link') {
+      assert.ok(scratch.safeHttpUrl(entry.content))
+      assert.ok(!entry.content.includes('example.com'))
+    }
+    if (entry.type === 'image') {
+      assert.ok(advent.safeLocalMediaUrl(entry.content))
+      assert.ok((await readFile(new URL(`../public${entry.content}`, import.meta.url))).length > 0)
+    }
+  }
   const audio = await readFile(new URL(`../public${parsed[5].content}`, import.meta.url))
   assert.equal(audio.toString('ascii', 0, 4), 'RIFF')
   assert.equal(audio.toString('ascii', 8, 12), 'WAVE')

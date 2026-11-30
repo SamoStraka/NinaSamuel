@@ -56,7 +56,9 @@ images or audio must use HTTP or HTTPS. Audio formats depend on browser
 support; MP3, M4A, and WAV are common choices. The sample audio and badge
 can be replaced with your own files. Days without content show a placeholder.
 
-The examples for the new types are on days 5–12; open earlier days first.
+The bundled calendar fills all 24 days with Slovak Advent surprises and uses
+every supported type. Days 1 and 2 introduce the tone; the remaining days mix
+poems, facts, puzzles, small challenges, and gifts.
 
 ## Build and run with Docker
 
