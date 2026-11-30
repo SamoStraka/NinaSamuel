@@ -12,13 +12,17 @@ let AdventPage
 let AdventEntryView
 let AdventDialog
 let stickers
+let sudoku
+let SudokuGame
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
   scratch = await server.ssrLoadModule('/src/lib/scratch.ts')
   advent = await server.ssrLoadModule('/src/lib/advent.ts')
   stickers = await server.ssrLoadModule('/src/lib/stickers.ts')
+  sudoku = await server.ssrLoadModule('/src/lib/sudoku.ts')
   ;({ default: AdventPage, AdventEntryView, AdventDialog } = await server.ssrLoadModule('/src/pages/AdventPage.tsx'))
+  ;({ default: SudokuGame } = await server.ssrLoadModule('/src/components/SudokuGame.tsx'))
 })
 
 after(async () => {
@@ -165,6 +169,7 @@ test('new surprise types retain their content and type-specific fields', () => {
     14: { type: 'fact', content: '  ' },
     15: { type: 'quote', content: 'A little kindness goes a long way.', author: 'Unknown' },
     16: { type: 'quote', content: 'A quote without attribution.' },
+    17: { type: 'sudoku', content: '530070000600195000098000060800060003400803001700020006060000280000419005000080079' },
   } })
   assert.deepEqual(parsed[5], { type: 'audio', content: '/audio/message.wav' })
   assert.deepEqual(parsed[6], { type: 'challenge', content: 'Make hot chocolate.' })
@@ -178,6 +183,30 @@ test('new surprise types retain their content and type-specific fields', () => {
   assert.equal(parsed[14], undefined)
   assert.deepEqual(parsed[15], { type: 'quote', content: 'A little kindness goes a long way.', author: 'Unknown' })
   assert.deepEqual(parsed[16], { type: 'quote', content: 'A quote without attribution.', author: null })
+  assert.deepEqual(parsed[17], { type: 'sudoku', content: '530070000600195000098000060800060003400803001700020006060000280000419005000080079' })
+})
+
+test('sudoku puzzles require 81 valid cells and no conflicting clues', () => {
+  const puzzle = '530070000600195000098000060800060003400803001700020006060000280000419005000080079'
+  assert.equal(sudoku.parseSudokuPuzzle(puzzle).length, 81)
+  assert.equal(sudoku.parseSudokuPuzzle(puzzle.slice(1)), null)
+  assert.equal(sudoku.parseSudokuPuzzle(`${puzzle.slice(0, 80)}x`), null)
+  assert.equal(sudoku.parseSudokuPuzzle(`${puzzle.slice(0, 1)}5${puzzle.slice(2)}`), null)
+  assert.equal(sudoku.parseSudokuPuzzle(`${puzzle.slice(0, 1)}\n${puzzle.slice(1)}`).length, 81)
+  const solution = '534678912672195348198342567859761423426853791713924856961537284287419635345286179'
+  assert.equal(sudoku.isSudokuSolved([...solution].map(Number)), true)
+  assert.equal(sudoku.isSudokuSolved([...solution.slice(0, 80) + '0'].map(Number)), false)
+  assert.ok(sudoku.getSudokuConflicts([...solution.slice(0, 1) + '5' + solution.slice(2)].map(Number)).size > 0)
+})
+
+test('sudoku entries render an accessible interactive board and reject malformed puzzles', () => {
+  const puzzle = '530070000600195000098000060800060003400803001700020006060000280000419005000080079'
+  const html = renderToString(createElement(SudokuGame, { puzzle }))
+  assert.ok(html.includes('Vianočné sudoku'))
+  assert.ok(html.includes('Hracia plocha sudoku'))
+  assert.equal((html.match(/class="sudoku-cell/g) ?? []).length, 81)
+  assert.ok(html.includes('Skontrolovať riešenie'))
+  assert.ok(renderToString(createElement(SudokuGame, { puzzle: 'invalid' })).includes('role="alert"'))
 })
 
 test('new surprise types render accessible controls and errors for invalid data', () => {
@@ -222,6 +251,7 @@ test('sample calendar includes usable local audio and a downloadable badge', asy
     content: 'Vianočná radosť je ešte krajšia, keď sa o ňu delíme.',
     author: null,
   })
+  assert.equal(parsed[12].type, 'sudoku')
   const audio = await readFile(new URL(`../public${parsed[5].content}`, import.meta.url))
   assert.equal(audio.toString('ascii', 0, 4), 'RIFF')
   assert.equal(audio.toString('ascii', 8, 12), 'WAVE')
@@ -241,6 +271,7 @@ test('each surprise type has its own presentation', () => {
     [{ type: 'joke', content: 'Joke', punchline: 'Punchline' }, 'surprise-joke'],
     [{ type: 'fact', content: 'Fact' }, 'surprise-fact'],
     [{ type: 'quote', content: 'A kind word.', author: 'Someone' }, 'surprise-quote'],
+    [{ type: 'sudoku', content: '530070000600195000098000060800060003400803001700020006060000280000419005000080079' }, 'surprise-sudoku'],
   ]
   for (const [entry, className] of entries) {
     const html = renderToString(createElement(AdventEntryView, { day: 1, entry }))
@@ -325,7 +356,7 @@ test('document declares Slovak and sample image text is localized', async () => 
 
 test('mobile calendar has four columns and no breakpoint reduces the column count', async () => {
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8')
-  const columns = [...css.matchAll(/grid-template-columns:\s*repeat\((\d+),\s*minmax\(0,\s*1fr\)\)/g)]
+  const columns = [...css.matchAll(/\.door-grid\s*\{[^}]*grid-template-columns:\s*repeat\((\d+),\s*minmax\(0,\s*1fr\)\)/gs)]
     .map((match) => Number(match[1]))
   assert.deepEqual(columns, [4, 6])
 })

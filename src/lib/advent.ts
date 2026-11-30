@@ -1,12 +1,13 @@
 export const ADVENT_DAYS = 24
 
-export type AdventType = 'poem' | 'link' | 'image' | 'audio' | 'challenge' | 'riddle' | 'coupon' | 'joke' | 'fact' | 'quote'
+export type AdventType = 'poem' | 'link' | 'image' | 'audio' | 'challenge' | 'riddle' | 'coupon' | 'joke' | 'fact' | 'quote' | 'sudoku'
 export type AdventEntry =
   | { type: 'poem' | 'link' | 'image' | 'audio' | 'challenge' | 'fact'; content: string }
   | { type: 'riddle'; content: string; answer: string | null }
   | { type: 'joke'; content: string; punchline: string | null }
   | { type: 'coupon'; content: string; image: string | null }
   | { type: 'quote'; content: string; author: string | null }
+  | { type: 'sudoku'; content: string }
 export type AdventContent = Record<number, AdventEntry>
 
 type AdventEntryWithUnlockDate = AdventEntry & { unlockDate?: string }
@@ -73,6 +74,7 @@ const TYPES: Record<string, AdventType> = {
   joke: 'joke',
   fact: 'fact',
   quote: 'quote',
+  sudoku: 'sudoku',
 }
 
 function addEntries(target: AdventContent, source: unknown) {

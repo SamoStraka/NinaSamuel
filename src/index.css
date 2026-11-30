@@ -210,6 +210,23 @@
   .surprise-quote .surprise-kicker { margin-top: 8px; color: #80648f; }
   .surprise-quote .surprise-card-text { border-top: 1px solid #dacfe2; padding: 16px 4px 0; color: #584866; font-family: Georgia, serif; font-size: clamp(19px, 5vw, 23px); font-style: italic; line-height: 1.55; }
   .surprise-quote cite { color: #80648f; font-size: 14px; font-style: normal; }
+  .surprise-sudoku { gap: 12px; border-color: #bdcdb9; background: linear-gradient(160deg, #f3f6eb, #e6eddf); }
+  .surprise-sudoku .surprise-icon-wrap { background: #315746; color: #fff9ed; font-size: 15px; font-weight: 750; }
+  .surprise-sudoku .surprise-kicker { color: #52705c; }
+  .surprise-sudoku .surprise-card-text { font-size: 13px; }
+  .sudoku-board { display: grid; width: min(100%, 380px); aspect-ratio: 1; grid-template-columns: repeat(9, minmax(0, 1fr)); border: 2px solid #315746; background: #fffdf8; }
+  .sudoku-cell { display: grid; min-width: 0; place-items: center; border: 1px solid #c9d2c3; padding: 0; background: #fffdf8; color: #385b46; font-size: clamp(15px, 4vw, 22px); font-weight: 550; line-height: 1; }
+  .sudoku-cell.is-given { background: #edf1e8; color: #263d32; font-weight: 750; }
+  .sudoku-cell.is-selected { z-index: 1; outline: 2px solid #b45c52; outline-offset: -2px; background: #f9e8db; }
+  .sudoku-cell.has-conflict { background: #f4d8d1; color: #9b413d; }
+  .sudoku-cell.box-right { border-right: 2px solid #7f9a80; }
+  .sudoku-cell.box-bottom { border-bottom: 2px solid #7f9a80; }
+  .sudoku-number-pad { display: grid; width: min(100%, 380px); grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .sudoku-control { min-height: 42px; border: 1px solid #d5dfcf; border-radius: 10px; background: #fffdf8; color: #315746; font-weight: 700; }
+  .sudoku-control:hover:not(:disabled) { background: #e6eddf; }
+  .sudoku-control:disabled { cursor: not-allowed; opacity: .5; }
+  .sudoku-clear { grid-column: span 2; font-size: 12px; }
+  .sudoku-message { min-height: 1.5em; color: #52705c; font-size: 13px; line-height: 1.5; }
   .surprise-joke { border: 2px dashed #e2ad9e; background: radial-gradient(circle at 90% 10%, #f7d8ba 0, transparent 35%), #fff5e9; color: #8d4039; }
   .surprise-joke .surprise-icon-wrap { border-radius: 50%; background: #f4d0bf; color: #a64b44; }
   .surprise-joke .surprise-kicker { color: #ae5b4c; }

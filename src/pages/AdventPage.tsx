@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Camera, Check, Download, ExternalLink, Gift, Heart, Lightbulb, LockKeyhole, Music, Puzzle, Quote, Smile, Sparkles, X } from 'lucide-react'
 import { FestiveShell } from '@/components/FestiveShell'
 import ScratchCard from '@/components/ScratchCard'
+import SudokuGame from '@/components/SudokuGame'
 import { ADVENT_CONTENT_URL } from '@/config'
 import { ADVENT_DAYS, isAdventDayAvailable, isValidDayOrder, parseAdventContent, safeLocalMediaUrl, safeMediaUrl, shuffleDays, type AdventContent, type AdventEntry } from '@/lib/advent'
 import { safeHttpUrl } from '@/lib/scratch'
@@ -125,6 +126,9 @@ export function AdventEntryView({ day, entry }: { day: number; entry?: AdventEnt
         {entry.author && <cite>&mdash; {entry.author}</cite>}
       </blockquote>
     )
+  }
+  if (entry.type === 'sudoku') {
+    return <SudokuGame puzzle={entry.content} />
   }
   if (entry.type === 'joke') {
     return (

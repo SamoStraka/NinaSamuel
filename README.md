@@ -30,13 +30,17 @@ Edit `public/advent-calendar.json` and use one entry per day:
     "7": { "type": "riddle", "content": "What has hands but cannot clap?", "answer": "A clock!" },
     "8": { "type": "coupon", "content": "A cozy movie night together.", "image": "/images/cozy-evening-badge.svg" },
     "9": { "type": "joke", "content": "What do you call a snowman in summer?", "punchline": "A puddle!" },
-    "10": { "type": "fact", "content": "Snowflakes have six sides." }
+    "10": { "type": "fact", "content": "Snowflakes have six sides." },
+    "11": { "type": "quote", "content": "A little kindness goes a long way.", "author": "A friend" },
+    "12": { "type": "sudoku", "content": "530070000600195000098000060800060003400803001700020006060000280000419005000080079" }
   }
 }
 ```
 
 Supported types are `poem`, `link`, `image` (`online_image` is also accepted),
-`audio`, `challenge`, `riddle`, `coupon`, `joke`, `fact`, and `quote`. `content` holds the text or
+`audio`, `challenge`, `riddle`, `coupon`, `joke`, `fact`, `quote`, and `sudoku`. Sudoku `content`
+is an 81-character row-major grid; use `0` or `.` for empty cells. The game checks completed rows,
+columns, and 3×3 squares and does not require a separate solution field. Other types use `content` for the text or
 media URL; riddles also need an `answer`, jokes need a `punchline`, quotes may include an `author`,
 and coupons need an `image` path
 for their downloadable badge. Put local images and audio under `public/` and
@@ -46,7 +50,7 @@ images or audio must use HTTP or HTTPS. Audio formats depend on browser
 support; MP3, M4A, and WAV are common choices. The sample audio and badge
 can be replaced with your own files. Days without content show a placeholder.
 
-The examples for the new types are on days 5–10; open earlier days first.
+The examples for the new types are on days 5–12; open earlier days first.
 
 ## Build and run with Docker
 

@@ -3,7 +3,7 @@
     {
       "1": {
         "type": "poem",
-        "content": "Kalendár na december sa stáča,\nBruselom si Ninka veselo kráča.\nAdventný veniec postupne zapaľuje,\nNa narodenie Ježiška sa pripravuje.\nČakanie na Vianoce nech ju netrápi,\nS úsmevom a radosťou si každý deň užíva.\nVianočné svetlá jej srdce rozžiaria,\nTento mini kalendárik jej ho skráti."
+        "content": "Kalendár na december sa stáča,\nBruselom si Ninka veselo kráča.\nAdventný veniec postupne zapaľuje,\nna narodenie Ježiška sa pripravuje.\nČakanie na Vianoce nech ju netrápi,\ntento mini kalendárik jej ho skráti."
       },
       "2": {
         "type": "link",
@@ -47,6 +47,10 @@
       "11": {
         "type": "quote",
         "content": "Vianočná radosť je ešte krajšia, keď sa o ňu delíme."
+      },
+      "12": {
+        "type": "sudoku",
+        "content": "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
       }
     }
   ]
