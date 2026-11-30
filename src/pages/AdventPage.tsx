@@ -3,6 +3,7 @@ import { Camera, Check, Download, ExternalLink, Gift, Heart, Lightbulb, LockKeyh
 import { FestiveShell } from '@/components/FestiveShell'
 import ScratchCard from '@/components/ScratchCard'
 import SudokuGame from '@/components/SudokuGame'
+import AdventWreath from '@/components/AdventWreath'
 import { ADVENT_CONTENT_URL } from '@/config'
 import { ADVENT_DAYS, isAdventDayAvailable, isValidDayOrder, parseAdventContent, safeLocalMediaUrl, safeMediaUrl, shuffleDays, type AdventContent, type AdventEntry } from '@/lib/advent'
 import { safeHttpUrl } from '@/lib/scratch'
@@ -111,7 +112,7 @@ export function AdventEntryView({ day, entry }: { day: number; entry?: AdventEnt
     return (
       <div className="surprise-card surprise-fact">
         <span className="surprise-icon-wrap"><Lightbulb size={24} aria-hidden="true" /></span>
-        <span className="surprise-kicker">MALÁ ZAUJÍMAVOSŤ</span>
+        <span className="surprise-kicker">RANDOM FACT</span>
         <h3>Vedela si?</h3>
         <p className="surprise-card-text">{entry.content}</p>
       </div>
@@ -220,7 +221,14 @@ export default function AdventPage() {
   const [content, setContent] = useState<AdventContent | null>(null)
   const [loadError, setLoadError] = useState(false)
   const [retry, setRetry] = useState(0)
-  const [today] = useState(() => new Date())
+  const [today, setToday] = useState(() => new Date())
+
+  useEffect(() => {
+    const now = new Date()
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+    const timer = globalThis.setTimeout(() => setToday(new Date()), midnight.getTime() - now.getTime())
+    return () => globalThis.clearTimeout(timer)
+  }, [today])
 
   useEffect(() => {
     try {
@@ -260,12 +268,8 @@ export default function AdventPage() {
   return (
     <FestiveShell>
       <div className="calendar-page">
-        <div className="calendar-heading">
-          <div className="calendar-heading-copy">
-            <span className="hero-eyebrow"><Sparkles size={13} aria-hidden="true" /> NAJČAROVNEJŠIE OBDOBIE</span>
-            <h1 className="section-title" lang="en">A little magic,<br /><em>every day.</em></h1>
-            <p className="hero-copy">Malé prekvapenia  len pre teba Ninka</p>
-          </div>
+        <div className="calendar-decoration">
+          {today.getMonth() === 11 && today.getDate() >= 24 ? (
           <svg className="hero-illustration" viewBox="0 0 170 190" fill="none" aria-hidden="true">
             <circle cx="87" cy="93" r="72" fill="#F6E8C9" fillOpacity=".08" />
             <circle cx="87" cy="93" r="57" stroke="#E7D5AE" strokeOpacity=".2" />
@@ -281,11 +285,12 @@ export default function AdventPage() {
             <path d="M27 58v10m-5-5h10M139 56v12m-6-6h12M131 104v8m-4-4h8M37 100v8m-4-4h8" stroke="#E8D3A4" strokeWidth="1.5" strokeLinecap="round" />
             <circle cx="43" cy="80" r="1.5" fill="#E8D3A4" /><circle cx="133" cy="83" r="1.5" fill="#E8D3A4" />
           </svg>
+          ) : <AdventWreath today={today} />}
         </div>
         <div className="calendar-section-heading">
           <div>
             <span className="calendar-kicker" lang="en">A LITTLE JOY AWAITS</span>
-            <h2>Ninkin kalendár</h2>
+            <h1>Ninkin kalendár</h1>
           </div>
           <span className="calendar-count" aria-label={`Otvorených dní: ${openedCount} z ${ADVENT_DAYS}`}>{openedCount} <span>/ {ADVENT_DAYS}</span></span>
         </div>

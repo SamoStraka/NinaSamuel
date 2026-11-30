@@ -1,4 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
+import { Cookie, Gift, Sparkles } from 'lucide-react'
 import { getSudokuConflicts, isSudokuSolved, parseSudokuPuzzle, SUDOKU_SIZE } from '@/lib/sudoku'
 
 export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
@@ -9,6 +10,7 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
     return firstEmpty >= 0 ? firstEmpty : 0
   })
   const [message, setMessage] = useState('')
+  const [solved, setSolved] = useState(false)
   const cells = useRef<Array<HTMLButtonElement | null>>([])
   const conflicts = getSudokuConflicts(board)
 
@@ -17,7 +19,7 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
   }
 
   const enterDigit = (digit: number) => {
-    if (puzzle[selected] !== 0) return
+    if (solved || puzzle[selected] !== 0) return
     setBoard((current) => current.map((value, index) => index === selected ? digit : value))
     setMessage('')
   }
@@ -44,17 +46,13 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
   }
 
   const checkSolution = () => {
-    if (isSudokuSolved(board)) setMessage('Výborne, sudoku je vyriešené!')
+    if (isSudokuSolved(board)) setSolved(true)
     else if (conflicts.size > 0) setMessage('Niektoré čísla sa opakujú v riadku, stĺpci alebo štvorci.')
     else setMessage('Ešte chýbajú čísla. Pokračuj a skús to znova.')
   }
 
   return (
     <section className="surprise-card surprise-sudoku" aria-label="Sudoku">
-      <span className="surprise-icon-wrap" aria-hidden="true">9×9</span>
-      <span className="surprise-kicker">CHVÍĽKA NA SÚSTREDENIE</span>
-      <h3>Vianočné sudoku</h3>
-      <p className="surprise-card-text">Vyber políčko a doplň číslo. Môžeš použiť klávesnicu alebo tlačidlá.</p>
       <div className="sudoku-board" role="group" aria-label="Hracia plocha sudoku" onKeyDown={handleKeyDown}>
         {board.map((value, index) => {
           const row = Math.floor(index / SUDOKU_SIZE)
@@ -73,6 +71,7 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
               key={index}
               ref={(element) => { cells.current[index] = element }}
               type="button"
+              disabled={solved}
               className={classNames}
               tabIndex={selected === index ? 0 : -1}
               aria-label={`Riadok ${row + 1}, stĺpec ${column + 1}: ${value || 'prázdne'}${isGiven ? ', zadané číslo' : ''}`}
@@ -84,14 +83,29 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
           )
         })}
       </div>
-      <div className="sudoku-number-pad" aria-label="Vyber číslo">
-        {Array.from({ length: SUDOKU_SIZE }, (_, index) => index + 1).map((digit) => (
-          <button type="button" key={digit} className="sudoku-control" onClick={() => enterDigit(digit)} disabled={puzzle[selected] !== 0} aria-label={`Zadať ${digit}`}>{digit}</button>
-        ))}
-        <button type="button" className="sudoku-control sudoku-clear" onClick={() => enterDigit(0)} disabled={puzzle[selected] !== 0}>Vymazať</button>
-      </div>
-      <button type="button" className="calendar-action" onClick={checkSolution}>Skontrolovať riešenie</button>
-      <p className="sudoku-message" role="status" aria-live="polite">{message || ' '}</p>
+      {solved ? (
+        <div className="sudoku-reward" role="status" aria-live="polite">
+          <div className="sudoku-cookie-art" aria-hidden="true">
+            <Sparkles className="sudoku-cookie-sparkle" />
+            <Cookie size={54} strokeWidth={1.8} />
+          </div>
+          <span className="surprise-kicker">SLADKÁ ODMENA</span>
+          <h3>Dokázal/a si to!</h3>
+          <p className="surprise-card-text">Sudoku je vyriešené — táto cookie je za odmenu len pre teba.</p>
+          <span className="sudoku-gift-note"><Gift size={16} aria-hidden="true" /> Malý darček za veľký výkon</span>
+        </div>
+      ) : (
+        <>
+          <div className="sudoku-number-pad" aria-label="Vyber číslo">
+            {Array.from({ length: SUDOKU_SIZE }, (_, index) => index + 1).map((digit) => (
+              <button type="button" key={digit} className="sudoku-control" onClick={() => enterDigit(digit)} disabled={puzzle[selected] !== 0} aria-label={`Zadať ${digit}`}>{digit}</button>
+            ))}
+            <button type="button" className="sudoku-control sudoku-clear" onClick={() => enterDigit(0)} disabled={puzzle[selected] !== 0}>Vymazať</button>
+          </div>
+          <button type="button" className="calendar-action" onClick={checkSolution}>Skontrolovať riešenie</button>
+          <p className="sudoku-message" role="status" aria-live="polite">{message || ' '}</p>
+        </>
+      )}
     </section>
   )
 }

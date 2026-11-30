@@ -6,12 +6,12 @@
         "content": "Kalendár na december sa stáča,\nBruselom si Ninka veselo kráča.\nAdventný veniec postupne zapaľuje,\nna narodenie Ježiška sa pripravuje.\nČakanie na Vianoce nech ju netrápi,\ntento mini kalendárik jej ho skráti."
       },
       "2": {
-        "type": "link",
-        "content": "https://www.example.com"
+        "type": "fact",
+        "content": "Keď padá sneh, okolie je tichšie, pretože snehové vločky fungujú ako milióny malých akustických panelov. Zachytávajú a rozptyľujú zvukové vlny, takže svet počas sneženia doslova stíchne. Preto majú mnohí ľudia pocit, že zasnežený večer je zvláštne pokojný a intímny. ❤\uFE0F"
       },
       "3": {
-        "type": "image",
-        "content": "https://static.vecteezy.com/system/resources/previews/027/597/859/non_2x/romantic-couple-silhouetted-against-blurred-background-love-and-valentine-s-concept-free-photo.jpg"
+        "type": "sudoku",
+        "content": "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
       },
       "4": {
         "type": "image",
@@ -41,8 +41,8 @@
         "punchline": "Mláka!"
       },
       "10": {
-        "type": "fact",
-        "content": "Každá snehová vločka má šesť strán vďaka tomu, ako molekuly vody vytvárajú ľadové kryštáliky."
+        "type": "link",
+        "content": "https://www.example.com"
       },
       "11": {
         "type": "quote",

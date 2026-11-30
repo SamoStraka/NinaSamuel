@@ -7,6 +7,12 @@ The doors appear in a randomized order that is saved on the device. By
 default, day N opens on December N and previously opened days remain available
 to revisit. A door also cannot be opened before that date.
 
+Above the calendar, a standalone traditional Advent wreath has three purple candles and one
+rose candle. One more candle lights each Advent Sunday, calculated for the
+current year using the device's local date. From December 24 through the end of
+December, the original Christmas tree replaces the wreath. The calendar updates
+at local midnight without a reload.
+
 ## Run locally
 
 ```sh

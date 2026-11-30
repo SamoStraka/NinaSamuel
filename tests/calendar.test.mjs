@@ -29,6 +29,48 @@ after(async () => {
   await server?.close()
 })
 
+test('Advent candles light at local midnight on the four Sundays before Christmas', () => {
+  for (const [year, month, day] of [[2022, 10, 27], [2023, 11, 3], [2026, 10, 29]]) {
+    const firstSunday = new Date(year, month, day)
+    assert.equal(advent.getAdventCandleCount(new Date(year, month, day - 1, 23, 59, 59)), 0)
+    for (let week = 0; week < 4; week++) {
+      const sunday = new Date(year, month, firstSunday.getDate() + week * 7)
+      assert.equal(sunday.getDay(), 0)
+      assert.equal(advent.getAdventCandleCount(sunday), week + 1)
+      assert.equal(advent.getAdventCandleCount(new Date(year, month, day + week * 7 + 6, 23, 59, 59)), week + 1)
+    }
+    assert.equal(advent.getAdventCandleCount(new Date(year, 11, 25)), 4)
+    assert.equal(advent.getAdventCandleCount(new Date(year + 1, 0, 1)), 0)
+  }
+})
+
+for (const day of Array.from({ length: 23 }, (_, index) => index + 1)) {
+  test(`banner shows four wreath candles with the correct flames on December ${day}`, (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 11, day) })
+    const html = renderToString(createElement(AdventPage))
+    const lit = day < 6 ? 1 : day < 13 ? 2 : day < 20 ? 3 : 4
+    assert.ok(html.includes('class="calendar-decoration"'))
+    assert.ok(!html.includes('class="calendar-heading"'))
+    assert.ok(!html.includes('ADVENTNÉ OBDOBIE'))
+    assert.ok(!html.includes('A little magic,'))
+    assert.ok(!html.includes('Malé prekvapenia  len pre teba'))
+    assert.ok(html.includes('<h1>Ninkin kalendár</h1>'))
+    assert.ok(html.includes(`aria-label="Adventný veniec: zapálené sviečky ${lit} zo 4"`))
+    assert.equal((html.match(/data-candle="/g) ?? []).length, 4)
+    assert.equal((html.match(/data-lit="true"/g) ?? []).length, lit)
+    assert.equal((html.match(/data-lit="false"/g) ?? []).length, 4 - lit)
+  })
+}
+
+for (const [month, day, wreath] of [[10, 28, true], [11, 24, false], [11, 25, false], [11, 31, false], [0, 1, true]]) {
+  test(`banner switches between wreath and original tree on ${month + 1}/${day}`, (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, month, day) })
+    const html = renderToString(createElement(AdventPage))
+    assert.equal(html.includes('Adventný veniec:'), wreath)
+    assert.equal(html.includes('M87 31 58 79'), !wreath)
+  })
+}
+
 for (const value of [0, 0.999]) {
   test(`stickers appear and disappear on schedule with random value ${value}`, (t) => {
     t.mock.timers.enable({ apis: ['setTimeout'] })

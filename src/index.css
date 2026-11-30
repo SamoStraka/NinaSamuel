@@ -77,9 +77,6 @@
   .site-footer { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 34px 20px max(30px, env(safe-area-inset-bottom, 0px)); color: #899184; font-size: 12px; }
   .site-footer svg { color: #b3665d; }
   .eyebrow { display: inline-flex; align-items: center; gap: 7px; color: #a45b50; font-size: 10px; font-weight: 700; letter-spacing: .14em; line-height: 1.5; }
-  .section-title { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.045em; line-height: 1.08; }
-  .section-title { margin-top: 15px; color: #fffaf0; font-size: clamp(35px, 5vw, 56px); }
-  .section-title em { color: #e7c995; font-weight: 400; }
   .muted-copy { color: #68776a; font-size: 14px; line-height: 1.7; }
   .primary-button, .calendar-action {
     display: inline-flex;
@@ -100,25 +97,11 @@
   .primary-button:hover, .calendar-action:hover { background: #244b39; }
   .calendar-action:disabled { cursor: not-allowed; opacity: .5; }
   .calendar-page { padding: 18px 0 12px; }
-  .calendar-heading {
-    position: relative;
-    display: flex;
-    min-height: 210px;
-    align-items: center;
-    overflow: hidden;
-    border: 1px solid #496b57;
-    border-radius: 27px;
-    padding: 27px 24px;
-    background: radial-gradient(circle at 85% 20%, #527864 0, transparent 42%), linear-gradient(135deg, #244637, #315c46);
-    box-shadow: 0 12px 24px #26493822, inset 0 1px #ffffff20;
-  }
-  .calendar-heading-copy { position: relative; z-index: 1; max-width: 68%; }
-  .hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; color: #e7c995; font-size: 9px; font-weight: 750; letter-spacing: .12em; }
-  .hero-copy { max-width: 230px; margin-top: 13px; color: #e3ebe0; font-size: 13px; line-height: 1.55; }
-  .hero-illustration { position: absolute; right: 0; bottom: 4px; width: min(43%, 190px); height: auto; }
+  .calendar-decoration { display: flex; justify-content: center; }
+  .hero-illustration { display: block; width: min(100%, 190px); height: auto; }
   .calendar-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: 30px; }
   .calendar-kicker { color: #a75f50; font-size: 9px; font-weight: 750; letter-spacing: .14em; }
-  .calendar-section-heading h2 { margin-top: 5px; color: #253e31; font-size: 22px; font-weight: 700; letter-spacing: -.04em; line-height: 1.2; }
+  .calendar-section-heading h1 { margin-top: 5px; color: #253e31; font-size: 22px; font-weight: 700; letter-spacing: -.04em; line-height: 1.2; }
   .calendar-count { flex: none; border: 1px solid #e8e4d9; border-radius: 999px; padding: 7px 11px; background: #fffdf9; color: #315a46; font-size: 12px; font-weight: 700; }
   .calendar-count span { color: #879287; font-weight: 500; }
   .calendar-instruction { margin-top: 8px; color: #788579; font-size: 13px; line-height: 1.5; }
@@ -210,23 +193,31 @@
   .surprise-quote .surprise-kicker { margin-top: 8px; color: #80648f; }
   .surprise-quote .surprise-card-text { border-top: 1px solid #dacfe2; padding: 16px 4px 0; color: #584866; font-family: Georgia, serif; font-size: clamp(19px, 5vw, 23px); font-style: italic; line-height: 1.55; }
   .surprise-quote cite { color: #80648f; font-size: 14px; font-style: normal; }
-  .surprise-sudoku { gap: 12px; border-color: #bdcdb9; background: linear-gradient(160deg, #f3f6eb, #e6eddf); }
-  .surprise-sudoku .surprise-icon-wrap { background: #315746; color: #fff9ed; font-size: 15px; font-weight: 750; }
-  .surprise-sudoku .surprise-kicker { color: #52705c; }
+  .surprise-sudoku { gap: 12px; border-color: #c9a96b; background: radial-gradient(circle at 100% 0, #f3e5bf 0, transparent 38%), linear-gradient(155deg, #f7f0df, #e8eee3); }
+  .surprise-sudoku .surprise-icon-wrap { background: #28523f; color: #f7e5b7; font-size: 15px; font-weight: 750; }
+  .surprise-sudoku .surprise-kicker { color: #9a493f; }
   .surprise-sudoku .surprise-card-text { font-size: 13px; }
-  .sudoku-board { display: grid; width: min(100%, 380px); aspect-ratio: 1; grid-template-columns: repeat(9, minmax(0, 1fr)); border: 2px solid #315746; background: #fffdf8; }
-  .sudoku-cell { display: grid; min-width: 0; place-items: center; border: 1px solid #c9d2c3; padding: 0; background: #fffdf8; color: #385b46; font-size: clamp(15px, 4vw, 22px); font-weight: 550; line-height: 1; }
-  .sudoku-cell.is-given { background: #edf1e8; color: #263d32; font-weight: 750; }
-  .sudoku-cell.is-selected { z-index: 1; outline: 2px solid #b45c52; outline-offset: -2px; background: #f9e8db; }
-  .sudoku-cell.has-conflict { background: #f4d8d1; color: #9b413d; }
-  .sudoku-cell.box-right { border-right: 2px solid #7f9a80; }
-  .sudoku-cell.box-bottom { border-bottom: 2px solid #7f9a80; }
+  .sudoku-board { display: grid; width: min(100%, 380px); aspect-ratio: 1; grid-template-columns: repeat(9, minmax(0, 1fr)); border: 2px solid #28523f; background: #fffaf0; box-shadow: 0 5px 16px #284a351a; }
+  .sudoku-cell { display: grid; min-width: 0; place-items: center; border: 1px solid #d9d3c2; padding: 0; background: #fffaf0; color: #315642; font-size: clamp(15px, 4vw, 22px); font-weight: 550; line-height: 1; }
+  .sudoku-cell.is-given { background: #e6ecdf; color: #263d32; font-weight: 750; }
+  .sudoku-cell.is-selected { z-index: 1; outline: 2px solid #a34a43; outline-offset: -2px; background: #f7e5d8; }
+  .sudoku-cell.has-conflict { background: #f2d5d0; color: #9b413d; }
+  .sudoku-cell.box-right { border-right: 2px solid #b99a5c; }
+  .sudoku-cell.box-bottom { border-bottom: 2px solid #b99a5c; }
   .sudoku-number-pad { display: grid; width: min(100%, 380px); grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-  .sudoku-control { min-height: 42px; border: 1px solid #d5dfcf; border-radius: 10px; background: #fffdf8; color: #315746; font-weight: 700; }
-  .sudoku-control:hover:not(:disabled) { background: #e6eddf; }
+  .sudoku-control { min-height: 42px; border: 1px solid #d8c99e; border-radius: 10px; background: #fffaf0; color: #28523f; font-weight: 700; }
+  .sudoku-control:hover:not(:disabled) { border-color: #a34a43; background: #f3e5bf; }
   .sudoku-control:disabled { cursor: not-allowed; opacity: .5; }
   .sudoku-clear { grid-column: span 2; font-size: 12px; }
-  .sudoku-message { min-height: 1.5em; color: #52705c; font-size: 13px; line-height: 1.5; }
+  .sudoku-message { min-height: 1.5em; color: #526b55; font-size: 13px; line-height: 1.5; }
+  .sudoku-reward { display: flex; max-width: 380px; flex-direction: column; align-items: center; gap: 10px; border: 1px solid #c9a96b; border-radius: 20px; padding: 22px 18px; background: radial-gradient(circle at 50% 0, #fff0c7, transparent 70%), #fffaf0; color: #493d2b; box-shadow: 0 6px 18px #6c4b251f; }
+  .sudoku-cookie-art { position: relative; display: grid; width: 82px; height: 82px; place-items: center; border: 1px solid #a34a43; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #f5d89d, #dca35f 70%); color: #704424; box-shadow: inset 0 2px 4px #fff7dbb3, 0 5px 10px #78423924; transform: rotate(-12deg); }
+  .sudoku-cookie-art > svg:last-child { fill: #f0c27e; }
+  .sudoku-cookie-sparkle { position: absolute; top: -7px; right: -14px; width: 23px; height: 23px; color: #a34a43; }
+  .sudoku-reward .surprise-kicker { color: #9a493f; }
+  .sudoku-reward h3 { font-family: Georgia, serif; font-size: 26px; font-weight: 400; line-height: 1.15; }
+  .sudoku-reward .surprise-card-text { color: #62523b; font-size: 14px; }
+  .sudoku-gift-note { display: inline-flex; align-items: center; gap: 7px; margin-top: 2px; color: #9a493f; font-size: 12px; font-weight: 700; }
   .surprise-joke { border: 2px dashed #e2ad9e; background: radial-gradient(circle at 90% 10%, #f7d8ba 0, transparent 35%), #fff5e9; color: #8d4039; }
   .surprise-joke .surprise-icon-wrap { border-radius: 50%; background: #f4d0bf; color: #a64b44; }
   .surprise-joke .surprise-kicker { color: #ae5b4c; }
@@ -255,8 +246,7 @@
     .page-content { width: min(100% - 64px, 840px); }
     .site-header-inner { padding: 0 32px; }
     .calendar-page { padding-top: 30px; }
-    .calendar-heading { min-height: 260px; padding: 36px 40px; }
-    .hero-illustration { right: 25px; width: 210px; }
+    .hero-illustration { width: 210px; }
     .door-grid { gap: 12px; }
     .day-door { min-height: 130px; }
     .door-number { font-size: 40px; }
