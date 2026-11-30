@@ -1,0 +1,49 @@
+export const SUDOKU_SIZE = 9
+export const SUDOKU_CELL_COUNT = SUDOKU_SIZE * SUDOKU_SIZE
+
+export function parseSudokuPuzzle(value: string): number[] | null {
+  const compact = value.replace(/\s/g, '')
+  if (compact.length !== SUDOKU_CELL_COUNT || !/^[0-9.]+$/.test(compact)) return null
+
+  const puzzle = Array.from(compact, (character) => character === '.' ? 0 : Number(character))
+  return getSudokuConflicts(puzzle).size === 0 ? puzzle : null
+}
+
+export function getSudokuConflicts(board: readonly number[]): Set<number> {
+  const conflicts = new Set<number>()
+  if (board.length !== SUDOKU_CELL_COUNT) return conflicts
+
+  const checkGroup = (indices: number[]) => {
+    const seen = new Map<number, number[]>()
+    for (const index of indices) {
+      const value = board[index]
+      if (!Number.isInteger(value) || value < 1 || value > SUDOKU_SIZE) continue
+      const positions = seen.get(value) ?? []
+      positions.push(index)
+      seen.set(value, positions)
+    }
+    for (const positions of seen.values()) {
+      if (positions.length > 1) positions.forEach((index) => conflicts.add(index))
+    }
+  }
+
+  for (let row = 0; row < SUDOKU_SIZE; row++) {
+    checkGroup(Array.from({ length: SUDOKU_SIZE }, (_, column) => row * SUDOKU_SIZE + column))
+  }
+  for (let column = 0; column < SUDOKU_SIZE; column++) {
+    checkGroup(Array.from({ length: SUDOKU_SIZE }, (_, row) => row * SUDOKU_SIZE + column))
+  }
+  for (let boxRow = 0; boxRow < 3; boxRow++) {
+    for (let boxColumn = 0; boxColumn < 3; boxColumn++) {
+      checkGroup(Array.from({ length: SUDOKU_SIZE }, (_, offset) =>
+        (boxRow * 3 + Math.floor(offset / 3)) * SUDOKU_SIZE + boxColumn * 3 + offset % 3))
+    }
+  }
+  return conflicts
+}
+
+export function isSudokuSolved(board: readonly number[]): boolean {
+  return board.length === SUDOKU_CELL_COUNT
+    && board.every((value) => Number.isInteger(value) && value >= 1 && value <= SUDOKU_SIZE)
+    && getSudokuConflicts(board).size === 0
+}
