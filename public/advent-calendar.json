@@ -6,8 +6,9 @@
         "content": "Kalendár na december sa stáča,\nBruselom si Ninka veselo kráča.\nAdventný veniec postupne zapaľuje,\nna narodenie Ježiška sa pripravuje.\nČakanie na Vianoce nech ju netrápi,\ntento mini kalendárik jej ho skráti."
       },
       "2": {
-        "type": "fact",
-        "content": "Keď padá sneh, okolie je tichšie, pretože snehové vločky fungujú ako milióny malých akustických panelov. Zachytávajú a rozptyľujú zvukové vlny, takže svet počas sneženia doslova stíchne. Preto majú mnohí ľudia pocit, že zasnežený večer je zvláštne pokojný a intímny. ❤\uFE0F"
+        "type": "challenge",
+        "content": "Spapaj dnes banán! Môže byť aj sušený. 🍌",
+        "funFact": "Prečo práve banán? 🍌\n\nDnes je 2. decembra a do nášho stretnutia 19. decembra zostáva 17 dní. A teraz tá náhoda: 17 a 19 sú prvočísla, ktoré od seba delia práve 2 – ako dnešný dátum! ❤️\n\nNo a čo s tým má banán? Obsahuje draslík, ktorý má v periodickej tabuľke číslo 19. Takže pri dnešnom banáne môžeš myslieť na deň, keď sa uvidíme. 🥰\n\nA keďže banán je rádioaktívny – 1 BED (Banana Equivalent Dose) bude tu trošku toxicity 😄"
       },
       "3": {
         "type": "sudoku",
@@ -23,7 +24,7 @@
       },
       "6": {
         "type": "challenge",
-        "content": "Dnes má Ninka malú mikulášsku misiu: urob niekomu nečakanú radosť. Stačí milá správa, úsmev alebo kúsok čokolády. A potom nezabudni na jednu sladkú maličkosť aj pre seba. Aj do tvojich čižmičiek predsa niečo patrí."
+        "content": "Dnes má Ninka malú mikulášsku misiu: urob niekomu nečakanú radosť. Stačí milá správa, úsmev alebo kúsok mrkvy."
       },
       "7": {
         "type": "riddle",

@@ -227,6 +227,24 @@ test('new surprise types retain their content and type-specific fields', () => {
   assert.deepEqual(parsed[17], { type: 'sudoku', content: '530070000600195000098000060800060003400803001700020006060000280000419005000080079' })
 })
 
+test('challenge fun facts are optional and preserved when provided', () => {
+  const parsed = advent.parseAdventContent({ days: {
+    1: { type: 'challenge', content: 'Eat a banana.', funFact: 'Bananas contain potassium.\nA fun fact.' },
+    2: { type: 'challenge', content: 'Make tea.' },
+    3: { type: 'challenge', content: 'Take a walk.', funFact: '  ' },
+    4: { type: 'challenge', content: 'Smile.', funFact: 42 },
+  } })
+  assert.deepEqual(parsed[1], { type: 'challenge', content: 'Eat a banana.', funFact: 'Bananas contain potassium.\nA fun fact.' })
+  for (const day of [2, 3, 4]) assert.ok(!('funFact' in parsed[day]))
+})
+
+test('challenge fun facts are initially collapsed and absent from ordinary challenges', () => {
+  const render = (entry) => renderToString(createElement(AdventEntryView, { day: 2, entry }))
+  const html = render({ type: 'challenge', content: 'Eat a banana.', funFact: 'Bananas contain potassium.' })
+  assert.match(html, /<details class="riddle-answer"><summary>[^<]+<\/summary><p>Bananas contain potassium\.<\/p><\/details>/)
+  assert.ok(!render({ type: 'challenge', content: 'Make tea.' }).includes('<details'))
+})
+
 test('sudoku puzzles require 81 valid cells and no conflicting clues', () => {
   const puzzle = '530070000600195000098000060800060003400803001700020006060000280000419005000080079'
   assert.equal(sudoku.parseSudokuPuzzle(puzzle).length, 81)

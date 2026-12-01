@@ -11,7 +11,8 @@ export function getAdventCandleCount(now: Date): number {
 
 export type AdventType = 'poem' | 'link' | 'image' | 'audio' | 'challenge' | 'riddle' | 'coupon' | 'joke' | 'fact' | 'quote' | 'sudoku'
 export type AdventEntry =
-  | { type: 'poem' | 'link' | 'image' | 'audio' | 'challenge' | 'fact'; content: string }
+  | { type: 'poem' | 'link' | 'image' | 'audio' | 'fact'; content: string }
+  | { type: 'challenge'; content: string; funFact?: string }
   | { type: 'riddle'; content: string; answer: string | null }
   | { type: 'joke'; content: string; punchline: string | null }
   | { type: 'coupon'; content: string; image: string | null }
@@ -92,7 +93,7 @@ function addEntries(target: AdventContent, source: unknown) {
     const day = Number(key)
     if (!Number.isInteger(day) || day < 1 || day > ADVENT_DAYS) continue
     if (!value || typeof value !== 'object') continue
-    const { type, content, answer, image, punchline, author, unlockDate, date } = value as Record<string, unknown>
+    const { type, content, answer, image, punchline, author, funFact, unlockDate, date } = value as Record<string, unknown>
     const configuredDate = typeof unlockDate === 'string'
       ? unlockDate
       : typeof date === 'string'
@@ -101,7 +102,9 @@ function addEntries(target: AdventContent, source: unknown) {
     const normalized = typeof type === 'string' ? TYPES[type.trim().toLowerCase()] : undefined
     if (normalized && typeof content === 'string' && content.trim()) {
       let entry: AdventEntry
-      if (normalized === 'riddle') {
+      if (normalized === 'challenge' && typeof funFact === 'string' && funFact.trim()) {
+        entry = { type: normalized, content, funFact }
+      } else if (normalized === 'riddle') {
         entry = { type: normalized, content, answer: typeof answer === 'string' && answer.trim() ? answer : null }
       } else if (normalized === 'joke') {
         entry = { type: normalized, content, punchline: typeof punchline === 'string' && punchline.trim() ? punchline : null }

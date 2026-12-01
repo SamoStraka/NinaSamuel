@@ -92,6 +92,12 @@ export function AdventEntryView({ day, entry }: { day: number; entry?: AdventEnt
         <span className="surprise-kicker">TVOJA MALÁ MISIA</span>
         <h3>Malá výzva</h3>
         <p className="surprise-card-text">{entry.content}</p>
+        {entry.funFact && (
+          <details className="riddle-answer">
+            <summary>Prečo?</summary>
+            <p>{entry.funFact}</p>
+          </details>
+        )}
       </div>
     )
   }
