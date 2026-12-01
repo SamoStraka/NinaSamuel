@@ -157,7 +157,6 @@ test('surprise dialog displays the day number in a heart and retains an accessib
     assert.ok(!html.includes(`<h2`))
     assert.ok(html.includes('A LITTLE<br/> EVERYDAY MAGIC'))
     assert.ok(!html.includes('Odhaliť prekvapenie'))
-    assert.ok(html.includes('Zotri políčko prstom alebo myšou.'))
     assert.match(html, /<canvas\b/)
     assert.ok(html.includes('Priebeh stierania'))
   }

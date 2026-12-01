@@ -88,7 +88,6 @@ export default function ScratchCard({ onReveal, disabled }: { onReveal: () => vo
           onLostPointerCapture={finish}
         />
       </div>
-      <p className="muted-copy">Zotri políčko prstom alebo myšou.</p>
       <progress aria-label="Priebeh stierania" className="festive-progress" value={percentage} max={100} />
     </div>
   )
