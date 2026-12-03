@@ -2,7 +2,7 @@ export const ADVENT_DAYS = 24
 
 export function getAdventCandleCount(now: Date): number {
   const year = now.getFullYear()
-  const christmas = new Date(year, 11, 25)
+  const christmas = new Date(year, 12, 25)
   const fourthSunday = 25 - (christmas.getDay() || 7)
   return Array.from({ length: 4 }, (_, index) =>
     new Date(year, 11, fourthSunday - (3 - index) * 7))
