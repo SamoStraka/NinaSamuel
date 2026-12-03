@@ -1,5 +1,62 @@
 export const SUDOKU_SIZE = 9
 export const SUDOKU_CELL_COUNT = SUDOKU_SIZE * SUDOKU_SIZE
+const SUDOKU_RESULT_PREFIX = 'advent-sudoku-result:'
+
+type SudokuStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
+
+function sudokuResultKey(puzzle: readonly number[]): string {
+  return `${SUDOKU_RESULT_PREFIX}${puzzle.join('')}`
+}
+
+function isSudokuBoard(value: unknown): value is number[] {
+  return Array.isArray(value)
+    && value.length === SUDOKU_CELL_COUNT
+    && value.every((cell) => Number.isInteger(cell) && cell >= 0 && cell <= SUDOKU_SIZE)
+}
+
+function preservesPuzzleClues(puzzle: readonly number[], board: readonly number[]): boolean {
+  return puzzle.length === SUDOKU_CELL_COUNT
+    && puzzle.every((value, index) => value === 0 || value === board[index])
+}
+
+export function loadSudokuResult(puzzle: readonly number[], storage?: SudokuStorage): number[] | null {
+  try {
+    const saved = (storage ?? globalThis.localStorage)?.getItem(sudokuResultKey(puzzle))
+    if (!saved) return null
+    const board: unknown = JSON.parse(saved)
+    return isSudokuBoard(board) && isSudokuSolved(board) && preservesPuzzleClues(puzzle, board)
+      ? board
+      : null
+  } catch (error) {
+    console.warn('Could not read the saved Sudoku result', error)
+    return null
+  }
+}
+
+export function saveSudokuResult(puzzle: readonly number[], board: readonly number[], storage?: SudokuStorage): boolean {
+  if (!isSudokuSolved(board) || !preservesPuzzleClues(puzzle, board)) return false
+  try {
+    const target = storage ?? globalThis.localStorage
+    if (!target) return false
+    target.setItem(sudokuResultKey(puzzle), JSON.stringify(board))
+    return true
+  } catch (error) {
+    console.warn('Could not save the Sudoku result', error)
+    return false
+  }
+}
+
+export function clearSudokuResult(puzzle: readonly number[], storage?: SudokuStorage): boolean {
+  try {
+    const target = storage ?? globalThis.localStorage
+    if (!target) return false
+    target.removeItem(sudokuResultKey(puzzle))
+    return true
+  } catch (error) {
+    console.warn('Could not clear the saved Sudoku result', error)
+    return false
+  }
+}
 
 export function parseSudokuPuzzle(value: string): number[] | null {
   const compact = value.replace(/\s/g, '')

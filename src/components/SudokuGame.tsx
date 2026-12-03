@@ -1,16 +1,18 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { Cookie, Gift, RotateCcw, Sparkles } from 'lucide-react'
-import { getSudokuConflicts, isSudokuSolved, parseSudokuPuzzle, SUDOKU_SIZE } from '@/lib/sudoku'
+import { clearSudokuResult, getSudokuConflicts, isSudokuSolved, loadSudokuResult, parseSudokuPuzzle, saveSudokuResult, SUDOKU_SIZE } from '@/lib/sudoku'
 
 export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
   const puzzle = parseSudokuPuzzle(source)
-  const [board, setBoard] = useState<number[]>(() => puzzle ?? Array(81).fill(0))
+  const [savedSolution] = useState(() => puzzle ? loadSudokuResult(puzzle) : null)
+  const [board, setBoard] = useState<number[]>(() => savedSolution ?? puzzle ?? Array(81).fill(0))
   const [selected, setSelected] = useState(() => {
     const firstEmpty = puzzle?.findIndex((value) => value === 0) ?? -1
     return firstEmpty >= 0 ? firstEmpty : 0
   })
   const [message, setMessage] = useState('')
-  const [solved, setSolved] = useState(false)
+  const [solved, setSolved] = useState(savedSolution !== null)
+  const [storageError, setStorageError] = useState(false)
   const cells = useRef<Array<HTMLButtonElement | null>>([])
   const conflicts = getSudokuConflicts(board)
 
@@ -46,12 +48,16 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
   }
 
   const checkSolution = () => {
-    if (isSudokuSolved(board)) setSolved(true)
+    if (isSudokuSolved(board)) {
+      setSolved(true)
+      setStorageError(!saveSudokuResult(puzzle, board))
+    }
     else if (conflicts.size > 0) setMessage('Niektoré čísla sa opakujú v riadku, stĺpci alebo štvorci.')
     else setMessage('Ešte chýbajú čísla. Pokračuj a skús to znova.')
   }
 
   const resetGame = () => {
+    setStorageError(!clearSudokuResult(puzzle))
     setBoard(puzzle)
     const firstEmpty = puzzle.findIndex((value) => value === 0)
     setSelected(firstEmpty >= 0 ? firstEmpty : 0)
@@ -92,6 +98,7 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
           )
         })}
       </div>
+      {storageError && <p role="alert">Výsledok sa nepodarilo uložiť. Skontroluj, či je úložisko prehliadača dostupné.</p>}
       {solved ? (
         <div className="sudoku-reward" role="status" aria-live="polite">
           <div className="sudoku-cookie-art" aria-hidden="true">

@@ -258,10 +258,27 @@ test('sudoku puzzles require 81 valid cells and no conflicting clues', () => {
   assert.ok(sudoku.getSudokuConflicts([...solution.slice(0, 1) + '5' + solution.slice(2)].map(Number)).size > 0)
 })
 
+test('solved Sudoku results persist until explicitly reset', () => {
+  const puzzle = sudoku.parseSudokuPuzzle('530070000600195000098000060800060003400803001700020006060000280000419005000080079')
+  const solution = [...'534678912672195348198342567859761423426853791713924856961537284287419635345286179'].map(Number)
+  const records = new Map()
+  const storage = {
+    getItem: (key) => records.get(key) ?? null,
+    setItem: (key, value) => records.set(key, value),
+    removeItem: (key) => records.delete(key),
+  }
+
+  assert.equal(sudoku.saveSudokuResult(puzzle, solution, storage), true)
+  assert.deepEqual(sudoku.loadSudokuResult(puzzle, storage), solution)
+  assert.equal(sudoku.saveSudokuResult(puzzle, puzzle, storage), false)
+  assert.equal(sudoku.clearSudokuResult(puzzle, storage), true)
+  assert.equal(sudoku.loadSudokuResult(puzzle, storage), null)
+})
+
 test('sudoku entries render an accessible interactive board and reject malformed puzzles', () => {
   const puzzle = '530070000600195000098000060800060003400803001700020006060000280000419005000080079'
   const html = renderToString(createElement(SudokuGame, { puzzle }))
-  assert.ok(html.includes('Vianočné sudoku'))
+  assert.ok(html.includes('SUDOKUUUUUU'))
   assert.ok(html.includes('Hracia plocha sudoku'))
   assert.equal((html.match(/class="sudoku-cell/g) ?? []).length, 81)
   assert.ok(html.includes('Skontrolovať riešenie'))
