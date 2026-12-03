@@ -79,7 +79,7 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
             <Cookie size={54} strokeWidth={1.8} />
           </div>
           <span className="surprise-kicker">SLADKÁ ODMENA</span>
-          <h3>Dokázal/a si to!</h3>
+          <h3>Si šikulkaaaaaa</h3>
           <p className="surprise-card-text">Sudoku je vyriešené — táto cookie je za odmenu len pre teba.</p>
           <span className="sudoku-gift-note"><Gift size={16} aria-hidden="true" /> Malý darček za veľký výkon</span>
           <button type="button" className="calendar-action" onClick={resetGame}><RotateCcw size={16} aria-hidden="true" /> Zahrať znova</button>

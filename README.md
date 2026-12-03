@@ -30,7 +30,7 @@ Edit `public/advent-calendar.json` and use one entry per day:
     "1": { "type": "poem", "content": "In the quiet of the night" },
     "2": { "type": "link", "content": "https://example.com" },
     "3": { "type": "image", "content": "https://example.com/image.jpg" },
-    "4": { "type": "image", "content": "/images/sample.svg" },
+    "4": { "type": "image", "content": "/images/muchy.png" },
     "5": { "type": "audio", "content": "/audio/christmas-message.wav" },
     "6": { "type": "challenge", "content": "Make a cozy drink.", "funFact": "A little context for the challenge." },
     "7": { "type": "riddle", "content": "What has hands but cannot clap?", "answer": "A clock!" },
