@@ -275,14 +275,59 @@ test('solved Sudoku results persist until explicitly reset', () => {
   assert.equal(sudoku.loadSudokuResult(puzzle, storage), null)
 })
 
+test('Sudoku progress persists between visits and preserves puzzle clues', () => {
+  const puzzle = sudoku.parseSudokuPuzzle('530070000600195000098000060800060003400803001700020006060000280000419005000080079')
+  const progress = [...puzzle]
+  progress[2] = 4
+  const records = new Map()
+  const storage = {
+    getItem: (key) => records.get(key) ?? null,
+    setItem: (key, value) => records.set(key, value),
+    removeItem: (key) => records.delete(key),
+  }
+
+  assert.equal(sudoku.saveSudokuProgress(puzzle, progress, storage), true)
+  assert.deepEqual(sudoku.loadSudokuProgress(puzzle, storage), progress)
+  assert.equal(sudoku.loadSudokuResult(puzzle, storage), null)
+
+  const changedClue = [...progress]
+  changedClue[0] = 1
+  assert.equal(sudoku.saveSudokuProgress(puzzle, changedClue, storage), false)
+  assert.equal(sudoku.clearSudokuResult(puzzle, storage), true)
+  assert.equal(sudoku.loadSudokuProgress(puzzle, storage), null)
+})
+
 test('sudoku entries render an accessible interactive board and reject malformed puzzles', () => {
   const puzzle = '530070000600195000098000060800060003400803001700020006060000280000419005000080079'
   const html = renderToString(createElement(SudokuGame, { puzzle }))
-  assert.ok(html.includes('SUDOKUUUUUU'))
   assert.ok(html.includes('Hracia plocha sudoku'))
   assert.equal((html.match(/class="sudoku-cell/g) ?? []).length, 81)
   assert.ok(html.includes('Skontrolovať riešenie'))
+  assert.ok(html.includes('Resetovať sudoku'))
   assert.ok(renderToString(createElement(SudokuGame, { puzzle: 'invalid' })).includes('role="alert"'))
+})
+
+test('completed Sudoku hides the board and number pad while keeping the cookie and reset action', () => {
+  const puzzle = '530070000600195000098000060800060003400803001700020006060000280000419005000080079'
+  const solution = [...'534678912672195348198342567859761423426853791713924856961537284287419635345286179'].map(Number)
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: (key) => key === `advent-sudoku-result:${puzzle}` ? JSON.stringify(solution) : null,
+    },
+  })
+
+  try {
+    const html = renderToString(createElement(SudokuGame, { puzzle }))
+    assert.ok(!html.includes('class="sudoku-cell'))
+    assert.ok(!html.includes('sudoku-number-pad'))
+    assert.ok(html.includes('sudoku-cookie-art'))
+    assert.ok(html.includes('Zahrať znova'))
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
+    else delete globalThis.localStorage
+  }
 })
 
 test('new surprise types render accessible controls and errors for invalid data', () => {

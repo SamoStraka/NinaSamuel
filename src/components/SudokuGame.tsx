@@ -1,17 +1,17 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Cookie, Gift, RotateCcw, Sparkles } from 'lucide-react'
-import { clearSudokuResult, getSudokuConflicts, isSudokuSolved, loadSudokuResult, parseSudokuPuzzle, saveSudokuResult, SUDOKU_SIZE } from '@/lib/sudoku'
+import { clearSudokuResult, getSudokuConflicts, isSudokuSolved, loadSudokuProgress, parseSudokuPuzzle, saveSudokuProgress, saveSudokuResult, SUDOKU_SIZE } from '@/lib/sudoku'
 
 export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
-  const puzzle = parseSudokuPuzzle(source)
-  const [savedSolution] = useState(() => puzzle ? loadSudokuResult(puzzle) : null)
-  const [board, setBoard] = useState<number[]>(() => savedSolution ?? puzzle ?? Array(81).fill(0))
+  const puzzle = useMemo(() => parseSudokuPuzzle(source), [source])
+  const [savedProgress] = useState(() => puzzle ? loadSudokuProgress(puzzle) : null)
+  const [board, setBoard] = useState<number[]>(() => savedProgress ?? puzzle ?? Array(81).fill(0))
   const [selected, setSelected] = useState(() => {
     const firstEmpty = puzzle?.findIndex((value) => value === 0) ?? -1
     return firstEmpty >= 0 ? firstEmpty : 0
   })
   const [message, setMessage] = useState('')
-  const [solved, setSolved] = useState(savedSolution !== null)
+  const [solved, setSolved] = useState(() => savedProgress !== null && isSudokuSolved(savedProgress))
   const [storageError, setStorageError] = useState(false)
   const cells = useRef<Array<HTMLButtonElement | null>>([])
   const conflicts = getSudokuConflicts(board)
@@ -20,9 +20,14 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
     return <p role="alert" className="muted-copy">Toto sudoku nemá platný formát. Použi 81 číslic alebo bodiek a vyplňuj prázdne políčka nulou alebo bodkou.</p>
   }
 
+  const updateBoard = (nextBoard: number[]) => {
+    setBoard(nextBoard)
+    setStorageError(!saveSudokuProgress(puzzle, nextBoard))
+  }
+
   const enterDigit = (digit: number) => {
     if (solved || puzzle[selected] !== 0) return
-    setBoard((current) => current.map((value, index) => index === selected ? digit : value))
+    updateBoard(board.map((value, index) => index === selected ? digit : value))
     setMessage('')
   }
 
@@ -67,38 +72,6 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
 
   return (
     <section className="surprise-card surprise-sudoku" aria-label="Sudoku">
-      <span className="surprise-kicker">SUDOKUUUUUU</span>
-      <div className="sudoku-board" role="group" aria-label="Hracia plocha sudoku" onKeyDown={handleKeyDown}>
-        {board.map((value, index) => {
-          const row = Math.floor(index / SUDOKU_SIZE)
-          const column = index % SUDOKU_SIZE
-          const isGiven = puzzle[index] !== 0
-          const classNames = [
-            'sudoku-cell',
-            isGiven ? 'is-given' : '',
-            selected === index ? 'is-selected' : '',
-            conflicts.has(index) ? 'has-conflict' : '',
-            column === 2 || column === 5 ? 'box-right' : '',
-            row === 2 || row === 5 ? 'box-bottom' : '',
-          ].filter(Boolean).join(' ')
-          return (
-            <button
-              key={index}
-              ref={(element) => { cells.current[index] = element }}
-              type="button"
-              disabled={solved}
-              className={classNames}
-              tabIndex={selected === index ? 0 : -1}
-              aria-label={`Riadok ${row + 1}, stĺpec ${column + 1}: ${value || 'prázdne'}${isGiven ? ', zadané číslo' : ''}`}
-              aria-pressed={selected === index}
-              onClick={() => setSelected(index)}
-            >
-              {value || ''}
-            </button>
-          )
-        })}
-      </div>
-      {storageError && <p role="alert">Výsledok sa nepodarilo uložiť. Skontroluj, či je úložisko prehliadača dostupné.</p>}
       {solved ? (
         <div className="sudoku-reward" role="status" aria-live="polite">
           <div className="sudoku-cookie-art" aria-hidden="true">
@@ -113,6 +86,36 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
         </div>
       ) : (
         <>
+          <div className="sudoku-board" role="group" aria-label="Hracia plocha sudoku" onKeyDown={handleKeyDown}>
+            {board.map((value, index) => {
+              const row = Math.floor(index / SUDOKU_SIZE)
+              const column = index % SUDOKU_SIZE
+              const isGiven = puzzle[index] !== 0
+              const classNames = [
+                'sudoku-cell',
+                isGiven ? 'is-given' : '',
+                selected === index ? 'is-selected' : '',
+                conflicts.has(index) ? 'has-conflict' : '',
+                column === 2 || column === 5 ? 'box-right' : '',
+                row === 2 || row === 5 ? 'box-bottom' : '',
+              ].filter(Boolean).join(' ')
+              return (
+                <button
+                  key={index}
+                  ref={(element) => { cells.current[index] = element }}
+                  type="button"
+                  className={classNames}
+                  tabIndex={selected === index ? 0 : -1}
+                  aria-label={`Riadok ${row + 1}, stĺpec ${column + 1}: ${value || 'prázdne'}${isGiven ? ', zadané číslo' : ''}`}
+                  aria-pressed={selected === index}
+                  onClick={() => setSelected(index)}
+                >
+                  {value || ''}
+                </button>
+              )
+            })}
+          </div>
+          {storageError && <p role="alert">Pokrok sa nepodarilo uložiť. Skontroluj, či je úložisko prehliadača dostupné.</p>}
           <div className="sudoku-number-pad" aria-label="Vyber číslo">
             {Array.from({ length: SUDOKU_SIZE }, (_, index) => index + 1).map((digit) => (
               <button type="button" key={digit} className="sudoku-control" onClick={() => enterDigit(digit)} disabled={puzzle[selected] !== 0} aria-label={`Zadať ${digit}`}>{digit}</button>
@@ -120,6 +123,7 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
             <button type="button" className="sudoku-control sudoku-clear" onClick={() => enterDigit(0)} disabled={puzzle[selected] !== 0}>Vymazať</button>
           </div>
           <button type="button" className="calendar-action" onClick={checkSolution}>Skontrolovať riešenie</button>
+          <button type="button" className="calendar-action" onClick={resetGame}><RotateCcw size={16} aria-hidden="true" /> RESET</button>
           <p className="sudoku-message" role="status" aria-live="polite">{message || ' '}</p>
         </>
       )}

@@ -20,30 +20,39 @@ function preservesPuzzleClues(puzzle: readonly number[], board: readonly number[
 }
 
 export function loadSudokuResult(puzzle: readonly number[], storage?: SudokuStorage): number[] | null {
+  const board = loadSudokuProgress(puzzle, storage)
+  return board && isSudokuSolved(board) ? board : null
+}
+
+export function loadSudokuProgress(puzzle: readonly number[], storage?: SudokuStorage): number[] | null {
   try {
     const saved = (storage ?? globalThis.localStorage)?.getItem(sudokuResultKey(puzzle))
     if (!saved) return null
     const board: unknown = JSON.parse(saved)
-    return isSudokuBoard(board) && isSudokuSolved(board) && preservesPuzzleClues(puzzle, board)
+    return isSudokuBoard(board) && preservesPuzzleClues(puzzle, board)
       ? board
       : null
   } catch (error) {
-    console.warn('Could not read the saved Sudoku result', error)
+    console.warn('Could not read the saved Sudoku progress', error)
     return null
   }
 }
 
-export function saveSudokuResult(puzzle: readonly number[], board: readonly number[], storage?: SudokuStorage): boolean {
-  if (!isSudokuSolved(board) || !preservesPuzzleClues(puzzle, board)) return false
+export function saveSudokuProgress(puzzle: readonly number[], board: readonly number[], storage?: SudokuStorage): boolean {
+  if (!isSudokuBoard(board) || !preservesPuzzleClues(puzzle, board)) return false
   try {
     const target = storage ?? globalThis.localStorage
     if (!target) return false
     target.setItem(sudokuResultKey(puzzle), JSON.stringify(board))
     return true
   } catch (error) {
-    console.warn('Could not save the Sudoku result', error)
+    console.warn('Could not save the Sudoku progress', error)
     return false
   }
+}
+
+export function saveSudokuResult(puzzle: readonly number[], board: readonly number[], storage?: SudokuStorage): boolean {
+  return isSudokuSolved(board) && saveSudokuProgress(puzzle, board, storage)
 }
 
 export function clearSudokuResult(puzzle: readonly number[], storage?: SudokuStorage): boolean {
