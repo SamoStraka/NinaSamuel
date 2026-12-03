@@ -16,7 +16,7 @@
       },
       "4": {
         "type": "image",
-        "content": "/images/sample.svg"
+        "content": "/images/entp_intj.png"
       },
       "5": {
         "type": "audio",
@@ -33,8 +33,8 @@
       },
       "8": {
         "type": "coupon",
-        "content": "Ninka dnes získava kupón na spoločný filmový večer. Film vyberáš ty, deka a niečo dobré nesmú chýbať. Ulož si ho a dohodneme si večer, keď sa nikam neponáhľame.",
-        "image": "/images/cozy-evening-badge.svg"
+        "content": "Spoločný YES DAY - deň, kedy sa všetko, čo navrhneš, stane. Bez výhovoriek a bez obmedzení. Len radosť a zábava.",
+        "image": "/images/yes-day-badge.svg"
       },
       "9": {
         "type": "joke",

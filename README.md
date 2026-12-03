@@ -34,7 +34,7 @@ Edit `public/advent-calendar.json` and use one entry per day:
     "5": { "type": "audio", "content": "/audio/christmas-message.wav" },
     "6": { "type": "challenge", "content": "Make a cozy drink.", "funFact": "A little context for the challenge." },
     "7": { "type": "riddle", "content": "What has hands but cannot clap?", "answer": "A clock!" },
-    "8": { "type": "coupon", "content": "A cozy movie night together.", "image": "/images/cozy-evening-badge.svg" },
+    "8": { "type": "coupon", "content": "Spoločný YES DAY.", "image": "/images/yes-day-badge.svg" },
     "9": { "type": "joke", "content": "What do you call a snowman in summer?", "punchline": "A puddle!" },
     "10": { "type": "fact", "content": "Snowflakes have six sides." },
     "11": { "type": "quote", "content": "A little kindness goes a long way.", "author": "A friend" },

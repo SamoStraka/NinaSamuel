@@ -416,11 +416,11 @@ test('document declares Slovak and sample image text is localized', async () => 
   const [html, image, badge] = await Promise.all([
     readFile(new URL('../index.html', import.meta.url), 'utf8'),
     readFile(new URL('../public/images/sample.svg', import.meta.url), 'utf8'),
-    readFile(new URL('../public/images/cozy-evening-badge.svg', import.meta.url), 'utf8'),
+    readFile(new URL('../public/images/yes-day-badge.svg', import.meta.url), 'utf8'),
   ])
   assert.match(html, /<html lang="sk">/)
   assert.ok(image.includes('Veselé Vianoce'))
-  assert.ok(badge.includes('Útulný večer'))
+  assert.ok(badge.includes('YES DAY'))
 })
 
 test('mobile calendar has four columns and no breakpoint reduces the column count', async () => {

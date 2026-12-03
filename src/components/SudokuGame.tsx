@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
-import { Cookie, Gift, Sparkles } from 'lucide-react'
+import { Cookie, Gift, RotateCcw, Sparkles } from 'lucide-react'
 import { getSudokuConflicts, isSudokuSolved, parseSudokuPuzzle, SUDOKU_SIZE } from '@/lib/sudoku'
 
 export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
@@ -51,8 +51,17 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
     else setMessage('Ešte chýbajú čísla. Pokračuj a skús to znova.')
   }
 
+  const resetGame = () => {
+    setBoard(puzzle)
+    const firstEmpty = puzzle.findIndex((value) => value === 0)
+    setSelected(firstEmpty >= 0 ? firstEmpty : 0)
+    setMessage('')
+    setSolved(false)
+  }
+
   return (
     <section className="surprise-card surprise-sudoku" aria-label="Sudoku">
+      <span className="surprise-kicker">Vianočné sudoku</span>
       <div className="sudoku-board" role="group" aria-label="Hracia plocha sudoku" onKeyDown={handleKeyDown}>
         {board.map((value, index) => {
           const row = Math.floor(index / SUDOKU_SIZE)
@@ -93,6 +102,7 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
           <h3>Dokázal/a si to!</h3>
           <p className="surprise-card-text">Sudoku je vyriešené — táto cookie je za odmenu len pre teba.</p>
           <span className="sudoku-gift-note"><Gift size={16} aria-hidden="true" /> Malý darček za veľký výkon</span>
+          <button type="button" className="calendar-action" onClick={resetGame}><RotateCcw size={16} aria-hidden="true" /> Zahrať znova</button>
         </div>
       ) : (
         <>
