@@ -61,7 +61,7 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
 
   return (
     <section className="surprise-card surprise-sudoku" aria-label="Sudoku">
-      <span className="surprise-kicker">Vianočné sudoku</span>
+      <span className="surprise-kicker">SUDOKUUUUUU</span>
       <div className="sudoku-board" role="group" aria-label="Hracia plocha sudoku" onKeyDown={handleKeyDown}>
         {board.map((value, index) => {
           const row = Math.floor(index / SUDOKU_SIZE)
