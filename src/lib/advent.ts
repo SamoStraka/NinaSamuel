@@ -2,7 +2,7 @@ export const ADVENT_DAYS = 24
 
 export function getAdventCandleCount(now: Date): number {
   const year = now.getFullYear()
-  const christmas = new Date(year, 12, 25)
+  const christmas = new Date(year, 11, 25)
   const fourthSunday = 25 - (christmas.getDay() || 7)
   return Array.from({ length: 4 }, (_, index) =>
     new Date(year, 11, fourthSunday - (3 - index) * 7))
@@ -44,7 +44,7 @@ function parseDateOnly(value: unknown): { year: number; month: number; day: numb
 export function isAdventDayAvailable(day: number, now: Date = new Date(), unlockDate?: unknown): boolean {
   if (!Number.isInteger(day) || day < 1 || day > ADVENT_DAYS) return false
   const configured = parseDateOnly(unlockDate)
-  const target = configured ?? { year: now.getFullYear(), month: 11, day }
+  const target = configured ?? { year: now.getFullYear(), month: 12, day }
   const today = { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() }
   if (today.year !== target.year) return today.year > target.year
   if (today.month !== target.month) return today.month > target.month
