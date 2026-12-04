@@ -3,6 +3,8 @@ import { Camera, Check, Download, ExternalLink, Gift, Heart, Lightbulb, LockKeyh
 import { FestiveShell } from '@/components/FestiveShell'
 import ScratchCard from '@/components/ScratchCard'
 import SudokuGame from '@/components/SudokuGame'
+import PicturePuzzle from '@/components/PicturePuzzle'
+import CrosswordGame from '@/components/CrosswordGame'
 import AdventWreath from '@/components/AdventWreath'
 import { ADVENT_CONTENT_URL } from '@/config'
 import { ADVENT_DAYS, isAdventDayAvailable, isMorningMessageTime, isValidDayOrder, parseAdventContent, safeLocalMediaUrl, safeMediaUrl, shuffleDays, type AdventContent, type AdventEntry } from '@/lib/advent'
@@ -136,6 +138,12 @@ export function AdventEntryView({ day, entry }: { day: number; entry?: AdventEnt
   }
   if (entry.type === 'sudoku') {
     return <SudokuGame puzzle={entry.content} />
+  }
+  if (entry.type === 'puzzle') {
+    return <PicturePuzzle day={day} image={entry.content} />
+  }
+  if (entry.type === 'crossword') {
+    return <CrosswordGame day={day} puzzle={entry.crossword} resultMessage={entry.resultMessage} />
   }
   if (entry.type === 'joke') {
     return (

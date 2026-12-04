@@ -14,6 +14,10 @@ let AdventDialog
 let stickers
 let sudoku
 let SudokuGame
+let picturePuzzle
+let PicturePuzzle
+let PicturePuzzleBoard
+let crossword
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
@@ -21,8 +25,11 @@ before(async () => {
   advent = await server.ssrLoadModule('/src/lib/advent.ts')
   stickers = await server.ssrLoadModule('/src/lib/stickers.ts')
   sudoku = await server.ssrLoadModule('/src/lib/sudoku.ts')
+  picturePuzzle = await server.ssrLoadModule('/src/lib/puzzle.ts')
+  crossword = await server.ssrLoadModule('/src/lib/crossword.ts')
   ;({ default: AdventPage, AdventEntryView, AdventDialog } = await server.ssrLoadModule('/src/pages/AdventPage.tsx'))
   ;({ default: SudokuGame } = await server.ssrLoadModule('/src/components/SudokuGame.tsx'))
+  ;({ default: PicturePuzzle, PicturePuzzleBoard } = await server.ssrLoadModule('/src/components/PicturePuzzle.tsx'))
 })
 
 after(async () => {
@@ -238,19 +245,390 @@ test('challenge fun facts are optional and preserved when provided', () => {
   for (const day of [2, 3, 4]) assert.ok(!('funFact' in parsed[day]))
 })
 
+test('picture puzzles parse as calendar entries with shared optional fields', () => {
+  const parsed = advent.parseAdventContent({ days: {
+    5: { type: 'puzzle', content: '/images/muchy.png', morningMessage: 'Good morning', unlockDate: '2026-12-05' },
+  } })
+  assert.deepEqual(parsed[5], { type: 'puzzle', content: '/images/muchy.png', morningMessage: 'Good morning', unlockDate: '2026-12-05' })
+})
+
+test('crossword validates intersections, layout, numbering and Slovak letters', () => {
+  const clues = [
+    { clue: 'Zima', answer: 'sneh', row: 1, column: 1, direction: 'across' },
+    { clue: 'Na oblohe', answer: 'slnko', row: 1, column: 1, direction: 'down' },
+  ]
+  const puzzle = crossword.parseCrossword(clues)
+  assert.ok(puzzle)
+  assert.equal(puzzle.rows, 5)
+  assert.equal(puzzle.columns, 4)
+  assert.deepEqual(puzzle.clues.map((clue) => clue.number), [1, 1])
+  assert.deepEqual(puzzle.clues.map((clue) => clue.cells), [[0, 1, 2, 3], [0, 4, 8, 12, 16]])
+  assert.equal(crossword.normalizeCrosswordLetter('a\u0301'), 'Á')
+  assert.equal(crossword.normalizeCrosswordLetter('š'), 'Š')
+  assert.equal(crossword.normalizeCrosswordLetter('ß'), '')
+  assert.equal(crossword.parseCrossword([{ ...clues[0] }, { ...clues[1], answer: 'MRÁZ' }]), null)
+  assert.equal(crossword.parseCrossword([{ ...clues[0] }, { ...clues[1], row: 2 }]), null)
+  assert.equal(crossword.parseCrossword([{ ...clues[0] }, { ...clues[0], column: 2 }]), null)
+  assert.equal(crossword.parseCrossword([{ ...clues[0] }, { ...clues[1], answer: 'SNE H' }]), null)
+  assert.equal(crossword.parseCrossword([{ ...clues[0] }, { ...clues[1], row: 11 }]), null)
+  assert.equal(crossword.parseCrossword([{ ...clues[0] }]), null)
+})
+
+test('crossword progress is validated, isolated and solution respects diacritics', () => {
+  const clues = [
+    { clue: 'Prvá', answer: 'MÁM', row: 1, column: 1, direction: 'across' },
+    { clue: 'Druhá', answer: 'MÁK', row: 1, column: 1, direction: 'down' },
+  ]
+  const puzzle = crossword.parseCrossword(clues)
+  const records = new Map()
+  const storage = { getItem: (key) => records.get(key) ?? null, setItem: (key, value) => records.set(key, value) }
+  const solution = puzzle.solution.map((letter) => letter ?? '')
+  const progress = solution.map((letter, index) => index === 1 ? '' : letter)
+  assert.equal(crossword.isCrosswordSolved(puzzle, progress), false)
+  assert.equal(crossword.isCrosswordSolved(puzzle, solution), true)
+  assert.equal(crossword.isCrosswordSolved(puzzle, solution.map((letter) => letter === 'Á' ? 'A' : letter)), false)
+  assert.equal(crossword.saveCrosswordProgress(5, puzzle, progress, storage), true)
+  assert.deepEqual(crossword.loadCrosswordProgress(5, puzzle, storage), { board: progress, solved: false, podvody: 0 })
+  assert.equal(crossword.loadCrosswordProgress(6, puzzle, storage), null)
+  const renamed = crossword.parseCrossword(clues.map((clue) => ({ ...clue, clue: 'Zmenená otázka' })))
+  assert.deepEqual(crossword.loadCrosswordProgress(5, renamed, storage), { board: progress, solved: false, podvody: 0 })
+  const changed = crossword.parseCrossword([clues[0], { ...clues[1], answer: 'MÁM' }])
+  assert.equal(crossword.loadCrosswordProgress(5, changed, storage), null)
+  assert.equal(crossword.saveCrosswordProgress(5, puzzle, ['invalid'], storage), false)
+  assert.equal(crossword.saveCrosswordProgress(5, puzzle, progress, storage, true), false)
+  assert.equal(crossword.saveCrosswordProgress(5, puzzle, solution, storage, true), true)
+  assert.deepEqual(crossword.loadCrosswordProgress(5, puzzle, storage), { board: solution, solved: true, podvody: 0 })
+  const key = [...records.keys()][0]
+  records.set(key, JSON.stringify(progress))
+  assert.deepEqual(crossword.loadCrosswordProgress(5, puzzle, storage), { board: progress, solved: false, podvody: 0 })
+  records.set(key, JSON.stringify({ board: progress, solved: true }))
+  assert.deepEqual(crossword.loadCrosswordProgress(5, puzzle, storage), { board: progress, solved: false, podvody: 0 })
+})
+
+test('crossword check requires all answers even when the secret column is correct', () => {
+  const clues = [
+    { clue: 'A', answer: 'SNEH', row: 1, column: 1, direction: 'across' },
+    { clue: 'B', answer: 'DOMOV', row: 2, column: 1, direction: 'across' },
+  ]
+  const puzzle = crossword.parseCrossword(clues, 2)
+  const solution = puzzle.solution.map((letter) => letter ?? '')
+  const secretOnly = solution.map((letter, index) => puzzle.secretCells.includes(index) ? letter : '')
+  assert.equal(crossword.checkCrosswordSolution(puzzle, secretOnly), 'cheating')
+  const wrongAnswer = [...solution]
+  wrongAnswer[0] = 'X'
+  assert.equal(crossword.checkCrosswordSolution(puzzle, wrongAnswer), 'cheating')
+  wrongAnswer[puzzle.secretCells[0]] = 'X'
+  assert.equal(crossword.checkCrosswordSolution(puzzle, wrongAnswer), 'incorrect')
+  assert.equal(crossword.checkCrosswordSolution(puzzle, solution.map(() => '')), 'incorrect')
+  assert.equal(crossword.checkCrosswordSolution(puzzle, solution), 'solved')
+  const ordinary = crossword.parseCrossword([
+    clues[0],
+    { clue: 'C', answer: 'SLNKO', row: 1, column: 1, direction: 'down' },
+  ])
+  assert.equal(crossword.checkCrosswordSolution(ordinary, ordinary.solution.map(() => '')), 'incorrect')
+  assert.equal(crossword.checkCrosswordSolution(ordinary, ordinary.solution.map((letter) => letter ?? '')), 'solved')
+})
+
+test('crossword podvody persists through progress, completion and restart and validates saved counts', () => {
+  const puzzle = crossword.parseCrossword([
+    { clue: 'A', answer: 'SNEH', row: 1, column: 1, direction: 'across' },
+    { clue: 'B', answer: 'DOMOV', row: 2, column: 1, direction: 'across' },
+  ], 2)
+  const records = new Map()
+  const storage = { getItem: (key) => records.get(key) ?? null, setItem: (key, value) => records.set(key, value) }
+  const solution = puzzle.solution.map((letter) => letter ?? '')
+  const secretOnly = solution.map((letter, index) => puzzle.secretCells.includes(index) ? letter : '')
+  assert.equal(crossword.saveCrosswordProgress(5, puzzle, secretOnly, storage, true), false)
+  for (const podvody of [1, 2]) {
+    assert.equal(crossword.saveCrosswordProgress(5, puzzle, secretOnly, storage, false, podvody), true)
+    assert.deepEqual(crossword.loadCrosswordProgress(5, puzzle, storage), { board: secretOnly, solved: false, podvody })
+  }
+  assert.equal(crossword.loadCrosswordProgress(6, puzzle, storage), null)
+  assert.equal(crossword.saveCrosswordProgress(5, puzzle, solution, storage, true, 2), true)
+  assert.deepEqual(crossword.loadCrosswordProgress(5, puzzle, storage), { board: solution, solved: true, podvody: 2 })
+  const empty = solution.map(() => '')
+  assert.equal(crossword.saveCrosswordProgress(5, puzzle, empty, storage, false, 2), true)
+  assert.deepEqual(crossword.loadCrosswordProgress(5, puzzle, storage), { board: empty, solved: false, podvody: 2 })
+  const key = [...records.keys()][0]
+  for (const podvody of [-1, 1.5, '2', null, Number.MAX_SAFE_INTEGER + 1]) {
+    assert.equal(crossword.saveCrosswordProgress(5, puzzle, empty, storage, false, podvody), false)
+    records.set(key, JSON.stringify({ board: empty, solved: false, podvody }))
+    assert.equal(crossword.loadCrosswordProgress(5, puzzle, storage), null)
+  }
+  records.set(key, JSON.stringify({ board: secretOnly, solved: true }))
+  assert.deepEqual(crossword.loadCrosswordProgress(5, puzzle, storage), { board: secretOnly, solved: false, podvody: 0 })
+  records.set(key, JSON.stringify({ board: solution, solved: true }))
+  assert.deepEqual(crossword.loadCrosswordProgress(5, puzzle, storage), { board: solution, solved: true, podvody: 0 })
+})
+
+test('unfinished crossword restores entered letters and deletions on reopening', (t) => {
+  const puzzle = crossword.parseCrossword([
+    { clue: 'Prvá', answer: 'MÁM', row: 1, column: 1, direction: 'across' },
+    { clue: 'Druhá', answer: 'MÁK', row: 1, column: 1, direction: 'down' },
+  ])
+  const records = new Map()
+  const storage = { getItem: (key) => records.get(key) ?? null, setItem: (key, value) => records.set(key, value) }
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: storage })
+  t.after(() => {
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
+    else delete globalThis.localStorage
+  })
+  const board = puzzle.solution.map(() => '')
+  board[0] = 'Z'
+  board[1] = 'Á'
+  const render = (day = 5) => renderToString(createElement(AdventEntryView, {
+    day, entry: { type: 'crossword', content: 'Clues', crossword: puzzle },
+  }))
+  const values = (html) => [...html.matchAll(/<input\b[^>]*\bvalue="([^"]*)"/g)].map((match) => match[1])
+
+  assert.equal(crossword.saveCrosswordProgress(5, puzzle, board), true)
+  assert.deepEqual(values(render()), ['Z', 'Á', '', '', ''])
+  assert.deepEqual(values(render(6)), ['', '', '', '', ''])
+  assert.ok(render().includes('crossword-board'))
+  board[1] = ''
+  assert.equal(crossword.saveCrosswordProgress(5, puzzle, board), true)
+  assert.deepEqual(values(render()), ['Z', '', '', '', ''])
+})
+
+test('crossword storage failures are reported without losing playable progress', (t) => {
+  const puzzle = crossword.parseCrossword([
+    { clue: 'Prvá', answer: 'MÁM', row: 1, column: 1, direction: 'across' },
+    { clue: 'Druhá', answer: 'MÁK', row: 1, column: 1, direction: 'down' },
+  ])
+  const error = new Error('Storage unavailable')
+  const storage = {
+    getItem: () => { throw error },
+    setItem: () => { throw error },
+  }
+  const warn = t.mock.method(console, 'warn', () => {})
+  assert.equal(crossword.loadCrosswordProgress(5, puzzle, storage), null)
+  assert.equal(crossword.saveCrosswordProgress(5, puzzle, puzzle.solution.map(() => ''), storage), false)
+  assert.equal(warn.mock.callCount(), 2)
+  assert.ok(warn.mock.calls.every((call) => call.arguments[1] === error))
+})
+
+test('crossword entries render clues and accessible cells and report invalid layouts', () => {
+  const clues = [
+    { clue: 'Zima', answer: 'SNEH', row: 1, column: 1, direction: 'across' },
+    { clue: 'Na oblohe', answer: 'SLNKO', row: 1, column: 1, direction: 'down' },
+  ]
+  const parsed = advent.parseAdventContent({ days: { 5: {
+    type: 'crossword', content: 'Vyplň krížovku.', clues, morningMessage: 'Dobré ráno',
+  } } })[5]
+  assert.equal(parsed.type, 'crossword')
+  assert.equal(parsed.morningMessage, 'Dobré ráno')
+  const html = renderToString(createElement(AdventEntryView, { day: 5, entry: parsed }))
+  assert.ok(html.includes('Hracia plocha krížovky'))
+  assert.ok(html.includes('Vodorovne'))
+  assert.ok(html.includes('Zvisle'))
+  assert.ok(html.includes('Zima'))
+  assert.equal((html.match(/<input\b/g) ?? []).length, 8)
+  const invalid = advent.parseAdventContent({ days: { 5: { type: 'crossword', content: 'Krížovka', clues: [] } } })[5]
+  assert.ok(renderToString(createElement(AdventEntryView, { day: 5, entry: invalid })).includes('role="alert"'))
+})
+
+test('crossword entries load without content while other entry types still require it', () => {
+  const clues = [
+    { clue: 'A', answer: 'SNEH', row: 1, column: 1, direction: 'across' },
+    { clue: 'B', answer: 'DOMOV', row: 2, column: 1, direction: 'across' },
+  ]
+  for (const content of [undefined, '', '   ']) {
+    const parsed = advent.parseAdventContent({ days: {
+      5: { type: 'crossword', content, clues, secretColumn: 2 },
+      6: { type: 'poem', content },
+    } })
+    assert.equal(parsed[5].type, 'crossword')
+    assert.ok(parsed[5].crossword)
+    assert.equal(parsed[6], undefined)
+    const html = renderToString(createElement(AdventEntryView, { day: 5, entry: parsed[5] }))
+    assert.equal((html.match(/<input\b/g) ?? []).length, 9)
+  }
+  const invalid = advent.parseAdventContent({ days: { 5: { type: 'crossword', clues: [] } } })[5]
+  assert.ok(renderToString(createElement(AdventEntryView, { day: 5, entry: invalid })).includes('role="alert"'))
+})
+
+test('day 5 contains a valid solvable crossword without introductory content', async () => {
+  const sample = JSON.parse(await readFile(new URL('../public/advent-calendar.json', import.meta.url), 'utf8'))
+  const entry = advent.parseAdventContent(sample)[5]
+  assert.ok(entry)
+  assert.equal(entry.type, 'crossword')
+  assert.equal(entry.content, '')
+  assert.ok(entry.resultMessage.includes('{answer}'))
+  assert.ok(entry.crossword)
+  assert.equal(entry.crossword.clues.length, 6)
+  assert.ok(entry.crossword.clues.every((clue) => clue.direction === 'across'))
+  const solution = entry.crossword.solution.map((letter) => letter ?? '')
+  assert.ok(crossword.isCrosswordSolved(entry.crossword, solution))
+  assert.equal(crossword.getCrosswordSecret(entry.crossword, solution), 'MESIAC')
+  const incomplete = [...solution]
+  incomplete[entry.crossword.clues[0].cells[1]] = ''
+  assert.equal(crossword.getCrosswordSecret(entry.crossword, incomplete), 'MESIAC')
+  const secretOnly = solution.map((letter, index) => entry.crossword.secretCells.includes(index) ? letter : '')
+  assert.equal(crossword.getCrosswordSecret(entry.crossword, secretOnly), 'MESIAC')
+  const wrongSecret = [...secretOnly]
+  wrongSecret[entry.crossword.secretCells[0]] = 'X'
+  assert.equal(crossword.getCrosswordSecret(entry.crossword, wrongSecret), null)
+  wrongSecret[entry.crossword.secretCells[0]] = ''
+  assert.equal(crossword.getCrosswordSecret(entry.crossword, wrongSecret), null)
+  assert.equal(crossword.getCrosswordSecret(entry.crossword, secretOnly.slice(1)), null)
+  const html = renderToString(createElement(AdventEntryView, { day: 5, entry }))
+  assert.equal((html.match(/crossword-cell is-secret/g) ?? []).length, 6)
+  assert.equal((html.match(/<input\b/g) ?? []).length, 37)
+  assert.ok(!html.includes('Zvisle'))
+  assert.ok(!html.includes('MESIAC'))
+  assert.ok(html.includes('Skontrolovať riešenie'))
+})
+
+test('secret crosswords require an across answer crossing every row of the secret column', () => {
+  const clues = [
+    { clue: 'A', answer: 'SNEH', row: 1, column: 1, direction: 'across' },
+    { clue: 'B', answer: 'DOMOV', row: 2, column: 1, direction: 'across' },
+  ]
+  assert.ok(crossword.parseCrossword(clues, 2))
+  assert.equal(crossword.parseCrossword(clues, 6), null)
+  assert.equal(crossword.parseCrossword(clues, 0), null)
+  assert.equal(crossword.parseCrossword(clues, '2'), null)
+  assert.equal(crossword.parseCrossword([clues[0], { ...clues[1], row: 3 }], 2), null)
+  assert.equal(crossword.parseCrossword([clues[0], { ...clues[1], direction: 'down' }], 2), null)
+  assert.equal(crossword.parseCrossword(clues), null)
+})
+
+test('checked crossword result hides grid on revisit, while unchecked answers do not', () => {
+  const puzzle = crossword.parseCrossword([
+    { clue: 'A', answer: 'SNEH', row: 1, column: 1, direction: 'across' },
+    { clue: 'B', answer: 'DOMOV', row: 2, column: 1, direction: 'across' },
+  ], 2)
+  const board = puzzle.solution.map((letter) => letter ?? '')
+  const records = new Map()
+  const storage = { getItem: (key) => records.get(key) ?? null, setItem: (key, value) => records.set(key, value) }
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: storage })
+  try {
+    assert.equal(crossword.saveCrosswordProgress(21, puzzle, board, storage), true)
+    const render = () => renderToString(createElement(AdventEntryView, { day: 21, entry: { type: 'crossword', content: 'Clues', crossword: puzzle } }))
+    assert.ok(render().includes('crossword-board'))
+    assert.equal(crossword.saveCrosswordProgress(21, puzzle, board, storage, true), true)
+    const solved = render()
+    assert.ok(solved.includes('>NO</p>'))
+    assert.ok(solved.includes('Zahrať znova'))
+    assert.ok(!solved.includes('crossword-board'))
+    assert.ok(!solved.includes('crossword-clues'))
+    assert.ok(!solved.includes('Skontrolovať riešenie'))
+    const renderMessage = (resultMessage) => renderToString(createElement(AdventEntryView, {
+      day: 21, entry: { type: 'crossword', content: 'Clues', crossword: puzzle, resultMessage },
+    }))
+    const message = renderMessage('Prajem ti {answer} a všetko dobré!')
+    assert.ok(message.includes('Prajem ti <strong class="crossword-result-answer">NO</strong> a všetko dobré!'))
+    assert.ok(!message.includes('crossword-board'))
+    assert.ok(message.includes('Zahrať znova'))
+    assert.ok(renderMessage('Neplatná správa').includes('role="alert"'))
+    assert.ok(renderMessage('{answer} {answer}').includes('role="alert"'))
+    const empty = puzzle.solution.map(() => '')
+    assert.equal(crossword.saveCrosswordProgress(21, puzzle, empty, storage), true)
+    assert.ok(render().includes('crossword-board'))
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
+    else delete globalThis.localStorage
+  }
+})
+
+test('picture puzzle shuffle is solvable and moves respect board boundaries', () => {
+  const solved = [1, 2, 3, 4, 5, 6, 7, 8, 0]
+  assert.ok(picturePuzzle.isPuzzleSolved(solved))
+  assert.equal(picturePuzzle.movePuzzleTile(solved, 0), null)
+  assert.equal(picturePuzzle.movePuzzleTile(solved, 8), null)
+  assert.equal(picturePuzzle.movePuzzleTile([1, 2, 0, 3, 4, 5, 6, 7, 8], 3), null)
+  assert.deepEqual(picturePuzzle.movePuzzleTile(solved, 7), [1, 2, 3, 4, 5, 6, 7, 0, 8])
+  assert.deepEqual(picturePuzzle.movePuzzleTile([1, 2, 3, 4, 5, 6, 7, 0, 8], 8), solved)
+
+  const storage = { getItem: () => null, setItem: () => {} }
+  for (let seed = 0; seed < 100; seed++) {
+    let state = seed + 1
+    const board = picturePuzzle.shufflePuzzle(() => {
+      state = (state * 16807) % 2147483647
+      return (state - 1) / 2147483646
+    })
+
+    assert.equal(picturePuzzle.isPuzzleSolved(board), false)
+    assert.equal(picturePuzzle.savePuzzleProgress(5, '/image', board, storage), true)
+  }
+  assert.equal(picturePuzzle.savePuzzleProgress(5, '/image', [2, 1, 3, 4, 5, 6, 7, 8, 0], storage), false)
+  assert.equal(picturePuzzle.savePuzzleProgress(5, '/image', [1, 1, 3, 4, 5, 6, 7, 8, 0], storage), false)
+})
+
+test('picture puzzle keeps unique stable tile keys and exactly one empty cell through moves', () => {
+  let board = [1, 2, 3, 4, 5, 6, 7, 0, 8]
+  for (const move of [4, 3, 6, 7, 4, 5]) {
+    const children = PicturePuzzleBoard({ board, src: '/image.png', onMove: () => {}, onImageError: () => {} }).props.children
+    assert.equal(children.length, 9)
+    assert.equal(new Set(children.map((child) => child.key)).size, 9)
+    assert.equal(children.filter((child) => child.props.className === 'picture-puzzle-empty').length, 1)
+    for (let index = 0; index < board.length; index++) {
+      assert.equal(children[index].key, board[index] === 0 ? 'empty' : `tile-${board[index]}`)
+    }
+    const next = picturePuzzle.movePuzzleTile(board, move)
+    assert.ok(next, `move at ${move} should be valid`)
+    board = next
+  }
+})
+
+test('picture puzzle progress is isolated by day and image and invalid saves are rejected', () => {
+  const records = new Map()
+  const storage = {
+    getItem: (key) => records.get(key) ?? null,
+    setItem: (key, value) => records.set(key, value),
+  }
+  const board = [1, 2, 3, 4, 5, 6, 7, 0, 8]
+  assert.equal(picturePuzzle.savePuzzleProgress(5, '/image.png', board, storage), true)
+  assert.deepEqual(picturePuzzle.loadPuzzleProgress(5, '/image.png', storage), board)
+  assert.equal(picturePuzzle.loadPuzzleProgress(6, '/image.png', storage), null)
+  assert.equal(picturePuzzle.loadPuzzleProgress(5, '/other.png', storage), null)
+  records.set('advent-picture-puzzle:5:/image.png', JSON.stringify([2, 1, 3, 4, 5, 6, 7, 8, 0]))
+  assert.equal(picturePuzzle.loadPuzzleProgress(5, '/image.png', storage), null)
+  assert.equal(picturePuzzle.savePuzzleProgress(5, '/image.png', board, { setItem: () => { throw new Error('unavailable') } }), false)
+})
+
+test('picture puzzle renders accessible tiles, finished image and invalid image errors', () => {
+  const entry = advent.parseAdventContent({ days: { 5: { type: 'puzzle', content: '/images/muchy.png' } } })[5]
+  const html = renderToString(createElement(AdventEntryView, { day: 5, entry }))
+  assert.ok(html.includes('surprise-picture-puzzle'))
+  assert.ok(html.includes('Hracia plocha obrázkovej skladačky'))
+  assert.equal((html.match(/class="picture-puzzle-tile"/g) ?? []).length, 8)
+  assert.ok(!html.includes('picture-puzzle-number'))
+  assert.ok(html.includes('aria-label="Dielik '))
+  assert.ok(html.includes('Zamiešať znova'))
+  assert.ok(renderToString(createElement(PicturePuzzle, { day: 5, image: 'javascript:alert(1)' })).includes('role="alert"'))
+
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: { getItem: () => JSON.stringify([1, 2, 3, 4, 5, 6, 7, 8, 0]) },
+  })
+  try {
+    const complete = renderToString(createElement(PicturePuzzle, { day: 5, image: '/images/muchy.png' }))
+    assert.ok(complete.includes('Podarilo sa!'))
+    assert.ok(complete.includes('Poskladaný obrázok na deň 5'))
+    assert.ok(!complete.includes('picture-puzzle-board'))
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
+    else delete globalThis.localStorage
+  }
+})
+
 test('morning messages are optional and preserved for every surprise type', () => {
-  const types = ['poem', 'link', 'image', 'online_image', 'audio', 'challenge', 'riddle', 'coupon', 'joke', 'fact', 'quote', 'sudoku']
+  const types = ['poem', 'link', 'image', 'online_image', 'audio', 'challenge', 'riddle', 'coupon', 'joke', 'fact', 'quote', 'sudoku', 'puzzle']
   const days = Object.fromEntries(types.map((type, index) => [
     index + 1, { type, content: 'surprise', morningMessage: 'Good morning!\nA little note.' },
   ]))
-  days[13] = { type: 'poem', content: 'surprise', morningMessage: '  ' }
-  days[14] = { type: 'poem', content: 'surprise', morningMessage: 123 }
+  days[14] = { type: 'poem', content: 'surprise', morningMessage: '  ' }
+  days[15] = { type: 'poem', content: 'surprise', morningMessage: 123 }
   const parsed = advent.parseAdventContent({ days })
   for (let day = 1; day <= types.length; day++) {
     assert.equal(parsed[day].morningMessage, 'Good morning!\nA little note.')
   }
-  assert.ok(!('morningMessage' in parsed[13]))
   assert.ok(!('morningMessage' in parsed[14]))
+  assert.ok(!('morningMessage' in parsed[15]))
 })
 
 test('morning messages use the local day and stop exactly at 9:00', () => {
@@ -271,7 +649,7 @@ test('morning messages use the local day and stop exactly at 9:00', () => {
 
 test('dialog shows the morning message only after opening and for the configured date', (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 11, 6, 8, 59, 59) })
-  const types = ['poem', 'link', 'image', 'audio', 'challenge', 'riddle', 'coupon', 'joke', 'fact', 'quote', 'sudoku']
+  const types = ['poem', 'link', 'image', 'audio', 'challenge', 'riddle', 'coupon', 'joke', 'fact', 'quote', 'sudoku', 'puzzle']
   const render = (entry, opened = true, loading = false, loadError = false) => renderToString(createElement(AdventDialog, {
     day: 5, entry, opened, loading, loadError,
     onReveal: () => {}, onClose: () => {}, onRetry: () => {},

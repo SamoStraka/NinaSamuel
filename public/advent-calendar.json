@@ -20,12 +20,22 @@
         "morningMessage": "Dobré ráno nedočkavé zlatíčko .. have a nice day"
       },
       "5": {
-        "type": "audio",
-        "content": "/audio/christmas-message.wav",
-        "morningMessage": "Ranné vtáčiky spievajú, víkendové ránko je tu .. btw vstávaš skoro na víkend"
+        "type": "crossword",
+        "secretColumn": 5,
+        "resultMessage": "Ďakujem ti za krásny prevý {answer} spolu.",
+        "clues": [
+          { "clue": "Ninkina aktuálne najobľúbenejšia zelenina", "answer": "MRKVA", "row": 1, "column": 5, "direction": "across" },
+          { "clue": "Jednotka rádioaktivity založená na banánoch", "answer": "BED", "row": 2, "column": 4, "direction": "across" },
+          { "clue": "Barbora je patrónkou", "answer": "DELOSTRELCOV", "row": 3, "column": 1, "direction": "across" },
+          { "clue": "Miesto kde sme sa oficiálne dali dokopy", "answer": "CINTORÍN", "row": 4, "column": 4, "direction": "across" },
+          { "clue": "Stredné meno Samuelovej sestry Sofie", "answer": "KLÁRA", "row": 5, "column": 1, "direction": "across" },
+          { "clue": "Ninka si myslí, že je (aj reálne je)", "answer": "COOL", "row": 6, "column": 5, "direction": "across" }
+        ],
+        "morningMessage": "Potrápila si sa takto z rána? Posielam ti extra pusinku za odhodlanie. 😘"
       },
       "6": {
         "type": "challenge",
+        "content": "Mikulášska misia na dnes: urob niekomu nečakanú radosť. Stačí milá správa, úsmev alebo kúsok mrkvy.",
         "morningMessage": "Bude dnes morning coffee?"
       },
       "7": {
@@ -36,7 +46,7 @@
       },
       "8": {
         "type": "coupon",
-        "content": "Spoločný YES DAY - deň, kedy sa všetko, čo navrhneš, stane. Bez výhovoriek a bez obmedzení. Len radosť a zábava.",
+        "content": "Spoločný YES DAY - deň, kedy sa všetko, čo navrhneš, stane. Žiadne výhovorky a obmedzenia. Len radosť a randomness.",
         "image": "/images/yes-day-badge.svg"
       },
       "9": {
@@ -57,8 +67,9 @@
         "content": "003020600900305001001806400008102900700000008006708200002609500800203009005010300"
       },
       "13": {
-        "type": "poem",
-        "content": "Za oknom sa mesto tíši,\nvečer kreslí tiene v skrýši.\nNinka hrnček v dlaniach hreje,\nmalé svetlo sa jej smeje.\nNech je dnes aj v srdci tíško,\nVianoce sú zase blízko."
+        "type": "coupon",
+        "content": "Spoločný YES DAY - deň, kedy sa všetko, čo navrhneš, stane. Žiadne výhovorky a obmedzenia. Len radosť a randomness.",
+        "image": "/images/yes-day-badge.svg"
       },
       "14": {
         "type": "fact",
@@ -91,8 +102,9 @@
         "content": "Štyri sviečky tíško hrejú,\nmalé plamienky sa smejú.\nKaždá stráži kúsok priania,\npokojného očakávania.\nNech ich svetlo Ninku hladí,\nnech jej žiadny zhon nevadí."
       },
       "21": {
-        "type": "fact",
-        "content": "Okolo 21. decembra nastáva na severnej pologuli zimný slnovrat, keď máme najkratší deň v roku. Potom začne denného svetla pomaly pribúdať. Aj keď si to spočiatku takmer nevšimneme, svetlejšie dni už budú na ceste."
+        "type": "audio",
+        "content": "/audio/christmas-message.wav",
+        "morningMessage": "Ranné vtáčiky spievajú, víkendové ránko je tu .. btw vstávaš skoro na víkend"
       },
       "22": {
         "type": "riddle",

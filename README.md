@@ -38,13 +38,22 @@ Edit `public/advent-calendar.json` and use one entry per day:
     "9": { "type": "joke", "content": "What do you call a snowman in summer?", "punchline": "A puddle!" },
     "10": { "type": "fact", "content": "Snowflakes have six sides." },
     "11": { "type": "quote", "content": "A little kindness goes a long way.", "author": "A friend" },
-    "12": { "type": "sudoku", "content": "530070000600195000098000060800060003400803001700020006060000280000419005000080079" }
+    "12": { "type": "sudoku", "content": "530070000600195000098000060800060003400803001700020006060000280000419005000080079" },
+    "13": { "type": "puzzle", "content": "/images/muchy.png" },
+    "14": {
+      "type": "crossword",
+      "content": "Vyplň krížovku podľa otázok.",
+      "clues": [
+        { "clue": "Biely zimný poprašok", "answer": "SNEH", "row": 1, "column": 1, "direction": "across" },
+        { "clue": "Je na oblohe počas dňa", "answer": "SLNKO", "row": 1, "column": 1, "direction": "down" }
+      ]
+    }
   }
 }
 ```
 
 Supported types are `poem`, `link`, `image` (`online_image` is also accepted),
-`audio`, `challenge`, `riddle`, `coupon`, `joke`, `fact`, `quote`, and `sudoku`. Sudoku `content`
+`audio`, `challenge`, `riddle`, `coupon`, `joke`, `fact`, `quote`, `sudoku`, `puzzle`, and `crossword`. Sudoku `content`
 is an 81-character row-major grid; use `0` or `.` for empty cells. The game checks completed rows,
 columns, and 3×3 squares and does not require a separate solution field. Other types use `content` for the text or
 media URL; challenges may include a `funFact` revealed on request, riddles also need an `answer`, jokes need a `punchline`, quotes may include an `author`,
@@ -56,6 +65,38 @@ images or audio must use HTTP or HTTPS. Audio formats depend on browser
 support; MP3, M4A, and WAV are common choices. The sample audio and badge
 can be replaced with your own files. Days without content show a placeholder.
 
+For `puzzle`, set `content` to a local image path or HTTP(S) image URL. The
+image is cropped to a square and shuffled into a solvable 3×3 sliding puzzle.
+Tap or use the keyboard to move a tile next to the empty space; the complete
+image appears when solved. Progress is saved on the device for each day and
+image, and the shuffle button starts a new puzzle.
+
+For `crossword`, `content` is optional and is not displayed; `clues` is an array of at
+least two objects with `clue`, `answer`, `row`, `column`, and `direction`.
+Rows and columns are 1-based; directions are `across` and `down`. Answers
+must contain letters only (including Slovak diacritics), fit within a 12×12
+grid, and form one connected crossword with matching letters at intersections.
+Answers in the same direction cannot overlap. Clue numbers are assigned
+automatically. Answers are case-insensitive but diacritics must match. Progress
+is saved automatically after every letter or deletion in this browser, and
+restored when reopening the crossword or refreshing the page. Saves are kept
+per day and layout; editing the clues does not erase them, while changing
+the answers or their positions starts a new board.
+
+For a horizontal-only crossword with a vertical secret, add `secretColumn`
+(a 1-based column number) and use only `across` clues, one per consecutive
+row starting at 1. Each answer must cross that column. Its cells are
+highlighted. The check button validates every answer, not just the secret column.
+If the secret column is correct but any other answer cell is wrong or empty,
+it shows "Ojojoj niekto tu podvádza" and increments `podvody` in the saved
+crossword progress. This counter persists across reloads and game restarts.
+After a successful check the crossword is hidden, and the result remains
+available on revisits until the replay button starts a fresh game.
+Optionally add `"resultMessage": "Prajem ti najkrajšie {answer}!"` to display
+a sentence instead of the word alone. Include `{answer}` exactly once; it is
+replaced with the solved word and highlighted. Without a message, the word is
+shown by itself.
+
 Any entry can include an optional `morningMessage` string. It appears alongside
 the surprise after the door is opened, including on revisits, only from local
 midnight until 9:00 a.m. on that door's date. By default this is December N
@@ -63,8 +104,8 @@ for day N; if an entry has a valid `unlockDate` (or its `date` alias) in
 `YYYY-MM-DD` format, that date is used instead. The message disappears at 9:00
 even if the surprise remains open.
 
-The bundled calendar fills all 24 days with Slovak Advent surprises and uses
-every supported type. Days 1 and 2 introduce the tone; the remaining days mix
+The bundled calendar fills all 24 days with Slovak Advent surprises. Days 1
+and 2 introduce the tone; the remaining days mix
 poems, facts, puzzles, small challenges, and gifts.
 
 ## Build and run with Docker
