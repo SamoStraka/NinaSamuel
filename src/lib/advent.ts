@@ -10,7 +10,7 @@ export function getAdventCandleCount(now: Date): number {
 }
 
 export type AdventType = 'poem' | 'link' | 'image' | 'audio' | 'challenge' | 'riddle' | 'coupon' | 'joke' | 'fact' | 'quote' | 'sudoku'
-export type AdventEntry =
+export type AdventEntry = (
   | { type: 'poem' | 'link' | 'image' | 'audio' | 'fact'; content: string }
   | { type: 'challenge'; content: string; funFact?: string }
   | { type: 'riddle'; content: string; answer: string | null }
@@ -18,9 +18,8 @@ export type AdventEntry =
   | { type: 'coupon'; content: string; image: string | null }
   | { type: 'quote'; content: string; author: string | null }
   | { type: 'sudoku'; content: string }
+) & { unlockDate?: string; morningMessage?: string }
 export type AdventContent = Record<number, AdventEntry>
-
-type AdventEntryWithUnlockDate = AdventEntry & { unlockDate?: string }
 
 export function nextUnopenedDay(opened: ReadonlySet<number>): number | null {
   for (let day = 1; day <= ADVENT_DAYS; day++) {
@@ -52,6 +51,12 @@ export function isAdventDayAvailable(day: number, now: Date = new Date(), unlock
 }
 
 export const isDayAvailable = isAdventDayAvailable
+
+export function isMorningMessageTime(day: number, now: Date = new Date(), unlockDate?: string): boolean {
+  if (!Number.isInteger(day) || day < 1 || day > ADVENT_DAYS || now.getHours() >= 8) return false
+  const target = parseDateOnly(unlockDate) ?? { year: now.getFullYear(), month: 12, day }
+  return now.getFullYear() === target.year && now.getMonth() + 1 === target.month && now.getDate() === target.day
+}
 
 export function isValidDayOrder(value: unknown): value is number[] {
   return Array.isArray(value)
@@ -93,7 +98,7 @@ function addEntries(target: AdventContent, source: unknown) {
     const day = Number(key)
     if (!Number.isInteger(day) || day < 1 || day > ADVENT_DAYS) continue
     if (!value || typeof value !== 'object') continue
-    const { type, content, answer, image, punchline, author, funFact, unlockDate, date } = value as Record<string, unknown>
+    const { type, content, answer, image, punchline, author, funFact, unlockDate, date, morningMessage } = value as Record<string, unknown>
     const configuredDate = typeof unlockDate === 'string'
       ? unlockDate
       : typeof date === 'string'
@@ -116,7 +121,10 @@ function addEntries(target: AdventContent, source: unknown) {
         entry = { type: normalized, content }
       }
       if (configuredDate && parseDateOnly(configuredDate)) {
-        ;(entry as AdventEntryWithUnlockDate).unlockDate = configuredDate.trim()
+        entry.unlockDate = configuredDate.trim()
+      }
+      if (typeof morningMessage === 'string' && morningMessage.trim()) {
+        entry.morningMessage = morningMessage
       }
       target[day] = entry
     }

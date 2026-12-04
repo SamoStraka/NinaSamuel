@@ -238,6 +238,59 @@ test('challenge fun facts are optional and preserved when provided', () => {
   for (const day of [2, 3, 4]) assert.ok(!('funFact' in parsed[day]))
 })
 
+test('morning messages are optional and preserved for every surprise type', () => {
+  const types = ['poem', 'link', 'image', 'online_image', 'audio', 'challenge', 'riddle', 'coupon', 'joke', 'fact', 'quote', 'sudoku']
+  const days = Object.fromEntries(types.map((type, index) => [
+    index + 1, { type, content: 'surprise', morningMessage: 'Good morning!\nA little note.' },
+  ]))
+  days[13] = { type: 'poem', content: 'surprise', morningMessage: '  ' }
+  days[14] = { type: 'poem', content: 'surprise', morningMessage: 123 }
+  const parsed = advent.parseAdventContent({ days })
+  for (let day = 1; day <= types.length; day++) {
+    assert.equal(parsed[day].morningMessage, 'Good morning!\nA little note.')
+  }
+  assert.ok(!('morningMessage' in parsed[13]))
+  assert.ok(!('morningMessage' in parsed[14]))
+})
+
+test('morning messages use the local day and stop exactly at 9:00', () => {
+  const time = (month, day, hour, minute = 0, second = 0) => new Date(2026, month - 1, day, hour, minute, second)
+  assert.equal(advent.isMorningMessageTime(5, time(12, 4, 8, 59, 59)), false)
+  assert.equal(advent.isMorningMessageTime(5, time(12, 5, 0)), true)
+  assert.equal(advent.isMorningMessageTime(5, time(12, 5, 8, 59, 59)), true)
+  assert.equal(advent.isMorningMessageTime(5, time(12, 5, 9)), false)
+  assert.equal(advent.isMorningMessageTime(5, time(12, 6, 8)), false)
+  assert.equal(advent.isMorningMessageTime(5, time(11, 5, 8)), false)
+  assert.equal(advent.isMorningMessageTime(0, time(12, 5, 8)), false)
+  assert.equal(advent.isMorningMessageTime(5, time(12, 5, 8), '2026-12-06'), false)
+  assert.equal(advent.isMorningMessageTime(5, time(12, 6, 8), '2026-12-06'), true)
+  assert.equal(advent.isMorningMessageTime(5, time(12, 6, 9), '2026-12-06'), false)
+  assert.equal(advent.isMorningMessageTime(5, time(12, 5, 8), 'invalid'), true)
+  assert.equal(advent.isMorningMessageTime(5, new Date(2027, 11, 6, 8), '2026-12-06'), false)
+})
+
+test('dialog shows the morning message only after opening and for the configured date', (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 11, 6, 8, 59, 59) })
+  const types = ['poem', 'link', 'image', 'audio', 'challenge', 'riddle', 'coupon', 'joke', 'fact', 'quote', 'sudoku']
+  const render = (entry, opened = true, loading = false, loadError = false) => renderToString(createElement(AdventDialog, {
+    day: 5, entry, opened, loading, loadError,
+    onReveal: () => {}, onClose: () => {}, onRetry: () => {},
+  }))
+  for (const type of types) {
+    const entry = advent.parseAdventContent({ days: {
+      5: { type, content: 'surprise', date: '2026-12-06', morningMessage: 'A special morning' },
+    } })[5]
+    assert.ok(render(entry).includes('A special morning'), type)
+    assert.ok(!render(entry, false).includes('A special morning'), type)
+    assert.ok(!render(entry, true, true).includes('A special morning'), type)
+    assert.ok(!render(entry, true, false, true).includes('A special morning'), type)
+  }
+  const entry = { type: 'poem', content: 'surprise', unlockDate: '2026-12-06', morningMessage: 'A special morning' }
+  t.mock.timers.tick(1000)
+  assert.ok(!render(entry).includes('A special morning'))
+  assert.ok(!render({ type: 'poem', content: 'surprise' }).includes('morning-message'))
+})
+
 test('challenge fun facts are initially collapsed and absent from ordinary challenges', () => {
   const render = (entry) => renderToString(createElement(AdventEntryView, { day: 2, entry }))
   const html = render({ type: 'challenge', content: 'Eat a banana.', funFact: 'Bananas contain potassium.' })

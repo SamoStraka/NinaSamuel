@@ -5,7 +5,7 @@ import ScratchCard from '@/components/ScratchCard'
 import SudokuGame from '@/components/SudokuGame'
 import AdventWreath from '@/components/AdventWreath'
 import { ADVENT_CONTENT_URL } from '@/config'
-import { ADVENT_DAYS, isAdventDayAvailable, isValidDayOrder, parseAdventContent, safeLocalMediaUrl, safeMediaUrl, shuffleDays, type AdventContent, type AdventEntry } from '@/lib/advent'
+import { ADVENT_DAYS, isAdventDayAvailable, isMorningMessageTime, isValidDayOrder, parseAdventContent, safeLocalMediaUrl, safeMediaUrl, shuffleDays, type AdventContent, type AdventEntry } from '@/lib/advent'
 import { safeHttpUrl } from '@/lib/scratch'
 
 const OPENED_KEY = 'advent-opened-days'
@@ -214,7 +214,12 @@ export function AdventDialog({ day, entry, opened, loading, loadError, onReveal,
               <button type="button" className="calendar-action" onClick={onRetry}>Skúsiť znova</button>
             </div>
           : opened
-            ? <div className="space-y-5" aria-live="polite"><AdventEntryView day={day} entry={entry} /></div>
+            ? <div className="space-y-5" aria-live="polite">
+                {entry?.morningMessage && isMorningMessageTime(day, new Date(), entry.unlockDate) && (
+                  <p className="morning-message"><Heart size={16} fill="currentColor" aria-hidden="true" /> <span>{entry.morningMessage}</span></p>
+                )}
+                <AdventEntryView day={day} entry={entry} />
+              </div>
             : <ScratchCard disabled={false} onReveal={onReveal} />}
     </dialog>
   )
@@ -231,10 +236,22 @@ export default function AdventPage() {
 
   useEffect(() => {
     const now = new Date()
-    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
-    const timer = globalThis.setTimeout(() => setToday(new Date()), midnight.getTime() - now.getTime())
+    const nextUpdate = now.getHours() < 9
+      ? new Date(now.getFullYear(), now.getMonth(), now.getDate(), 9)
+      : new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+    const timer = globalThis.setTimeout(() => setToday(new Date()), nextUpdate.getTime() - now.getTime())
     return () => globalThis.clearTimeout(timer)
   }, [today])
+
+  useEffect(() => {
+    const refresh = () => setToday(new Date())
+    globalThis.addEventListener('focus', refresh)
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      globalThis.removeEventListener('focus', refresh)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [])
 
   useEffect(() => {
     try {
@@ -264,8 +281,7 @@ export default function AdventPage() {
     .filter((day) => opened.has(day)).length
   const reveal = (day: number) => setOpened((current) => {
     const entry = content?.[day]
-    const unlockDate = entry && 'unlockDate' in entry ? entry.unlockDate : undefined
-    if (!isAdventDayAvailable(day, today, unlockDate)) return current
+    if (!isAdventDayAvailable(day, new Date(), entry?.unlockDate)) return current
     const next = new Set(current).add(day)
     saveOpened(next)
     return next
@@ -311,7 +327,7 @@ export default function AdventPage() {
           {dayOrder.map((day) => {
             const wasOpened = opened.has(day)
             const entry = content?.[day]
-            const unlockDate = entry && 'unlockDate' in entry ? entry.unlockDate : undefined
+            const unlockDate = entry?.unlockDate
             const locked = !wasOpened && !isAdventDayAvailable(day, today, unlockDate)
             return (
               <button type="button" key={day} disabled={locked} onClick={() => setSelected(day)}
