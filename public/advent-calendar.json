@@ -40,14 +40,15 @@
       },
       "7": {
         "type": "riddle",
-        "content": "Na stole si tíško sedím,\nštyri svetielka si strážim.\nKaždú nedeľu viac žiarim,\nk Vianociam ti cestu spravím.\nČo som?",
-        "answer": "Adventný veniec. Každú adventnú nedeľu na ňom pribudne jedna zapálená sviečka.",
+        "content": "Keď stojím, kolíšem sa.\nKeď idem, nekráčam.\nAj keď ho nemáš moc rada\nJakub Kováč ma ovláda\n Čo som?",
+        "answer": "LOĎ",
+        "image": "/images/ship.svg",
         "morningMessage": "Ak si toto čítaš, tak si ešte pospinkaj"
       },
-      "8": {
-        "type": "coupon",
-        "content": "Spoločný YES DAY - deň, kedy sa všetko, čo navrhneš, stane. Žiadne výhovorky a obmedzenia. Len radosť a randomness.",
-        "image": "/images/yes-day-badge.svg"
+      "8":{
+        "type": "quote",
+        "content": "Occupy your minds with good thoughts, or the enemy will fill them with bad ones; unoccupied they cannot be.",
+        "author": "Tomáš Morus"
       },
       "9": {
         "type": "joke",
@@ -82,7 +83,8 @@
       "16": {
         "type": "riddle",
         "content": "Nemám nohy, predsa letím,\nna rukáve chvíľku svietim.\nStačí teplá dlaň a zrazu\nniet ma ani na obrázku.\nČo som?",
-        "answer": "Snehová vločka. Ak sa nejaká objaví aj v Bruseli, skús ju na chvíľku zachytiť pohľadom."
+        "answer": "Snehová vločka. Ak sa nejaká objaví aj v Bruseli, skús ju na chvíľku zachytiť pohľadom.",
+        "acceptedAnswers": ["Snehová vločka", "Vločka"]
       },
       "17": {
         "type": "quote",
@@ -109,7 +111,8 @@
       "22": {
         "type": "riddle",
         "content": "Som zabalený, no nie je mi zima.\nNiekedy ma prezradí mašľa jediná.\nNemusím byť veľký, aby radosť bola,\nnajviac poteším, keď je vo mne pozornosť schovaná.\nČo som?",
-        "answer": "Darček. A občas ním môže byť aj čas, objatie alebo pár úprimných slov."
+        "answer": "Darček. A občas ním môže byť aj čas, objatie alebo pár úprimných slov.",
+        "acceptedAnswers": ["Darček"]
       },
       "23": {
         "type": "challenge",

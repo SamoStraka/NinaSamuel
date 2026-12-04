@@ -18,6 +18,7 @@ let picturePuzzle
 let PicturePuzzle
 let PicturePuzzleBoard
 let crossword
+let riddle
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
@@ -27,6 +28,7 @@ before(async () => {
   sudoku = await server.ssrLoadModule('/src/lib/sudoku.ts')
   picturePuzzle = await server.ssrLoadModule('/src/lib/puzzle.ts')
   crossword = await server.ssrLoadModule('/src/lib/crossword.ts')
+  riddle = await server.ssrLoadModule('/src/lib/riddle.ts')
   ;({ default: AdventPage, AdventEntryView, AdventDialog } = await server.ssrLoadModule('/src/pages/AdventPage.tsx'))
   ;({ default: SudokuGame } = await server.ssrLoadModule('/src/components/SudokuGame.tsx'))
   ;({ default: PicturePuzzle, PicturePuzzleBoard } = await server.ssrLoadModule('/src/components/PicturePuzzle.tsx'))
@@ -250,6 +252,41 @@ test('picture puzzles parse as calendar entries with shared optional fields', ()
     5: { type: 'puzzle', content: '/images/muchy.png', morningMessage: 'Good morning', unlockDate: '2026-12-05' },
   } })
   assert.deepEqual(parsed[5], { type: 'puzzle', content: '/images/muchy.png', morningMessage: 'Good morning', unlockDate: '2026-12-05' })
+})
+
+test('riddle answers accept normalized exact matches and configured alternatives only', () => {
+  for (const guess of ['LOĎ', 'loď', ' lod! ', 'lod', 'lod\u030c']) {
+    assert.equal(riddle.isRiddleAnswerCorrect(guess, 'LOĎ'), true)
+  }
+  for (const guess of ['', ' ', '!!!', 'auto', 'lo', 'lodicka', 'moja lod']) {
+    assert.equal(riddle.isRiddleAnswerCorrect(guess, 'LOĎ'), false)
+  }
+  assert.equal(riddle.isRiddleAnswerCorrect('snehova   vlocka', 'Snehová vločka. Vysvetlenie.', ['Snehová vločka']), true)
+  assert.equal(riddle.isRiddleAnswerCorrect('Snehová', 'Snehová vločka'), false)
+})
+
+test('boat riddle configures a ship reward that is hidden along with the answer before solving', async () => {
+  const sample = JSON.parse(await readFile(new URL('../public/advent-calendar.json', import.meta.url), 'utf8'))
+  const entries = advent.parseAdventContent(sample)
+  const entry = entries[7]
+  assert.equal(entry.type, 'riddle')
+  assert.equal(entry.image, '/images/ship.svg')
+  assert.ok((await readFile(new URL('../public/images/ship.svg', import.meta.url), 'utf8')).includes('<svg'))
+  const html = renderToString(createElement(AdventEntryView, { day: 7, entry }))
+  assert.ok(html.includes('Tvoja odpoveď'))
+  assert.ok(!html.includes(entry.answer))
+  assert.ok(!html.includes('/images/ship.svg'))
+  assert.ok(!html.includes('sudoku-cookie-art'))
+  for (const [day, guess] of [[16, 'snehova vlocka'], [22, 'darcek']]) {
+    assert.equal(riddle.isRiddleAnswerCorrect(guess, entries[day].answer, entries[day].acceptedAnswers), true)
+    assert.equal(entries[day].image, undefined)
+  }
+  const parsed = advent.parseAdventContent({ days: { 7: {
+    type: 'riddle', content: 'Question', answer: 'Answer',
+    acceptedAnswers: ['Alternative', '', null, 5], image: '/images/ship.svg',
+  } } })[7]
+  assert.deepEqual(parsed.acceptedAnswers, ['Alternative'])
+  assert.equal(parsed.image, '/images/ship.svg')
 })
 
 test('crossword validates intersections, layout, numbering and Slovak letters', () => {
@@ -770,8 +807,10 @@ test('new surprise types render accessible controls and errors for invalid data'
   const challenge = render({ type: 'challenge', content: 'Make hot chocolate.' })
   assert.ok(challenge.includes('Make hot chocolate.'))
   const riddle = render({ type: 'riddle', content: 'What has hands?', answer: 'A clock.' })
-  assert.match(riddle, /<details[^>]*><summary>Odhaliť odpoveď<\/summary>/)
-  assert.ok(riddle.includes('A clock.'))
+  assert.match(riddle, /<input\b/)
+  assert.ok(riddle.includes('Skontrolovať odpoveď'))
+  assert.ok(!riddle.includes('A clock.'))
+  assert.ok(!riddle.includes('Odhaliť odpoveď'))
   assert.ok(render({ type: 'riddle', content: 'Question', answer: null }).includes('role="alert"'))
   const coupon = render({ type: 'coupon', content: 'Movie night', image: '/images/badge.svg' })
   assert.ok(coupon.includes('src="/images/badge.svg"'))

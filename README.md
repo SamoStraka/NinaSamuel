@@ -71,6 +71,12 @@ Tap or use the keyboard to move a tile next to the empty space; the complete
 image appears when solved. Progress is saved on the device for each day and
 image, and the shuffle button starts a new puzzle.
 
+Riddles require a typed correct answer before revealing the answer and a cookie
+reward. Matching ignores case, accents, punctuation, and extra whitespace.
+Use `acceptedAnswers` (an optional array of strings) for short answers or synonyms
+when `answer` includes an explanation. An optional local `image` path is shown
+only after solving; day 7 uses `/images/ship.svg`.
+
 For `crossword`, `content` is optional and is not displayed; `clues` is an array of at
 least two objects with `clue`, `answer`, `row`, `column`, and `direction`.
 Rows and columns are 1-based; directions are `across` and `down`. Answers

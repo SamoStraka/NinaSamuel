@@ -186,6 +186,12 @@
   .surprise-riddle .surprise-icon-wrap { background: #ffffff20; color: #f3d9a0; }
   .surprise-riddle .surprise-kicker { color: #edce98; }
   .surprise-riddle .surprise-card-text { color: #edf2e8; font-family: Georgia, serif; font-size: 19px; }
+  .riddle-form { display: grid; width: min(100%, 380px); gap: 12px; text-align: left; }
+  .riddle-form input { width: 100%; min-height: 44px; border: 1px solid #edce98; border-radius: 8px; padding: 10px 12px; background: #fffaf0; color: #263d32; font-size: 16px; }
+  .riddle-form input:focus-visible { outline: 2px solid #edce98; outline-offset: 3px; }
+  .riddle-form .calendar-action { color: #fff9ed; }
+  .surprise-riddle .sudoku-reward .surprise-card-text { color: #62523b; font-size: 16px; }
+  .riddle-reward-image { display: block; width: 100%; max-width: 320px; border-radius: 12px; }
   .surprise-fact { border-color: #e2c89b; background: radial-gradient(circle at 50% 0, #fff4cb, transparent 65%), #faf3e4; color: #654d2d; }
   .surprise-fact .surprise-icon-wrap { border-radius: 50%; background: #d7a64e; color: #fffaf0; box-shadow: 0 0 0 8px #d7a64e1a; }
   .surprise-fact .surprise-kicker { margin-top: 8px; color: #8d632c; }

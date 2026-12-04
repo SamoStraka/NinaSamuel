@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Camera, Check, Download, ExternalLink, Gift, Heart, Lightbulb, LockKeyhole, Music, Puzzle, Quote, Smile, Sparkles, X } from 'lucide-react'
+import { Camera, Check, Download, ExternalLink, Gift, Heart, Lightbulb, LockKeyhole, Music, Quote, Smile, Sparkles, X } from 'lucide-react'
 import { FestiveShell } from '@/components/FestiveShell'
 import ScratchCard from '@/components/ScratchCard'
 import SudokuGame from '@/components/SudokuGame'
 import PicturePuzzle from '@/components/PicturePuzzle'
 import CrosswordGame from '@/components/CrosswordGame'
+import RiddleGame from '@/components/RiddleGame'
 import AdventWreath from '@/components/AdventWreath'
 import { ADVENT_CONTENT_URL } from '@/config'
 import { ADVENT_DAYS, isAdventDayAvailable, isMorningMessageTime, isValidDayOrder, parseAdventContent, safeLocalMediaUrl, safeMediaUrl, shuffleDays, type AdventContent, type AdventEntry } from '@/lib/advent'
@@ -104,17 +105,7 @@ export function AdventEntryView({ day, entry }: { day: number; entry?: AdventEnt
     )
   }
   if (entry.type === 'riddle') {
-    return (
-      <div className="surprise-card surprise-riddle">
-        <span className="surprise-icon-wrap"><Puzzle size={24} aria-hidden="true" /></span>
-        <span className="surprise-kicker">NIEČO NA ZAMYSLENIE</span>
-        <h3>Malá hádanka</h3>
-        <p className="surprise-card-text">{entry.content}</p>
-        {entry.answer
-          ? <details className="riddle-answer"><summary>Odhaliť odpoveď</summary><p>{entry.answer}</p></details>
-          : <p role="alert">Odpoveď na túto hádanku ešte nebola pridaná.</p>}
-      </div>
-    )
+    return <RiddleGame key={`${day}:${entry.content}:${entry.answer}`} entry={entry} />
   }
   if (entry.type === 'fact') {
     return (

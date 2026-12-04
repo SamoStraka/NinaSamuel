@@ -15,7 +15,7 @@ export type AdventType = 'poem' | 'link' | 'image' | 'audio' | 'challenge' | 'ri
 export type AdventEntry = (
   | { type: 'poem' | 'link' | 'image' | 'audio' | 'fact'; content: string }
   | { type: 'challenge'; content: string; funFact?: string }
-  | { type: 'riddle'; content: string; answer: string | null }
+  | { type: 'riddle'; content: string; answer: string | null; acceptedAnswers?: string[]; image?: string }
   | { type: 'joke'; content: string; punchline: string | null }
   | { type: 'coupon'; content: string; image: string | null }
   | { type: 'quote'; content: string; author: string | null }
@@ -103,7 +103,7 @@ function addEntries(target: AdventContent, source: unknown) {
     const day = Number(key)
     if (!Number.isInteger(day) || day < 1 || day > ADVENT_DAYS) continue
     if (!value || typeof value !== 'object') continue
-    const { type, content: rawContent, answer, image, punchline, author, funFact, unlockDate, date, morningMessage, clues, secretColumn, resultMessage } = value as Record<string, unknown>
+    const { type, content: rawContent, answer, acceptedAnswers, image, punchline, author, funFact, unlockDate, date, morningMessage, clues, secretColumn, resultMessage } = value as Record<string, unknown>
     const configuredDate = typeof unlockDate === 'string'
       ? unlockDate
       : typeof date === 'string'
@@ -117,6 +117,10 @@ function addEntries(target: AdventContent, source: unknown) {
         entry = { type: normalized, content, funFact }
       } else if (normalized === 'riddle') {
         entry = { type: normalized, content, answer: typeof answer === 'string' && answer.trim() ? answer : null }
+        if (Array.isArray(acceptedAnswers)) {
+          entry.acceptedAnswers = acceptedAnswers.filter((value): value is string => typeof value === 'string' && !!value.trim())
+        }
+        if (typeof image === 'string' && image.trim()) entry.image = image
       } else if (normalized === 'joke') {
         entry = { type: normalized, content, punchline: typeof punchline === 'string' && punchline.trim() ? punchline : null }
       } else if (normalized === 'coupon') {
