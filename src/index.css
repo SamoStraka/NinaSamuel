@@ -207,6 +207,9 @@
   .crossword-result { color: #315642; font-family: Georgia, serif; font-size: clamp(24px, 7vw, 36px); white-space: pre-wrap; overflow-wrap: anywhere; }
   .crossword-result-answer { color: #a34a43; font-weight: 700; }
   .crossword-board { display: grid; width: min(100%, 400px); gap: 2px; padding: 3px; border-radius: 6px; background: #315642; }
+  .crossword-row { display: grid; grid-template-columns: 1em minmax(0, 1fr); align-items: center; gap: 2px; }
+  .crossword-row-error { color: #a34a43; font-size: 16px; font-weight: 700; line-height: 1; text-align: center; }
+  .crossword-row-cells { display: grid; gap: 2px; }
   .crossword-cell, .crossword-block { position: relative; min-width: 0; aspect-ratio: 1; }
   .crossword-cell { background: #fffaf0; }
   .crossword-cell.is-secret { background: #f5dfb2; }

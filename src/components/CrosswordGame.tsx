@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { RotateCcw } from 'lucide-react'
-import { checkCrosswordSolution, getCrosswordSecret, loadCrosswordProgress, normalizeCrosswordLetter, saveCrosswordProgress, type Crossword } from '@/lib/crossword'
+import { checkCrosswordSolution, getCrosswordSecret, isCrosswordRowCorrect, loadCrosswordProgress, normalizeCrosswordLetter, saveCrosswordProgress, type Crossword } from '@/lib/crossword'
 
 export default function CrosswordGame({ day, puzzle, resultMessage }: { day: number; puzzle: Crossword | null; resultMessage?: string }) {
   const [savedProgress] = useState(() => puzzle ? loadCrosswordProgress(day, puzzle) : null)
@@ -8,6 +8,7 @@ export default function CrosswordGame({ day, puzzle, resultMessage }: { day: num
   const [solved, setSolved] = useState(() => savedProgress?.solved ?? false)
   const [podvody, setPodvody] = useState(() => savedProgress?.podvody ?? 0)
   const [activeClue, setActiveClue] = useState(0)
+  const [checked, setChecked] = useState(false)
   const [message, setMessage] = useState('')
   const [storageError, setStorageError] = useState(false)
   const inputs = useRef<Array<HTMLInputElement | null>>([])
@@ -17,6 +18,7 @@ export default function CrosswordGame({ day, puzzle, resultMessage }: { day: num
   const updateBoard = (next: string[]) => {
     setBoard(next)
     setSolved(false)
+    setChecked(false)
     setStorageError(!saveCrosswordProgress(day, puzzle, next, undefined, false, podvody))
     setMessage('')
   }
@@ -64,38 +66,53 @@ export default function CrosswordGame({ day, puzzle, resultMessage }: { day: num
     <section className="surprise-card surprise-crossword" aria-label="Krížovka">
       <span className="surprise-kicker">NINKA MOJA NO PODOPĹŇAJ</span>
       <div className="crossword-board" role="group" aria-label="Hracia plocha krížovky"
-        style={{ gridTemplateColumns: `repeat(${puzzle.columns}, minmax(0, 1fr))` }}>
-        {puzzle.solution.map((letter, index) => {
-          if (letter === null) return <span key={index} className="crossword-block" aria-hidden="true" />
-          const starting = puzzle.clues.find((clue) => clue.cells[0] === index)
+        >
+        {Array.from({ length: puzzle.rows }, (_, row) => {
+          const rowStart = row * puzzle.columns
+          const rowIncorrect = checked && !isCrosswordRowCorrect(puzzle, board, row)
           return (
-            <div key={index} className={`crossword-cell${puzzle.secretCells?.includes(index) ? ' is-secret' : ''}`}>
-              {starting && <span className="crossword-number" aria-hidden="true">{starting.number}</span>}
-              <input ref={(element) => { inputs.current[index] = element }} value={board[index]}
-                aria-label={`Riadok ${Math.floor(index / puzzle.columns) + 1}, stĺpec ${index % puzzle.columns + 1}${starting ? `, otázka ${starting.number}` : ''}`}
-                autoComplete="off" autoCapitalize="characters" spellCheck={false}
-                onFocus={(event) => {
-                  event.currentTarget.select()
-                  if (!puzzle.clues[activeClue].cells.includes(index)) {
-                    setActiveClue(puzzle.clues.findIndex((clue) => clue.cells.includes(index)))
-                  }
-                }}
-                onClick={(event) => event.currentTarget.select()}
-                onKeyDown={(event) => handleKeyDown(event, index)}
-                onChange={(event) => {
-                  const raw = event.currentTarget.value.normalize('NFC')
-                  const last = Array.from(raw).at(-1) ?? ''
-                  const nextLetter = normalizeCrosswordLetter(last)
-                  if (raw && !nextLetter) return
-                  const next = [...board]
-                  next[index] = nextLetter
-                  updateBoard(next)
-                  if (nextLetter) {
-                    const cells = puzzle.clues[activeClue].cells
-                    const position = cells.indexOf(index)
-                    if (position >= 0 && position + 1 < cells.length) inputs.current[cells[position + 1]]?.focus()
-                  }
-                }} />
+            <div key={row} className="crossword-row">
+              <span className="crossword-row-error" role={rowIncorrect ? 'img' : undefined}
+                aria-label={rowIncorrect ? `Riadok ${row + 1} nie je správny` : undefined} aria-hidden={!rowIncorrect}>
+                {rowIncorrect ? '×' : ''}
+              </span>
+              <div className="crossword-row-cells" style={{ gridTemplateColumns: `repeat(${puzzle.columns}, minmax(0, 1fr))` }}>
+                {puzzle.solution.slice(rowStart, rowStart + puzzle.columns).map((letter, column) => {
+                  const index = rowStart + column
+                  if (letter === null) return <span key={index} className="crossword-block" aria-hidden="true" />
+                  const starting = puzzle.clues.find((clue) => clue.cells[0] === index)
+                  return (
+                    <div key={index} className={`crossword-cell${puzzle.secretCells?.includes(index) ? ' is-secret' : ''}`}>
+                      {starting && <span className="crossword-number" aria-hidden="true">{starting.number}</span>}
+                      <input ref={(element) => { inputs.current[index] = element }} value={board[index]}
+                        aria-label={`Riadok ${row + 1}, stĺpec ${column + 1}${starting ? `, otázka ${starting.number}` : ''}`}
+                        autoComplete="off" autoCapitalize="characters" spellCheck={false}
+                        onFocus={(event) => {
+                          event.currentTarget.select()
+                          if (!puzzle.clues[activeClue].cells.includes(index)) {
+                            setActiveClue(puzzle.clues.findIndex((clue) => clue.cells.includes(index)))
+                          }
+                        }}
+                        onClick={(event) => event.currentTarget.select()}
+                        onKeyDown={(event) => handleKeyDown(event, index)}
+                        onChange={(event) => {
+                          const raw = event.currentTarget.value.normalize('NFC')
+                          const last = Array.from(raw).at(-1) ?? ''
+                          const nextLetter = normalizeCrosswordLetter(last)
+                          if (raw && !nextLetter) return
+                          const next = [...board]
+                          next[index] = nextLetter
+                          updateBoard(next)
+                          if (nextLetter) {
+                            const cells = puzzle.clues[activeClue].cells
+                            const position = cells.indexOf(index)
+                            if (position >= 0 && position + 1 < cells.length) inputs.current[cells[position + 1]]?.focus()
+                          }
+                        }} />
+                    </div>
+                  )
+                })}
+              </div>
             </div>
           )
         })}
@@ -119,6 +136,7 @@ export default function CrosswordGame({ day, puzzle, resultMessage }: { day: num
       {storageError && <p role="alert">Pokrok sa nepodarilo uložiť. Skontroluj, či je úložisko prehliadača dostupné.</p>}
       <button type="button" className="calendar-action" onClick={() => {
         const result = checkCrosswordSolution(puzzle, board)
+        setChecked(true)
         if (result === 'solved') {
           setStorageError(!saveCrosswordProgress(day, puzzle, board, undefined, true, podvody))
           setSolved(true)

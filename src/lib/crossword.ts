@@ -25,8 +25,9 @@ export function normalizeCrosswordLetter(value: string): string {
 }
 
 function compareCrosswordLetters(left: string, right: string): boolean {
-  const withoutDiacritics = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '')
-  return withoutDiacritics(left) === withoutDiacritics(right)
+  const withoutDiacritics = (value: string) => normalizeCrosswordLetter(value).normalize('NFD').replace(/\p{M}/gu, '')
+  const normalizedLeft = withoutDiacritics(left)
+  return normalizedLeft !== '' && normalizedLeft === withoutDiacritics(right)
 }
 
 export function parseCrossword(value: unknown, secretColumn?: unknown): Crossword | null {
@@ -93,6 +94,13 @@ function storageKey(day: number, puzzle: Crossword): string {
 export function isCrosswordSolved(puzzle: Crossword, board: readonly string[]): boolean {
   return board.length === puzzle.solution.length &&
     puzzle.solution.every((letter, index) => letter === null || compareCrosswordLetters(board[index], letter))
+}
+
+export function isCrosswordRowCorrect(puzzle: Crossword, board: readonly string[], row: number): boolean {
+  if (board.length !== puzzle.solution.length || !Number.isInteger(row) || row < 0 || row >= puzzle.rows) return false
+  const start = row * puzzle.columns
+  return puzzle.solution.slice(start, start + puzzle.columns)
+    .every((letter, column) => letter === null || compareCrosswordLetters(board[start + column], letter))
 }
 
 export function getCrosswordSecret(puzzle: Crossword, board: readonly string[]): string | null {

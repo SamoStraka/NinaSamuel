@@ -376,6 +376,34 @@ test('crossword check requires all answers even when the secret column is correc
   assert.equal(crossword.getCrosswordSecret(accentedSecret, secretWithoutDiacritics), 'ÁÁ')
 })
 
+test('crossword accepts CINTORIN for the answer CINTORÍN', () => {
+  const puzzle = crossword.parseCrossword([
+    { clue: 'Miesto posledného odpočinku', answer: 'CINTORÍN', row: 1, column: 1, direction: 'across' },
+    { clue: 'Slovo pretínajúce prvé písmeno', answer: 'CIE', row: 1, column: 1, direction: 'down' },
+  ])
+  const answerWithoutDiacritics = puzzle.solution.map((letter) =>
+    letter === 'Í' ? 'I' : letter ?? '',
+  )
+
+  assert.equal(crossword.checkCrosswordSolution(puzzle, answerWithoutDiacritics), 'solved')
+})
+
+test('crossword reports incorrect and incomplete rows while accepting unaccented letters', () => {
+  const puzzle = crossword.parseCrossword([
+    { clue: 'A', answer: 'CINTORÍN', row: 1, column: 1, direction: 'across' },
+    { clue: 'B', answer: 'SNEH', row: 2, column: 1, direction: 'across' },
+  ], 2)
+  const board = puzzle.solution.map((letter) => letter === 'Í' ? 'I' : letter ?? '')
+
+  assert.equal(crossword.isCrosswordRowCorrect(puzzle, board, 0), true)
+  assert.equal(crossword.isCrosswordRowCorrect(puzzle, board, 1), true)
+  board[2] = 'X'
+  assert.equal(crossword.isCrosswordRowCorrect(puzzle, board, 0), false)
+  assert.equal(crossword.isCrosswordRowCorrect(puzzle, board, 1), true)
+  board[2] = ''
+  assert.equal(crossword.isCrosswordRowCorrect(puzzle, board, 0), false)
+})
+
 test('crossword podvody persists through progress, completion and restart and validates saved counts', () => {
   const puzzle = crossword.parseCrossword([
     { clue: 'A', answer: 'SNEH', row: 1, column: 1, direction: 'across' },
