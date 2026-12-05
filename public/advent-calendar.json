@@ -22,7 +22,7 @@
       "5": {
         "type": "crossword",
         "secretColumn": 5,
-        "resultMessage": "Ďakujem ti za krásny prevý {answer} spolu.",
+        "resultMessage": "Ďakujem ti za krásny prvý {answer} spolu.",
         "clues": [
           { "clue": "Ninkina aktuálne najobľúbenejšia zelenina", "answer": "MRKVA", "row": 1, "column": 5, "direction": "across" },
           { "clue": "Jednotka rádioaktivity založená na banánoch", "answer": "BED", "row": 2, "column": 4, "direction": "across" },
