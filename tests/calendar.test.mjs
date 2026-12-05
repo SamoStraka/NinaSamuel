@@ -311,7 +311,7 @@ test('crossword validates intersections, layout, numbering and Slovak letters', 
   assert.equal(crossword.parseCrossword([{ ...clues[0] }]), null)
 })
 
-test('crossword progress is validated, isolated and solution respects diacritics', () => {
+test('crossword progress is validated, isolated and solution accepts missing diacritics', () => {
   const clues = [
     { clue: 'Prvá', answer: 'MÁM', row: 1, column: 1, direction: 'across' },
     { clue: 'Druhá', answer: 'MÁK', row: 1, column: 1, direction: 'down' },
@@ -323,7 +323,9 @@ test('crossword progress is validated, isolated and solution respects diacritics
   const progress = solution.map((letter, index) => index === 1 ? '' : letter)
   assert.equal(crossword.isCrosswordSolved(puzzle, progress), false)
   assert.equal(crossword.isCrosswordSolved(puzzle, solution), true)
-  assert.equal(crossword.isCrosswordSolved(puzzle, solution.map((letter) => letter === 'Á' ? 'A' : letter)), false)
+  const withoutDiacritics = solution.map((letter) => letter === 'Á' ? 'A' : letter)
+  assert.equal(crossword.isCrosswordSolved(puzzle, withoutDiacritics), true)
+  assert.equal(crossword.checkCrosswordSolution(puzzle, withoutDiacritics), 'solved')
   assert.equal(crossword.saveCrosswordProgress(5, puzzle, progress, storage), true)
   assert.deepEqual(crossword.loadCrosswordProgress(5, puzzle, storage), { board: progress, solved: false, podvody: 0 })
   assert.equal(crossword.loadCrosswordProgress(6, puzzle, storage), null)
@@ -358,12 +360,20 @@ test('crossword check requires all answers even when the secret column is correc
   assert.equal(crossword.checkCrosswordSolution(puzzle, wrongAnswer), 'incorrect')
   assert.equal(crossword.checkCrosswordSolution(puzzle, solution.map(() => '')), 'incorrect')
   assert.equal(crossword.checkCrosswordSolution(puzzle, solution), 'solved')
+  assert.equal(crossword.checkCrosswordSolution(puzzle, solution.map((letter) => letter === 'E' ? 'É' : letter)), 'solved')
   const ordinary = crossword.parseCrossword([
     clues[0],
     { clue: 'C', answer: 'SLNKO', row: 1, column: 1, direction: 'down' },
   ])
   assert.equal(crossword.checkCrosswordSolution(ordinary, ordinary.solution.map(() => '')), 'incorrect')
   assert.equal(crossword.checkCrosswordSolution(ordinary, ordinary.solution.map((letter) => letter ?? '')), 'solved')
+  const accentedSecret = crossword.parseCrossword([
+    { clue: 'A', answer: 'MÁM', row: 1, column: 1, direction: 'across' },
+    { clue: 'B', answer: 'MÁK', row: 2, column: 1, direction: 'across' },
+  ], 2)
+  const secretWithoutDiacritics = accentedSecret.solution.map((letter) => letter === 'Á' ? 'A' : letter ?? '')
+  assert.equal(crossword.checkCrosswordSolution(accentedSecret, secretWithoutDiacritics), 'solved')
+  assert.equal(crossword.getCrosswordSecret(accentedSecret, secretWithoutDiacritics), 'ÁÁ')
 })
 
 test('crossword podvody persists through progress, completion and restart and validates saved counts', () => {
