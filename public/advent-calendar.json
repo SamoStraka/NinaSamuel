@@ -78,6 +78,13 @@
         "type": "riddle",
         "content": "Keď stojím, kolíšem sa.\nKeď idem, nekráčam.\nAj keď ho nemáš moc rada\nJakub Kováč ma ovláda\n Čo som?",
         "answer": "LOĎ",
+        "acceptedAnswers": [
+          "Loď",
+          "Lod",
+          "Loďka",
+          "Lodka",
+          "plachetnica"
+        ],
         "image": "/images/ship.svg",
         "morningMessage": "Ak si toto čítaš, tak si ešte pospinkaj"
       },
