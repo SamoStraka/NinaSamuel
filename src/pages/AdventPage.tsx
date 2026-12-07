@@ -66,11 +66,10 @@ export function AdventEntryView({ day, entry }: { day: number; entry?: AdventEnt
     return (
       <div className="surprise-card surprise-link">
         <span className="surprise-icon-wrap"><ExternalLink size={24} aria-hidden="true" /></span>
-        <span className="surprise-kicker">ČAKÁ ŤA NIEČO MILÉ</span>
-        <h3>Malý výlet</h3>
-        <p className="surprise-card-text">Za týmito dvierkami na teba čaká výnimočné prekvapenie.</p>
+        <span className="surprise-kicker">IDEME TROCHU MIMO</span>
+        <p className="surprise-card-text">{entry.comment ?? 'Za týmito dvierkami na teba čaká výnimočné prekvapenie.'}</p>
         {url
-          ? <a href={url} target="_blank" rel="noopener noreferrer" className="primary-button">Otvoriť prekvapenie <ExternalLink size={16} aria-hidden="true" /></a>
+          ? <a href={url} target="_blank" rel="noopener noreferrer" className="primary-button">Otvoriť link <ExternalLink size={16} aria-hidden="true" /></a>
           : <p role="alert">Odkaz na prekvapenie nie je platný.</p>}
       </div>
     )

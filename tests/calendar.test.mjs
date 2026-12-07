@@ -362,7 +362,9 @@ test('quiz restores feedback, proof and score slides', () => {
   const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: storage })
   try {
-    const render = () => renderToString(createElement(AdventEntryView, { day: 8, entry: { type: 'quiz', content: '', questions } }))
+    const render = () => renderToString(createElement(AdventEntryView, { day: 8, entry: { type: 'quiz', content: 'Úplne základné info', questions } }))
+    assert.match(render(), /NINKA VS\. KVIZ - <!-- -->ÚPLNE ZÁKLADNÉ INFO/)
+    assert.ok(!render().includes('<p class="surprise-card-text">Úplne základné info</p>'))
     assert.ok(render().includes('Prvá?'))
     assert.ok(!render().includes('Druhá?'))
     assert.equal(questions[0].proof.comment, 'Vysvetlenie odkazu.')
@@ -1120,7 +1122,22 @@ test('surprise entries render safe links, images, and poems', () => {
   }))
   assert.ok(link.includes('href="https://example.com/"'))
   assert.ok(link.includes('rel="noopener noreferrer"'))
+  assert.ok(link.includes('Za týmito dvierkami na teba čaká výnimočné prekvapenie.'))
   assert.ok(!link.includes('poem-paper'))
+
+  const commentedLinkEntry = advent.parseAdventContent({ days: {
+    3: { type: 'link', content: 'https://example.com', comment: 'Vlastný odkazový komentár.' },
+    5: { type: 'link', content: 'https://example.com', comment: '  ' },
+  } })
+  assert.deepEqual(commentedLinkEntry[3], {
+    type: 'link', content: 'https://example.com', comment: 'Vlastný odkazový komentár.',
+  })
+  assert.deepEqual(commentedLinkEntry[5], { type: 'link', content: 'https://example.com' })
+  const commentedLink = renderToString(createElement(AdventEntryView, {
+    day: 3, entry: commentedLinkEntry[3],
+  }))
+  assert.ok(commentedLink.includes('Vlastný odkazový komentár.'))
+  assert.ok(!commentedLink.includes('Za týmito dvierkami'))
 
   const image = renderToString(createElement(AdventEntryView, {
     day: 4, entry: { type: 'image', content: '/images/sample.svg' },

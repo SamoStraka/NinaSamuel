@@ -14,7 +14,8 @@ export function getAdventCandleCount(now: Date): number {
 
 export type AdventType = 'poem' | 'link' | 'image' | 'audio' | 'challenge' | 'riddle' | 'coupon' | 'joke' | 'fact' | 'quote' | 'sudoku' | 'puzzle' | 'crossword' | 'quiz'
 export type AdventEntry = (
-  | { type: 'poem' | 'link' | 'image' | 'audio' | 'fact'; content: string }
+  | { type: 'poem' | 'image' | 'audio' | 'fact'; content: string }
+  | { type: 'link'; content: string; comment?: string }
   | { type: 'challenge'; content: string; funFact?: string }
   | { type: 'riddle'; content: string; answer: string | null; acceptedAnswers?: string[]; image?: string }
   | { type: 'joke'; content: string; punchline: string | null }
@@ -48,7 +49,7 @@ function parseDateOnly(value: unknown): { year: number; month: number; day: numb
 export function isAdventDayAvailable(day: number, now: Date = new Date(), unlockDate?: unknown): boolean {
   if (!Number.isInteger(day) || day < 1 || day > ADVENT_DAYS) return false
   const configured = parseDateOnly(unlockDate)
-  const target = configured ?? { year: now.getFullYear(), month: 12, day }
+  const target = configured ?? { year: now.getFullYear(), month: 11, day }
   const today = { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() }
   if (today.year !== target.year) return today.year > target.year
   if (today.month !== target.month) return today.month > target.month
@@ -59,7 +60,7 @@ export const isDayAvailable = isAdventDayAvailable
 
 export function isMorningMessageTime(day: number, now: Date = new Date(), unlockDate?: string): boolean {
   if (!Number.isInteger(day) || day < 1 || day > ADVENT_DAYS || now.getHours() >= 8) return false
-  const target = parseDateOnly(unlockDate) ?? { year: now.getFullYear(), month: 12, day }
+  const target = parseDateOnly(unlockDate) ?? { year: now.getFullYear(), month: 11, day }
   return now.getFullYear() === target.year && now.getMonth() + 1 === target.month && now.getDate() === target.day
 }
 
@@ -106,7 +107,7 @@ function addEntries(target: AdventContent, source: unknown) {
     const day = Number(key)
     if (!Number.isInteger(day) || day < 1 || day > ADVENT_DAYS) continue
     if (!value || typeof value !== 'object') continue
-    const { type, content: rawContent, answer, acceptedAnswers, image, punchline, author, funFact, unlockDate, date, morningMessage, clues, secretColumn, resultMessage, questions } = value as Record<string, unknown>
+    const { type, content: rawContent, answer, acceptedAnswers, image, punchline, author, funFact, comment, unlockDate, date, morningMessage, clues, secretColumn, resultMessage, questions } = value as Record<string, unknown>
     const configuredDate = typeof unlockDate === 'string'
       ? unlockDate
       : typeof date === 'string'
@@ -130,6 +131,9 @@ function addEntries(target: AdventContent, source: unknown) {
         entry = { type: normalized, content, image: typeof image === 'string' && image.trim() ? image : null }
       } else if (normalized === 'quote') {
         entry = { type: normalized, content, author: typeof author === 'string' && author.trim() ? author : null }
+      } else if (normalized === 'link') {
+        entry = { type: normalized, content }
+        if (typeof comment === 'string' && comment.trim()) entry.comment = comment
       } else if (normalized === 'crossword') {
         entry = { type: normalized, content, crossword: parseCrossword(clues, secretColumn) }
         if (typeof resultMessage === 'string') entry.resultMessage = resultMessage

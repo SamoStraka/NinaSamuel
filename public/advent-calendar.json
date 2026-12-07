@@ -90,7 +90,7 @@
       },
       "8": {
         "type": "quiz",
-        "content": "Ako dobre si pamätáš random veci spojené s našimi začiatkami? - úplne základné info",
+        "content": "úplne základné info",
         "questions": [
           {
             "question": "Ako sa volalo miesto, kde sme spoznali svoje mená?",
@@ -176,15 +176,16 @@
       },
       "10": {
         "type": "link",
-        "content": "https://sk.wikipedia.org/wiki/Advent"
+        "content": "https://weirdorconfusing.com/",
+        "comment": "Vyber si jednu vec pre seba a jednu pre mňa aaa napíš mi email s tým, čo a prečo."
       },
       "11": {
-        "type": "quote",
-        "content": "Aj keď je december uponáhľaný, nemusíš s ním pretekať. Niekedy je najkrajšou prípravou na Vianoce chvíľka, v ktorej len pokojne si."
+        "type": "sudoku",
+        "content": "819000700000380005004000000600000090975108260431002500180034906290807300000006017"
       },
       "12": {
-        "type": "sudoku",
-        "content": "003020600900305001001806400008102900700000008006708200002609500800203009005010300"
+        "type": "fact",
+        "content": "Vombaty kakajú kocky. Ich črevá vytvarujú trus do hranatých kúskov, ktoré sa potom nekotúľajú z kameňov a kopčekov, keď si nimi vombaty značkujú svoje územie."
       },
       "13": {
         "type": "coupon",

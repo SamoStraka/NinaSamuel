@@ -46,7 +46,6 @@ export default function PicturePuzzle({ day, image }: { day: number; image: stri
   return (
     <section className="surprise-card surprise-picture-puzzle" aria-label="Obrázková skladačka">
       <span className="surprise-kicker">MALÁ OBRÁZKOVÁ SKLADAČKA</span>
-      <h3>Poskladaj obrázok</h3>
       {solved ? (
         <div role="status" className="picture-puzzle-complete">
           <p>Podarilo sa! Obrázok je poskladaný. ❤️</p>

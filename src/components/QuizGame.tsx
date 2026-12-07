@@ -35,8 +35,7 @@ export default function QuizGame({ day, questions, content }: { day: number; que
   return (
     <section className="surprise-card surprise-quiz" aria-label="Kvíz">
       <span className="surprise-icon-wrap"><Brain size={24} aria-hidden="true" /></span>
-      <span className="surprise-kicker">NINKA VS. KVÍZ — IDEME NA TO!</span>
-      {content && <p className="surprise-card-text">{content}</p>}
+      <span className="surprise-kicker">NINKA VS. KVIZ - {content.toUpperCase()}</span>
       <progress className="quiz-progress-bar" value={progress.answers.length} max={questions.length} aria-label="Zodpovedané otázky" />
       <div className="quiz-slide" ref={slide} tabIndex={-1}
         key={`${progress.index}:${answered}`} aria-live="polite">
@@ -44,10 +43,10 @@ export default function QuizGame({ day, questions, content }: { day: number; que
         <div className="quiz-result">
           <h3>Výsledok: {score} / {questions.length}</h3>
           <p className="surprise-card-text">{score === questions.length
-            ? 'Čistý zásah! Ninka, ty si kvízová legenda. Dlžím ti 2 poriadne pusinky .. na vzužitie použi heslo: KVÍZOVÁPUSINKA24!'
+            ? 'Čistý zásah! Ninka, ty si moja kvízová legenda. Dlžím ti 2 poriadne pusinky .. na vzužitie použi heslo: KVÍZOVÁPUSINKA2!'
             : score / questions.length >= 0.7
               ? 'Pecka, si šikulka! Toto bol ok výkon. Posielam  pusinku! BUT YOU CAN DO BETTER'
-              : 'Dnes sa body trochu schovávali. Žiadna dráma, ale popravde som čakal viac od teba'}</p>
+              : 'NGL čakal som od teba viac'}</p>
           <button type="button" className="calendar-action" onClick={() => {
             updateProgress({ index: 0, answers: [] })
             setGuess('')
