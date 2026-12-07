@@ -6,6 +6,7 @@ import SudokuGame from '@/components/SudokuGame'
 import PicturePuzzle from '@/components/PicturePuzzle'
 import CrosswordGame from '@/components/CrosswordGame'
 import RiddleGame from '@/components/RiddleGame'
+import QuizGame from '@/components/QuizGame'
 import AdventWreath from '@/components/AdventWreath'
 import { ADVENT_CONTENT_URL } from '@/config'
 import { ADVENT_DAYS, isAdventDayAvailable, isMorningMessageTime, isValidDayOrder, parseAdventContent, safeLocalMediaUrl, safeMediaUrl, shuffleDays, type AdventContent, type AdventEntry } from '@/lib/advent'
@@ -135,6 +136,9 @@ export function AdventEntryView({ day, entry }: { day: number; entry?: AdventEnt
   }
   if (entry.type === 'crossword') {
     return <CrosswordGame day={day} puzzle={entry.crossword} resultMessage={entry.resultMessage} />
+  }
+  if (entry.type === 'quiz') {
+    return <QuizGame key={`${day}:${JSON.stringify(entry.questions)}`} day={day} questions={entry.questions} content={entry.content} />
   }
   if (entry.type === 'joke') {
     return (

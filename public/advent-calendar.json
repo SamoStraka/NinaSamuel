@@ -22,14 +22,50 @@
       "5": {
         "type": "crossword",
         "secretColumn": 5,
-        "resultMessage": "Ďakujem ti za krásny prvý {answer} spolu.",
+        "resultMessage": "Ďakujem ti za krásny prvý {answer} spolu. ... predbežne, keďže som zlý pamätník",
         "clues": [
-          { "clue": "Ninkina aktuálne najobľúbenejšia zelenina", "answer": "MRKVA", "row": 1, "column": 5, "direction": "across" },
-          { "clue": "Jednotka rádioaktivity založená na banánoch", "answer": "BED", "row": 2, "column": 4, "direction": "across" },
-          { "clue": "Barbora je patrónkou", "answer": "DELOSTRELCOV", "row": 3, "column": 1, "direction": "across" },
-          { "clue": "Miesto kde sme sa oficiálne dali dokopy", "answer": "CINTORÍN", "row": 4, "column": 4, "direction": "across" },
-          { "clue": "Stredné meno Samuelovej sestry Sofie", "answer": "KLÁRA", "row": 5, "column": 1, "direction": "across" },
-          { "clue": "Ninka si myslí, že je (aj reálne je)", "answer": "COOL", "row": 6, "column": 5, "direction": "across" }
+          {
+            "clue": "Ninkina aktuálne najobľúbenejšia zelenina",
+            "answer": "MRKVA",
+            "row": 1,
+            "column": 5,
+            "direction": "across"
+          },
+          {
+            "clue": "Jednotka rádioaktivity založená na banánoch",
+            "answer": "BED",
+            "row": 2,
+            "column": 4,
+            "direction": "across"
+          },
+          {
+            "clue": "Barbora je patrónkou",
+            "answer": "DELOSTRELCOV",
+            "row": 3,
+            "column": 1,
+            "direction": "across"
+          },
+          {
+            "clue": "Miesto kde sme sa oficiálne dali dokopy",
+            "answer": "CINTORÍN",
+            "row": 4,
+            "column": 4,
+            "direction": "across"
+          },
+          {
+            "clue": "Stredné meno Samuelovej sestry Sofie",
+            "answer": "KLÁRA",
+            "row": 5,
+            "column": 1,
+            "direction": "across"
+          },
+          {
+            "clue": "Ninka si myslí, že je (aj reálne je)",
+            "answer": "COOL",
+            "row": 6,
+            "column": 5,
+            "direction": "across"
+          }
         ],
         "morningMessage": "Potrápila si sa takto z rána? Posielam ti extra pusinku za odhodlanie. 😘"
       },
@@ -45,15 +81,91 @@
         "image": "/images/ship.svg",
         "morningMessage": "Ak si toto čítaš, tak si ešte pospinkaj"
       },
-      "8":{
+      "8": {
+        "type": "quiz",
+        "content": "Ako dobre si pamätáš random veci spojené s našimi začiatkami? - úplne základné info",
+        "questions": [
+          {
+            "question": "Ako sa volalo miesto, kde sme spoznali svoje mená?",
+            "options": [
+              "GUSTAVO PIZZA",
+              "Pekarna albert",
+              "Grill bar",
+              "Cuki food",
+              "Kebab pizza"
+            ],
+            "answer": "Cuki food",
+            "proof": {
+              "type": "image",
+              "url": "/images/proof1.png"
+            }
+          },
+          {
+            "question": "Keď som bol v Košiciach, čo som ti doniesol okrem orieškov",
+            "options": [
+              "kumis",
+              "paradajku",
+              "gaštan",
+              "kurut",
+              "banán"
+            ],
+            "answer": "kurut",
+            "proof": {
+              "type": "image",
+              "url": "/images/proof2.png",
+              "comment": "Presne dva kuruty - to biele"
+            }
+          },
+          {
+            "question": "Akej farby som mal tričko, keď sme sa prvýkrát videli?",
+            "options": [
+              "ČERVENÁ",
+              "MODRÁ",
+              "ZELENÁ",
+              "BIELA",
+              "ČIERNA"
+            ],
+            "answer": "ČERVENÁ",
+            "proof": {
+              "type": "image",
+              "url": "/images/proof3.png",
+              "comment": "Foto z obchodu - áno prvý krát sme sa videli v obchode"
+            }
+          },
+          {
+            "question": "Koľko mrkviek som ti priniesol, keď som prvý krát bol pri tebe v Bruseli?",
+            "answer": "14 alebo 15",
+            "acceptedAnswers": [
+              "14",
+              "15",
+              "14 alebo 15"
+            ],
+            "proof": {
+              "type": "image",
+              "url": "/images/proof4.png",
+              "comment": "14 alebo 15 - neviem presne spočítať, ale vidíš na fotke"
+            }
+          },
+          {
+            "question": "Kto povedal výrok, ktorý sme hľadali v našej prvej krížovke? ",
+            "options": [
+              "Nikolaus Enkelmann",
+              "Yōko Ogawa",
+              "Izabela Janiszewska",
+              "Kurt Tepperwein"
+            ],
+            "answer": "Nikolaus Enkelmann",
+            "proof": {
+              "type": "image",
+              "url": "/images/proof5.png"
+            }
+          }
+        ]
+      },
+      "9": {
         "type": "quote",
         "content": "Occupy your minds with good thoughts, or the enemy will fill them with bad ones; unoccupied they cannot be.",
         "author": "Tomáš Morus"
-      },
-      "9": {
-        "type": "joke",
-        "content": "Prečo si snehuliak nikdy neberie do Bruselu kufor?",
-        "punchline": "Lebo cestuje naľahko. Má len mrkvu, šál a trochu obavy z odmäku."
       },
       "10": {
         "type": "link",
@@ -84,7 +196,10 @@
         "type": "riddle",
         "content": "Nemám nohy, predsa letím,\nna rukáve chvíľku svietim.\nStačí teplá dlaň a zrazu\nniet ma ani na obrázku.\nČo som?",
         "answer": "Snehová vločka. Ak sa nejaká objaví aj v Bruseli, skús ju na chvíľku zachytiť pohľadom.",
-        "acceptedAnswers": ["Snehová vločka", "Vločka"]
+        "acceptedAnswers": [
+          "Snehová vločka",
+          "Vločka"
+        ]
       },
       "17": {
         "type": "quote",
@@ -112,7 +227,9 @@
         "type": "riddle",
         "content": "Som zabalený, no nie je mi zima.\nNiekedy ma prezradí mašľa jediná.\nNemusím byť veľký, aby radosť bola,\nnajviac poteším, keď je vo mne pozornosť schovaná.\nČo som?",
         "answer": "Darček. A občas ním môže byť aj čas, objatie alebo pár úprimných slov.",
-        "acceptedAnswers": ["Darček"]
+        "acceptedAnswers": [
+          "Darček"
+        ]
       },
       "23": {
         "type": "challenge",

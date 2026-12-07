@@ -19,6 +19,7 @@ let PicturePuzzle
 let PicturePuzzleBoard
 let crossword
 let riddle
+let quiz
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
@@ -29,6 +30,7 @@ before(async () => {
   picturePuzzle = await server.ssrLoadModule('/src/lib/puzzle.ts')
   crossword = await server.ssrLoadModule('/src/lib/crossword.ts')
   riddle = await server.ssrLoadModule('/src/lib/riddle.ts')
+  quiz = await server.ssrLoadModule('/src/lib/quiz.ts')
   ;({ default: AdventPage, AdventEntryView, AdventDialog } = await server.ssrLoadModule('/src/pages/AdventPage.tsx'))
   ;({ default: SudokuGame } = await server.ssrLoadModule('/src/components/SudokuGame.tsx'))
   ;({ default: PicturePuzzle, PicturePuzzleBoard } = await server.ssrLoadModule('/src/components/PicturePuzzle.tsx'))
@@ -287,6 +289,93 @@ test('boat riddle configures a ship reward that is hidden along with the answer 
   } } })[7]
   assert.deepEqual(parsed.acceptedAnswers, ['Alternative'])
   assert.equal(parsed.image, '/images/ship.svg')
+})
+
+test('quiz parses and scores choice and typed questions', async () => {
+  const sample = JSON.parse(await readFile(new URL('../public/advent-calendar.json', import.meta.url), 'utf8'))
+  const entry = advent.parseAdventContent(sample)[8]
+  assert.equal(entry.type, 'quiz')
+  assert.ok(entry.questions, 'Day 8 must contain a valid quiz')
+  assert.equal(entry.questions.length, 5)
+  for (const question of entry.questions) {
+    assert.equal(quiz.isQuizAnswerCorrect(question, question.answer), true)
+    if (question.options) assert.ok(question.options.includes(question.answer))
+  }
+  assert.equal(quiz.isQuizAnswerCorrect(entry.questions[0], 'Luki food'), true)
+  assert.equal(quiz.isQuizAnswerCorrect(entry.questions[0], 'Cuki food'), false)
+  assert.equal(quiz.isQuizAnswerCorrect(entry.questions[3], '14'), true)
+  assert.equal(quiz.isQuizAnswerCorrect(entry.questions[3], '15'), true)
+  assert.equal(quiz.isQuizAnswerCorrect(entry.questions[3], '16'), false)
+  assert.equal(quiz.parseQuizQuestions([]), null)
+  assert.equal(quiz.parseQuizQuestions([{ question: 'Q', answer: 'A', options: ['B', 'C'] }]), null)
+  assert.equal(quiz.parseQuizQuestions([{ question: 'Q', answer: 'A', options: ['A', 'A'] }]), null)
+  assert.equal(quiz.parseQuizQuestions([{ question: 'Q', answer: 'A', proof: { type: 'video', url: 'https://example.com' } }]), null)
+  assert.equal(quiz.parseQuizQuestions([{ question: 'Q', answer: 'A', proof: { type: 'link', url: 'https://example.com', comment: 42 } }]), null)
+  assert.equal(advent.parseAdventContent({ days: { 8: { type: 'quiz', questions: [] } } })[8].questions, null)
+})
+
+test('quiz saves each slide, validates saved answers and isolates configurations', () => {
+  const questions = quiz.parseQuizQuestions([
+    { question: 'Q1', answer: 'Áno', options: ['Áno', 'Nie'] },
+    { question: 'Q2', answer: 'Loď' },
+  ])
+  const records = new Map()
+  const storage = { getItem: (key) => records.get(key) ?? null, setItem: (key, value) => records.set(key, value) }
+  for (const progress of [
+    { index: 0, answers: ['Nie'] },
+    { index: 1, answers: ['Nie'] },
+    { index: 1, answers: ['Nie', 'lod'] },
+    { index: 2, answers: ['Nie', 'lod'] },
+  ]) {
+    assert.equal(quiz.saveQuizProgress(8, questions, progress, storage), true)
+    assert.deepEqual(quiz.loadQuizProgress(8, questions, storage), progress)
+  }
+  assert.equal(quiz.loadQuizProgress(9, questions, storage), null)
+  assert.equal(quiz.loadQuizProgress(8, [{ ...questions[0], answer: 'Nie' }, questions[1]], storage), null)
+  assert.equal(quiz.saveQuizProgress(8, questions, { index: 1, answers: [] }, storage), false)
+  assert.equal(quiz.saveQuizProgress(8, questions, { index: 0, answers: ['invalid'] }, storage), false)
+  assert.equal(quiz.saveQuizProgress(8, questions, { index: 2, answers: ['Áno', ''] }, storage), false)
+  records.set([...records.keys()][0], JSON.stringify({ index: 99, answers: [] }))
+  assert.equal(quiz.loadQuizProgress(8, questions, storage), null)
+})
+
+test('quiz restores feedback, proof and score slides', () => {
+  const questions = quiz.parseQuizQuestions([
+    { question: 'Prvá?', answer: 'Áno', options: ['Áno', 'Nie'], proof: { type: 'link', url: 'https://example.com', comment: '  Vysvetlenie odkazu.  ' } },
+    { question: 'Druhá?', answer: 'Loď', proof: { type: 'image', url: '/images/yes-day-badge.svg', comment: 'Vysvetlenie obrázka.' } },
+  ])
+  const records = new Map()
+  const storage = { getItem: (key) => records.get(key) ?? null, setItem: (key, value) => records.set(key, value) }
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: storage })
+  try {
+    const render = () => renderToString(createElement(AdventEntryView, { day: 8, entry: { type: 'quiz', content: '', questions } }))
+    assert.ok(render().includes('Prvá?'))
+    assert.ok(!render().includes('Druhá?'))
+    assert.equal(questions[0].proof.comment, 'Vysvetlenie odkazu.')
+    assert.ok(!render().includes('Vysvetlenie odkazu.'))
+    assert.equal(quiz.saveQuizProgress(8, questions, { index: 0, answers: ['Nie'] }, storage), true)
+    assert.ok(render().includes('Nesprávne.'))
+    assert.ok(render().includes('https://example.com'))
+    assert.ok(render().includes('Vysvetlenie odkazu.'))
+    assert.equal(quiz.saveQuizProgress(8, questions, { index: 1, answers: ['Nie', 'lod'] }, storage), true)
+    assert.ok(render().includes('Správne!'))
+    assert.ok(render().includes('/images/yes-day-badge.svg'))
+    assert.ok(render().includes('Vysvetlenie obrázka.'))
+    assert.equal(quiz.saveQuizProgress(8, questions, { index: 2, answers: ['Nie', 'lod'] }, storage), true)
+    assert.match(render(), /Výsledok: <!-- -->1<!-- --> \/ <!-- -->2/)
+    assert.ok(render().includes('Dnes sa body trochu schovávali.'))
+    assert.ok(render().includes('Zahrať znova'))
+    assert.equal(quiz.saveQuizProgress(8, questions, { index: 2, answers: ['Áno', 'lod'] }, storage), true)
+    assert.ok(render().includes('kvízová legenda'))
+    assert.equal(quiz.saveQuizProgress(8, questions, { index: 0, answers: [] }, storage), true)
+    assert.ok(render().includes('Prvá?'))
+    assert.ok(!render().includes('Výsledok:'))
+    assert.deepEqual(quiz.loadQuizProgress(8, questions, storage), { index: 0, answers: [] })
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
+    else delete globalThis.localStorage
+  }
 })
 
 test('crossword validates intersections, layout, numbering and Slovak letters', () => {
@@ -876,9 +965,9 @@ test('calendar fills all 24 days with every supported type and usable local asse
   const parsed = advent.parseAdventContent(sample)
   assert.deepEqual(Object.keys(parsed).map(Number), Array.from({ length: 24 }, (_, index) => index + 1))
   assert.deepEqual(new Set(Object.values(parsed).map((entry) => entry.type)),
-    new Set(['poem', 'fact', 'sudoku', 'image', 'audio', 'challenge', 'riddle', 'coupon', 'joke', 'link', 'quote']))
+    new Set(['poem', 'fact', 'sudoku', 'image', 'audio', 'challenge', 'riddle', 'coupon', 'joke', 'link', 'quote', 'crossword', 'quiz']))
   for (const entry of Object.values(parsed)) {
-    assert.ok(entry.content.trim())
+    if (entry.type !== 'crossword') assert.ok(entry.content.trim())
     if (entry.type === 'sudoku') assert.ok(sudoku.parseSudokuPuzzle(entry.content))
     if (entry.type === 'riddle') assert.ok(entry.answer?.trim())
     if (entry.type === 'joke') assert.ok(entry.punchline?.trim())
@@ -891,10 +980,12 @@ test('calendar fills all 24 days with every supported type and usable local asse
       assert.ok((await readFile(new URL(`../public${entry.content}`, import.meta.url))).length > 0)
     }
   }
-  const audio = await readFile(new URL(`../public${parsed[5].content}`, import.meta.url))
+  const audioEntry = Object.values(parsed).find((entry) => entry.type === 'audio')
+  const audio = await readFile(new URL(`../public${audioEntry.content}`, import.meta.url))
   assert.equal(audio.toString('ascii', 0, 4), 'RIFF')
   assert.equal(audio.toString('ascii', 8, 12), 'WAVE')
-  const badge = await readFile(new URL(`../public${parsed[8].image}`, import.meta.url), 'utf8')
+  const couponEntry = Object.values(parsed).find((entry) => entry.type === 'coupon')
+  const badge = await readFile(new URL(`../public${couponEntry.image}`, import.meta.url), 'utf8')
   assert.match(badge, /<svg\b/)
 })
 

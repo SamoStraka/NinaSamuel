@@ -53,7 +53,7 @@ Edit `public/advent-calendar.json` and use one entry per day:
 ```
 
 Supported types are `poem`, `link`, `image` (`online_image` is also accepted),
-`audio`, `challenge`, `riddle`, `coupon`, `joke`, `fact`, `quote`, `sudoku`, `puzzle`, and `crossword`. Sudoku `content`
+`audio`, `challenge`, `riddle`, `coupon`, `joke`, `fact`, `quote`, `sudoku`, `puzzle`, `crossword`, and `quiz`. Sudoku `content`
 is an 81-character row-major grid; use `0` or `.` for empty cells. The game checks completed rows,
 columns, and 3×3 squares and does not require a separate solution field. Other types use `content` for the text or
 media URL; challenges may include a `funFact` revealed on request, riddles also need an `answer`, jokes need a `punchline`, quotes may include an `author`,
@@ -83,7 +83,7 @@ Rows and columns are 1-based; directions are `across` and `down`. Answers
 must contain letters only (including Slovak diacritics), fit within a 12×12
 grid, and form one connected crossword with matching letters at intersections.
 Answers in the same direction cannot overlap. Clue numbers are assigned
-automatically. Answers are case-insensitive but diacritics must match. Progress
+automatically. Answers are case-insensitive and accept answers with or without diacritics. Progress
 is saved automatically after every letter or deletion in this browser, and
 restored when reopening the crossword or refreshing the page. Saves are kept
 per day and layout; editing the clues does not erase them, while changing
@@ -102,6 +102,36 @@ Optionally add `"resultMessage": "Prajem ti najkrajšie {answer}!"` to display
 a sentence instead of the word alone. Include `{answer}` exactly once; it is
 replaced with the solved word and highlighted. Without a message, the word is
 shown by itself.
+
+For `quiz`, `content` is an optional introduction and `questions` is a nonempty
+array. Each question needs `question` and `answer` strings. For a single-choice
+question add an `options` array containing at least two unique strings, including
+the exact answer; otherwise the player types an answer. Typed answers ignore
+case, accents, punctuation, and extra whitespace; optionally add
+`acceptedAnswers` for alternatives. An optional `proof` object has a `type`
+of `image` or `link` and a `url`, and appears after the answer. Add an optional
+`comment` string inside `proof` to display an explanation alongside the proof.
+Comments support line breaks and appear only after submitting an answer. Images accept
+root-relative paths or HTTP(S) URLs; links require HTTP(S). For example:
+
+```json
+{
+  "type": "quiz",
+  "questions": [
+    { "question": "What fruit?", "options": ["Banana", "Apple"], "answer": "Banana",
+      "proof": { "type": "link", "url": "https://en.wikipedia.org/wiki/Banana", "comment": "Here is the explanation!" } },
+    { "question": "What flies?", "answer": "Bird", "acceptedAnswers": ["A bird"],
+      "proof": { "type": "image", "url": "/images/example.png" } }
+  ]
+}
+```
+
+Each submitted answer is scored once; feedback appears before the next question.
+The final result praises scores of at least 70%. Answers, the current feedback
+slide, and the final result are saved locally per day and question configuration;
+changing questions starts a new quiz.
+The replay button clears the saved answers and score and starts from question
+one. Slides use gentle transitions and respect reduced-motion preferences.
 
 Any entry can include an optional `morningMessage` string. It appears alongside
 the surprise after the door is opened, including on revisits, only from local

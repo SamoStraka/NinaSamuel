@@ -14,8 +14,7 @@ export default function RiddleGame({ entry }: { entry: Extract<AdventEntry, { ty
   return (
     <section className="surprise-card surprise-riddle" aria-label="Hádanka">
       <span className="surprise-icon-wrap"><Puzzle size={24} aria-hidden="true" /></span>
-      <span className="surprise-kicker">JE TO LOGICKÁ HÁDANKA</span>
-      <h3>Malá hádanka</h3>
+      <span className="surprise-kicker">HÁDANKA PRE NINUŠKU</span>
       <p className="surprise-card-text">{entry.content}</p>
       {!entry.answer ? <p role="alert">Odpoveď na túto hádanku ešte nebola pridaná.</p> : solved ? (
         <div className="sudoku-reward" role="status" aria-live="polite">

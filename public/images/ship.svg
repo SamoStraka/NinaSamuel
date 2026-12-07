@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="title">
+  <title id="title">Sailing ship on the sea</title>
+  <rect width="480" height="320" rx="24" fill="#e6f0ee"/>
+  <circle cx="380" cy="65" r="30" fill="#f3d9a0"/>
+  <path d="M240 48v190" stroke="#704424" stroke-width="8" stroke-linecap="round"/>
+  <path d="M228 65 108 206h120Z" fill="#fffaf0" stroke="#c9a96b" stroke-width="3"/>
+  <path d="m252 89 100 117H252Z" fill="#f3d9a0" stroke="#c9a96b" stroke-width="3"/>
+  <path d="m92 230 37 40h222l37-40Z" fill="#315642"/>
+  <path d="M32 278q26-18 52 0t52 0 52 0 52 0 52 0 52 0 52 0 52 0M32 300q26-18 52 0t52 0 52 0 52 0 52 0 52 0 52 0 52 0" fill="none" stroke="#719eab" stroke-width="6" stroke-linecap="round"/>
+</svg>

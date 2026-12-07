@@ -1,4 +1,5 @@
 import { parseCrossword, type Crossword } from './crossword'
+import { parseQuizQuestions, type QuizQuestion } from './quiz'
 
 export const ADVENT_DAYS = 24
 
@@ -11,7 +12,7 @@ export function getAdventCandleCount(now: Date): number {
     .filter((sunday) => now >= sunday).length
 }
 
-export type AdventType = 'poem' | 'link' | 'image' | 'audio' | 'challenge' | 'riddle' | 'coupon' | 'joke' | 'fact' | 'quote' | 'sudoku' | 'puzzle' | 'crossword'
+export type AdventType = 'poem' | 'link' | 'image' | 'audio' | 'challenge' | 'riddle' | 'coupon' | 'joke' | 'fact' | 'quote' | 'sudoku' | 'puzzle' | 'crossword' | 'quiz'
 export type AdventEntry = (
   | { type: 'poem' | 'link' | 'image' | 'audio' | 'fact'; content: string }
   | { type: 'challenge'; content: string; funFact?: string }
@@ -21,6 +22,7 @@ export type AdventEntry = (
   | { type: 'quote'; content: string; author: string | null }
   | { type: 'sudoku' | 'puzzle'; content: string }
   | { type: 'crossword'; content: string; crossword: Crossword | null; resultMessage?: string }
+  | { type: 'quiz'; content: string; questions: QuizQuestion[] | null }
 ) & { unlockDate?: string; morningMessage?: string }
 export type AdventContent = Record<number, AdventEntry>
 
@@ -95,6 +97,7 @@ const TYPES: Record<string, AdventType> = {
   sudoku: 'sudoku',
   puzzle: 'puzzle',
   crossword: 'crossword',
+  quiz: 'quiz',
 }
 
 function addEntries(target: AdventContent, source: unknown) {
@@ -103,15 +106,15 @@ function addEntries(target: AdventContent, source: unknown) {
     const day = Number(key)
     if (!Number.isInteger(day) || day < 1 || day > ADVENT_DAYS) continue
     if (!value || typeof value !== 'object') continue
-    const { type, content: rawContent, answer, acceptedAnswers, image, punchline, author, funFact, unlockDate, date, morningMessage, clues, secretColumn, resultMessage } = value as Record<string, unknown>
+    const { type, content: rawContent, answer, acceptedAnswers, image, punchline, author, funFact, unlockDate, date, morningMessage, clues, secretColumn, resultMessage, questions } = value as Record<string, unknown>
     const configuredDate = typeof unlockDate === 'string'
       ? unlockDate
       : typeof date === 'string'
         ? date
         : null
     const normalized = typeof type === 'string' ? TYPES[type.trim().toLowerCase()] : undefined
-    const content = normalized === 'crossword' && rawContent === undefined ? '' : rawContent
-    if (normalized && typeof content === 'string' && (content.trim() || normalized === 'crossword')) {
+    const content = (normalized === 'crossword' || normalized === 'quiz') && rawContent === undefined ? '' : rawContent
+    if (normalized && typeof content === 'string' && (content.trim() || normalized === 'crossword' || normalized === 'quiz')) {
       let entry: AdventEntry
       if (normalized === 'challenge' && typeof funFact === 'string' && funFact.trim()) {
         entry = { type: normalized, content, funFact }
@@ -130,6 +133,8 @@ function addEntries(target: AdventContent, source: unknown) {
       } else if (normalized === 'crossword') {
         entry = { type: normalized, content, crossword: parseCrossword(clues, secretColumn) }
         if (typeof resultMessage === 'string') entry.resultMessage = resultMessage
+      } else if (normalized === 'quiz') {
+        entry = { type: normalized, content, questions: parseQuizQuestions(questions) }
       } else {
         entry = { type: normalized, content }
       }
