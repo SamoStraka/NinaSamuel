@@ -104,7 +104,7 @@
             "answer": "Cuki food",
             "proof": {
               "type": "image",
-              "url": "/images/proof1.png"
+              "url": "/images/proof1.webp"
             }
           },
           {
@@ -119,7 +119,7 @@
             "answer": "kurut",
             "proof": {
               "type": "image",
-              "url": "/images/proof2.png",
+              "url": "/images/proof2.webp",
               "comment": "Presne dva kuruty - to biele"
             }
           },
@@ -135,7 +135,7 @@
             "answer": "ČERVENÁ",
             "proof": {
               "type": "image",
-              "url": "/images/proof3.png",
+              "url": "/images/proof3.webp",
               "comment": "Foto z obchodu - áno prvý krát sme sa videli v obchode"
             }
           },
@@ -149,7 +149,7 @@
             ],
             "proof": {
               "type": "image",
-              "url": "/images/proof4.png",
+              "url": "/images/proof4.webp",
               "comment": "14 alebo 15 - neviem presne spočítať, ale vidíš na fotke"
             }
           },
@@ -164,7 +164,7 @@
             "answer": "Nikolaus Enkelmann",
             "proof": {
               "type": "image",
-              "url": "/images/proof5.png"
+              "url": "/images/proof5.webp"
             }
           }
         ]
