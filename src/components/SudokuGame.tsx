@@ -122,9 +122,11 @@ export default function SudokuGame({ puzzle: source }: { puzzle: string }) {
             ))}
             <button type="button" className="sudoku-control sudoku-clear" onClick={() => enterDigit(0)} disabled={puzzle[selected] !== 0}>Vymazať</button>
           </div>
-          <button type="button" className="calendar-action" onClick={checkSolution}>Skontrolovať riešenie</button>
-          <button type="button" className="calendar-action" onClick={resetGame}><RotateCcw size={16} aria-hidden="true" /> RESET</button>
-          <p className="sudoku-message" role="status" aria-live="polite">{message || ' '}</p>
+          <div className="game-actions">
+            <button type="button" className="calendar-action" onClick={checkSolution}>Skontrolovať</button>
+            <button type="button" className="calendar-action" onClick={resetGame}><RotateCcw size={16} aria-hidden="true" /> Reset</button>
+          </div>
+          <p className="sudoku-message" role="status" aria-live="polite">{message}</p>
         </>
       )}
     </section>

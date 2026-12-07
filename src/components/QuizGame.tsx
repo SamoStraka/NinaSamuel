@@ -101,7 +101,7 @@ export default function QuizGame({ day, questions, content }: { day: number; que
                     onChange={(event) => setGuess(event.currentTarget.value)} />
                 </>
               )}
-              <button type="submit" className="calendar-action" disabled={!guess.trim()}>Toto je moja odpoveď!</button>
+              <button type="submit" className="calendar-action" disabled={!guess.trim()}>Odpovedať</button>
             </form>
           )}
         </>

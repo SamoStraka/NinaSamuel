@@ -43,7 +43,7 @@ export default function RiddleGame({ entry }: { entry: Extract<AdventEntry, { ty
           <input id={inputId} value={guess} autoComplete="off" required
             onChange={(event) => { setGuess(event.currentTarget.value); setMessage('') }}
             aria-describedby={`${inputId}-message`} />
-          <button type="submit" className="calendar-action">Skontrolovať odpoveď</button>
+          <button type="submit" className="calendar-action">Skontrolovať</button>
           <p id={`${inputId}-message`} role="status" aria-live="polite">{message}</p>
         </form>
       )}

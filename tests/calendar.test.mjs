@@ -173,6 +173,19 @@ test('surprise dialog displays the day number in a heart and retains an accessib
   }
 })
 
+test('compact dialog styling applies only to opened games', () => {
+  const render = (entry, opened = true) => renderToString(createElement(AdventDialog, {
+    day: 1, entry, opened, loading: false, loadError: false,
+    onReveal: () => {}, onClose: () => {}, onRetry: () => {},
+  }))
+  for (const type of ['riddle', 'quiz', 'crossword', 'sudoku', 'puzzle']) {
+    const entry = { type, content: '', answer: null, questions: null, crossword: null }
+    assert.ok(render(entry).includes('surprise-dialog-game'), type)
+    assert.ok(!render(entry, false).includes('surprise-dialog-game'), type)
+  }
+  assert.ok(!render({ type: 'poem', content: 'Hello' }).includes('surprise-dialog-game'))
+})
+
 test('surprise links only allow HTTP and HTTPS URLs', () => {
   for (const value of ['javascript:alert(1)', 'data:text/html,test', '/private/image', 'not a URL', null]) {
     assert.equal(scratch.safeHttpUrl(value), null)
@@ -641,7 +654,7 @@ test('day 5 contains a valid solvable crossword without introductory content', a
   assert.equal((html.match(/<input\b/g) ?? []).length, 37)
   assert.ok(!html.includes('Zvisle'))
   assert.ok(!html.includes('MESIAC'))
-  assert.ok(html.includes('Skontrolovať riešenie'))
+  assert.ok(html.includes('Skontrolovať'))
 })
 
 test('secret crosswords require an across answer crossing every row of the secret column', () => {
@@ -897,8 +910,8 @@ test('sudoku entries render an accessible interactive board and reject malformed
   const html = renderToString(createElement(SudokuGame, { puzzle }))
   assert.ok(html.includes('Hracia plocha sudoku'))
   assert.equal((html.match(/class="sudoku-cell/g) ?? []).length, 81)
-  assert.ok(html.includes('Skontrolovať riešenie'))
-  assert.ok(html.includes('Resetovať sudoku'))
+  assert.ok(html.includes('Skontrolovať'))
+  assert.ok(html.includes('Reset'))
   assert.ok(renderToString(createElement(SudokuGame, { puzzle: 'invalid' })).includes('role="alert"'))
 })
 
@@ -935,7 +948,7 @@ test('new surprise types render accessible controls and errors for invalid data'
   assert.ok(challenge.includes('Make hot chocolate.'))
   const riddle = render({ type: 'riddle', content: 'What has hands?', answer: 'A clock.' })
   assert.match(riddle, /<input\b/)
-  assert.ok(riddle.includes('Skontrolovať odpoveď'))
+  assert.ok(riddle.includes('Skontrolovať'))
   assert.ok(!riddle.includes('A clock.'))
   assert.ok(!riddle.includes('Odhaliť odpoveď'))
   assert.ok(render({ type: 'riddle', content: 'Question', answer: null }).includes('role="alert"'))

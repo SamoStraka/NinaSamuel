@@ -192,13 +192,14 @@ export function AdventDialog({ day, entry, opened, loading, loadError, onReveal,
   onRetry: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const isGame = opened && entry && ['riddle', 'quiz', 'crossword', 'sudoku', 'puzzle'].includes(entry.type)
   useEffect(() => {
     const element = dialog.current
     element?.showModal()
     return () => { element?.close() }
   }, [])
   return (
-    <dialog ref={dialog} onCancel={onClose} aria-label={`Prekvapenie na deň ${day}`} className="surprise-dialog">
+    <dialog ref={dialog} onCancel={onClose} aria-label={`Prekvapenie na deň ${day}`} className={`surprise-dialog${isGame ? ' surprise-dialog-game' : ''}`}>
       <div className="surprise-dialog-header">
         <div className="surprise-dialog-brand">
           <span className="surprise-day-heart" aria-hidden="true">
@@ -217,7 +218,7 @@ export function AdventDialog({ day, entry, opened, loading, loadError, onReveal,
               <button type="button" className="calendar-action" onClick={onRetry}>Skúsiť znova</button>
             </div>
           : opened
-            ? <div className="space-y-5" aria-live="polite">
+            ? <div className="surprise-dialog-content" aria-live="polite">
                 {entry?.morningMessage && isMorningMessageTime(day, new Date(), entry.unlockDate) && (
                   <p className="morning-message"><Heart size={16} fill="currentColor" aria-hidden="true" /> <span>{entry.morningMessage}</span></p>
                 )}

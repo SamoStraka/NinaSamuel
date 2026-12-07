@@ -54,7 +54,7 @@ export default function PicturePuzzle({ day, image }: { day: number; image: stri
         </div>
       ) : (
         <>
-          <p className="surprise-card-text">Ťukni na dielik vedľa prázdneho miesta a posuň ho. Poskladaj obrázok do správneho poradia.</p>
+          <p className="surprise-card-text">Ťukni na dielik vedľa prázdneho miesta a poskladaj obrázok.</p>
           <PicturePuzzleBoard board={board} src={src} onImageError={() => setImageError(true)} onMove={(index) => {
             const next = movePuzzleTile(board, index)
             if (next) updateBoard(next)

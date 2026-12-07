@@ -134,25 +134,27 @@ export default function CrosswordGame({ day, puzzle, resultMessage }: { day: num
         ))}
       </div>
       {storageError && <p role="alert">Pokrok sa nepodarilo uložiť. Skontroluj, či je úložisko prehliadača dostupné.</p>}
-      <button type="button" className="calendar-action" onClick={() => {
-        const result = checkCrosswordSolution(puzzle, board)
-        setChecked(true)
-        if (result === 'solved') {
-          setStorageError(!saveCrosswordProgress(day, puzzle, board, undefined, true, podvody))
-          setSolved(true)
-        } else if (result === 'cheating') {
-          const nextPodvody = podvody + 1
-          setPodvody(nextPodvody)
-          setStorageError(!saveCrosswordProgress(day, puzzle, board, undefined, false, nextPodvody))
-          setMessage('Ojojoj niekto tu podvádza')
-        } else {
-          setMessage('Ešte to nie je správne. Skús sa pozrieť na odpovede znova.')
-        }
-      }}>Skontrolovať riešenie</button>
-      <button type="button" className="calendar-action" onClick={() => updateBoard(puzzle.solution.map(() => ''))}>
-        <RotateCcw size={16} aria-hidden="true" /> Začať znova
-      </button>
-      <p className="sudoku-message" role="status" aria-live="polite">{message || ' '}</p>
+      <div className="game-actions">
+        <button type="button" className="calendar-action" onClick={() => {
+          const result = checkCrosswordSolution(puzzle, board)
+          setChecked(true)
+          if (result === 'solved') {
+            setStorageError(!saveCrosswordProgress(day, puzzle, board, undefined, true, podvody))
+            setSolved(true)
+          } else if (result === 'cheating') {
+            const nextPodvody = podvody + 1
+            setPodvody(nextPodvody)
+            setStorageError(!saveCrosswordProgress(day, puzzle, board, undefined, false, nextPodvody))
+            setMessage('Ojojoj niekto tu podvádza')
+          } else {
+            setMessage('Ešte to nie je správne. Skús sa pozrieť na odpovede znova.')
+          }
+        }}>Skontrolovať</button>
+        <button type="button" className="calendar-action" onClick={() => updateBoard(puzzle.solution.map(() => ''))}>
+          <RotateCcw size={16} aria-hidden="true" /> Začať znova
+        </button>
+      </div>
+      <p className="sudoku-message" role="status" aria-live="polite">{message}</p>
     </section>
   )
 }
