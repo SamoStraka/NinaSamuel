@@ -45,7 +45,7 @@ export default function PicturePuzzle({ day, image }: { day: number; image: stri
 
   return (
     <section className="surprise-card surprise-picture-puzzle" aria-label="Obrázková skladačka">
-      <span className="surprise-kicker">MALÁ OBRÁZKOVÁ SKLADAČKA</span>
+      <span className="surprise-kicker">MINI SKLADAČKA PRE NINKU</span>
       {solved ? (
         <div role="status" className="picture-puzzle-complete">
           <p>Podarilo sa! Obrázok je poskladaný. ❤️</p>
@@ -53,7 +53,6 @@ export default function PicturePuzzle({ day, image }: { day: number; image: stri
         </div>
       ) : (
         <>
-          <p className="surprise-card-text">Ťukni na dielik vedľa prázdneho miesta a poskladaj obrázok.</p>
           <PicturePuzzleBoard board={board} src={src} onImageError={() => setImageError(true)} onMove={(index) => {
             const next = movePuzzleTile(board, index)
             if (next) updateBoard(next)

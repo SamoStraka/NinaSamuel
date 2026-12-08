@@ -14,7 +14,8 @@ export function getAdventCandleCount(now: Date): number {
 
 export type AdventType = 'poem' | 'link' | 'image' | 'audio' | 'challenge' | 'riddle' | 'coupon' | 'joke' | 'fact' | 'quote' | 'sudoku' | 'puzzle' | 'crossword' | 'quiz'
 export type AdventEntry = (
-  | { type: 'poem' | 'image' | 'audio' | 'fact'; content: string }
+  | { type: 'poem' | 'image' | 'audio'; content: string }
+  | { type: 'fact'; content: string; title?: string; image?: string }
   | { type: 'link'; content: string; comment?: string }
   | { type: 'challenge'; content: string; funFact?: string }
   | { type: 'riddle'; content: string; answer: string | null; acceptedAnswers?: string[]; image?: string }
@@ -107,7 +108,7 @@ function addEntries(target: AdventContent, source: unknown) {
     const day = Number(key)
     if (!Number.isInteger(day) || day < 1 || day > ADVENT_DAYS) continue
     if (!value || typeof value !== 'object') continue
-    const { type, content: rawContent, answer, acceptedAnswers, image, punchline, author, funFact, comment, unlockDate, date, morningMessage, clues, secretColumn, resultMessage, questions } = value as Record<string, unknown>
+    const { type, content: rawContent, title, answer, acceptedAnswers, image, punchline, author, funFact, comment, unlockDate, date, morningMessage, clues, secretColumn, resultMessage, questions } = value as Record<string, unknown>
     const configuredDate = typeof unlockDate === 'string'
       ? unlockDate
       : typeof date === 'string'
@@ -129,6 +130,10 @@ function addEntries(target: AdventContent, source: unknown) {
         entry = { type: normalized, content, punchline: typeof punchline === 'string' && punchline.trim() ? punchline : null }
       } else if (normalized === 'coupon') {
         entry = { type: normalized, content, image: typeof image === 'string' && image.trim() ? image : null }
+      } else if (normalized === 'fact') {
+        entry = { type: normalized, content }
+        if (typeof title === 'string' && title.trim()) entry.title = title.trim()
+        if (typeof image === 'string' && image.trim()) entry.image = image
       } else if (normalized === 'quote') {
         entry = { type: normalized, content, author: typeof author === 'string' && author.trim() ? author : null }
       } else if (normalized === 'link') {

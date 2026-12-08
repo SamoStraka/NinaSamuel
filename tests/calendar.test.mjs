@@ -20,6 +20,7 @@ let PicturePuzzleBoard
 let crossword
 let riddle
 let quiz
+let coupon
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
@@ -31,6 +32,7 @@ before(async () => {
   crossword = await server.ssrLoadModule('/src/lib/crossword.ts')
   riddle = await server.ssrLoadModule('/src/lib/riddle.ts')
   quiz = await server.ssrLoadModule('/src/lib/quiz.ts')
+  coupon = await server.ssrLoadModule('/src/lib/coupon.ts')
   ;({ default: AdventPage, AdventEntryView, AdventDialog } = await server.ssrLoadModule('/src/pages/AdventPage.tsx'))
   ;({ default: SudokuGame } = await server.ssrLoadModule('/src/components/SudokuGame.tsx'))
   ;({ default: PicturePuzzle, PicturePuzzleBoard } = await server.ssrLoadModule('/src/components/PicturePuzzle.tsx'))
@@ -260,6 +262,56 @@ test('challenge fun facts are optional and preserved when provided', () => {
   } })
   assert.deepEqual(parsed[1], { type: 'challenge', content: 'Eat a banana.', funFact: 'Bananas contain potassium.\nA fun fact.' })
   for (const day of [2, 3, 4]) assert.ok(!('funFact' in parsed[day]))
+})
+
+test('facts support optional safe images without hiding the text', () => {
+  const parsed = advent.parseAdventContent({ days: {
+    1: { type: 'fact', content: 'Fact with image', image: '/images/fly.webp' },
+    2: { type: 'fact', content: 'Fact without image' },
+    3: { type: 'fact', content: 'Fact with invalid image', image: 'javascript:alert(1)' },
+    4: { type: 'fact', content: 'Fact with empty image', image: '  ' },
+  } })
+  assert.deepEqual(parsed[1], { type: 'fact', content: 'Fact with image', image: '/images/fly.webp' })
+  assert.deepEqual(parsed[2], { type: 'fact', content: 'Fact without image' })
+  assert.deepEqual(parsed[4], { type: 'fact', content: 'Fact with empty image' })
+  const render = (day) => renderToString(createElement(AdventEntryView, { day, entry: parsed[day] }))
+  assert.ok(render(1).includes('src="/images/fly.webp"'))
+  assert.ok(render(1).includes('Fact with image'))
+  assert.ok(!render(2).includes('role="alert"'))
+  assert.ok(render(3).includes('Fact with invalid image'))
+  assert.ok(render(3).includes('role="alert"'))
+  assert.ok(!render(3).includes('src="javascript:'))
+})
+
+test('facts support an optional headline and explanation', () => {
+  const parsed = advent.parseAdventContent({ days: {
+    1: { type: 'fact', title: '  Six sides  ', content: 'Water freezes in a hexagonal structure.', image: '/images/fly.webp' },
+    2: { type: 'fact', content: 'Existing fact.' },
+    3: { type: 'fact', title: '  ', content: 'Blank title.' },
+    4: { type: 'fact', title: 42, content: 'Invalid title.' },
+  } })
+  assert.deepEqual(parsed[1], { type: 'fact', title: 'Six sides', content: 'Water freezes in a hexagonal structure.', image: '/images/fly.webp' })
+  for (const day of [2, 3, 4]) assert.ok(!('title' in parsed[day]))
+  const render = (day) => renderToString(createElement(AdventEntryView, { day, entry: parsed[day] }))
+  assert.ok(render(1).includes('<h3 class="fact-title">Six sides</h3>'))
+  assert.ok(render(1).includes('Water freezes in a hexagonal structure.'))
+  assert.ok(render(1).includes('src="/images/fly.webp"'))
+  assert.ok(render(2).includes('<h3>Vedela si?</h3>'))
+})
+
+test('fact explanations preserve formatted lines and bullets', async () => {
+  const content = 'Úvod.\n\nAKO TO FUNGUJE?\n• Prvý bod\n• Druhý bod'
+  const parsed = advent.parseAdventContent({ days: { 1: { type: 'fact', content } } })
+  const html = renderToString(createElement(AdventEntryView, { day: 1, entry: parsed[1] }))
+  assert.ok(html.includes(`class="surprise-card-text fact-text-multiline">${content}</p>`))
+  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8')
+  assert.match(css, /\.surprise-card-text\s*\{[^}]*white-space:\s*pre-wrap/)
+  assert.match(css, /\.surprise-fact \.fact-text-multiline\s*\{[^}]*text-align:\s*left/)
+
+  const calendar = JSON.parse(await readFile(new URL('../public/advent-calendar.json', import.meta.url), 'utf8'))
+  const fact = advent.parseAdventContent(calendar)[14]
+  assert.ok(fact.content.includes('\n\nAKO FUNGUJÚ?\n'))
+  assert.ok(fact.content.includes('\n• Oči zachytia pohyb ruky.'))
 })
 
 test('picture puzzles parse as calendar entries with shared optional fields', () => {
@@ -954,9 +1006,10 @@ test('new surprise types render accessible controls and errors for invalid data'
   assert.ok(!riddle.includes('A clock.'))
   assert.ok(!riddle.includes('Odhaliť odpoveď'))
   assert.ok(render({ type: 'riddle', content: 'Question', answer: null }).includes('role="alert"'))
-  const coupon = render({ type: 'coupon', content: 'Movie night', image: '/images/badge.svg' })
-  assert.ok(coupon.includes('src="/images/badge.svg"'))
-  assert.match(coupon, /href="\/images\/badge.svg" download=""/)
+  const couponHtml = render({ type: 'coupon', content: 'Movie night', image: '/images/badge.svg' })
+  assert.ok(couponHtml.includes('src="/images/badge.svg"'))
+  assert.match(couponHtml, /<button[^>]*disabled=""/)
+  assert.ok(couponHtml.includes('Stiahnuť kupón'))
   assert.ok(render({ type: 'coupon', content: 'Gift', image: 'https://example.com/badge.svg' }).includes('role="alert"'))
   assert.ok(render({ type: 'coupon', content: 'Gift', image: null }).includes('role="alert"'))
   const joke = render({ type: 'joke', content: 'What melts?', punchline: 'A snowman.' })
@@ -973,6 +1026,41 @@ test('new surprise types render accessible controls and errors for invalid data'
   assert.ok(quote.includes('lucide-quote'))
   assert.ok(riddle.includes('lucide-puzzle'))
   assert.ok(!riddle.includes('lucide-lightbulb'))
+})
+
+test('coupon downloads render the loaded image to a PNG at its natural size', (t) => {
+  const image = { complete: true, naturalWidth: 720, naturalHeight: 480 }
+  const calls = []
+  const link = { click: () => calls.push('click') }
+  const canvas = {
+    getContext: (type) => {
+      assert.equal(type, '2d')
+      return { drawImage: (...args) => calls.push(args) }
+    },
+    toDataURL: (type) => {
+      assert.equal(type, 'image/png')
+      return 'data:image/png;base64,test'
+    },
+  }
+  const previousDocument = Object.getOwnPropertyDescriptor(globalThis, 'document')
+  Object.defineProperty(globalThis, 'document', {
+    configurable: true,
+    value: { createElement: (type) => type === 'canvas' ? canvas : link },
+  })
+  t.after(() => {
+    if (previousDocument) Object.defineProperty(globalThis, 'document', previousDocument)
+    else delete globalThis.document
+  })
+
+  coupon.downloadCouponPng(image, 8)
+  assert.equal(canvas.width, 720)
+  assert.equal(canvas.height, 480)
+  assert.deepEqual(calls, [[image, 0, 0], 'click'])
+  assert.equal(link.href, 'data:image/png;base64,test')
+  assert.equal(link.download, 'kupon-8.png')
+  assert.throws(() => coupon.downloadCouponPng({ ...image, complete: false }, 8), /not loaded/)
+  canvas.getContext = () => null
+  assert.throws(() => coupon.downloadCouponPng(image, 8), /canvas/)
 })
 
 test('calendar fills all 24 days with every supported type and usable local assets', async () => {

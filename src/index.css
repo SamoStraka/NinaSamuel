@@ -196,7 +196,10 @@
   .surprise-fact { border-color: #e2c89b; background: radial-gradient(circle at 50% 0, #fff4cb, transparent 65%), #faf3e4; color: #654d2d; }
   .surprise-fact .surprise-icon-wrap { border-radius: 50%; background: #d7a64e; color: #fffaf0; box-shadow: 0 0 0 8px #d7a64e1a; }
   .surprise-fact .surprise-kicker { margin-top: 8px; color: #8d632c; }
+  .fact-title { text-transform: uppercase; }
   .surprise-fact .surprise-card-text { border-top: 1px solid #e6d3ad; padding-top: 16px; color: #62523b; font-size: 17px; }
+  .surprise-fact .fact-text-multiline { text-align: left; }
+  .fact-image { width: min(100%, 320px); max-height: 320px; border-radius: 14px; object-fit: contain; }
   .surprise-quote { border-color: #c2b1d3; background: radial-gradient(circle at 50% 0, #f2eaf8, transparent 65%), #faf7fc; color: #604c70; }
   .surprise-quote .surprise-icon-wrap { border-radius: 50%; background: #80648f; color: #fffaf0; box-shadow: 0 0 0 8px #80648f1a; }
   .surprise-quote .surprise-kicker { margin-top: 8px; color: #80648f; }

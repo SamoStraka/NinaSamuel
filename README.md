@@ -36,7 +36,7 @@ Edit `public/advent-calendar.json` and use one entry per day:
     "7": { "type": "riddle", "content": "What has hands but cannot clap?", "answer": "A clock!" },
     "8": { "type": "coupon", "content": "Spoločný YES DAY.", "image": "/images/yes-day-badge.svg" },
     "9": { "type": "joke", "content": "What do you call a snowman in summer?", "punchline": "A puddle!" },
-    "10": { "type": "fact", "content": "Snowflakes have six sides." },
+    "10": { "type": "fact", "title": "Snowflakes have six sides", "content": "Water molecules form a hexagonal structure as they freeze.", "image": "/images/fly.webp" },
     "11": { "type": "quote", "content": "A little kindness goes a long way.", "author": "A friend" },
     "12": { "type": "sudoku", "content": "530070000600195000098000060800060003400803001700020006060000280000419005000080079" },
     "13": { "type": "puzzle", "content": "/images/muchy.png" },
@@ -56,14 +56,19 @@ Supported types are `poem`, `link`, `image` (`online_image` is also accepted),
 `audio`, `challenge`, `riddle`, `coupon`, `joke`, `fact`, `quote`, `sudoku`, `puzzle`, `crossword`, and `quiz`. Sudoku `content`
 is an 81-character row-major grid; use `0` or `.` for empty cells. The game checks completed rows,
 columns, and 3×3 squares and does not require a separate solution field. Other types use `content` for the text or
-media URL; challenges may include a `funFact` revealed on request, riddles also need an `answer`, jokes need a `punchline`, quotes may include an `author`,
+media URL; challenges may include a `funFact` revealed on request, facts may include a short `title` and an `image` alongside their explanation in `content`, riddles also need an `answer`, jokes need a `punchline`, quotes may include an `author`,
 and coupons need an `image` path
 for their downloadable badge. Put local images and audio under `public/` and
 use root-relative paths, such as `/audio/message.mp3` or `/images/badge.png`.
-Coupon badges must be local so they can be downloaded. Links and remote
+Coupon badges must be local; they are downloaded as PNG images, including when
+the source badge is an SVG. Links and remote
 images or audio must use HTTP or HTTPS. Audio formats depend on browser
 support; MP3, M4A, and WAV are common choices. The sample audio and badge
 can be replaced with your own files. Days without content show a placeholder.
+
+Fact explanations preserve line breaks: use `\n` in JSON for a new line and
+`\n\n` between paragraphs. Headings and bullet characters can be written as
+plain text, for example `"content": "Úvod.\n\nAKO TO FUNGUJE?\n• Prvý bod\n• Druhý bod"`.
 
 For `puzzle`, set `content` to a local image path or HTTP(S) image URL. The
 image is cropped to a square and shuffled into a solvable 3×3 sliding puzzle.

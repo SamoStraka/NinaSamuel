@@ -184,8 +184,8 @@
         "content": "819000700000380005004000000600000090975108260431002500180034906290807300000006017"
       },
       "12": {
-        "type": "fact",
-        "content": "Vombaty kakajú kocky. Ich črevá vytvarujú trus do hranatých kúskov, ktoré sa potom nekotúľajú z kameňov a kopčekov, keď si nimi vombaty značkujú svoje územie."
+        "type": "puzzle",
+        "content": "/images/hazafa.webp"
       },
       "13": {
         "type": "coupon",
@@ -194,7 +194,9 @@
       },
       "14": {
         "type": "fact",
-        "content": "Snehová vločka sa začína tvoriť okolo drobnej čiastočky v oblaku. Molekuly vody sa pri mrznutí usporadúvajú do šesťuholníkovej štruktúry, preto má veľa snehových kryštálikov šesť ramien. Ich tvar potom mení teplota a vlhkosť. Aj taká drobnosť si teda nesie príbeh celej svojej cesty."
+        "title": "Muchy majú vlastný gyroskop",
+        "content": "Predkovia múch mali dva páry krídel. Zadný pár sa počas evolúcie zmenil na kyvadielka (halteres) – drobné paličky s guľôčkou, ktoré pri lete kmitajú.\n\nAKO FUNGUJÚ?\nPri pohybe citlivé receptory zachytia vychýlenie a pomáhajú muche stabilizovať telo a upraviť pohyb krídel.\n\nV PODSTATE PRETO JE ŤAŽKÉ CHYTIŤ MUCHU\n• Oči zachytia pohyb ruky.\n• Kyvadielka pomôžu stabilizovať telo.\n• Krídla rýchlo upravia smer letu.\n\nBTW\nTieto kyvadielka skúmajú vedci pre inšpiráciu pri vývoji mikrodronov.",
+        "image": "/images/fly.webp"
       },
       "15": {
         "type": "challenge",

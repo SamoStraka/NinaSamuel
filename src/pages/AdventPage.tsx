@@ -11,6 +11,7 @@ import AdventWreath from '@/components/AdventWreath'
 import { ADVENT_CONTENT_URL } from '@/config'
 import { ADVENT_DAYS, isAdventDayAvailable, isMorningMessageTime, isValidDayOrder, parseAdventContent, safeLocalMediaUrl, safeMediaUrl, shuffleDays, type AdventContent, type AdventEntry } from '@/lib/advent'
 import { safeHttpUrl } from '@/lib/scratch'
+import { downloadCouponPng } from '@/lib/coupon'
 
 const OPENED_KEY = 'advent-opened-days'
 const ORDER_KEY = 'advent-day-order'
@@ -50,7 +51,10 @@ async function fetchAdventContent(signal: AbortSignal): Promise<AdventContent> {
 
 export function AdventEntryView({ day, entry }: { day: number; entry?: AdventEntry }) {
   const [imageError, setImageError] = useState(false)
+  const [imageLoaded, setImageLoaded] = useState(false)
+  const [downloadError, setDownloadError] = useState(false)
   const [audioError, setAudioError] = useState(false)
+  const couponImage = useRef<HTMLImageElement>(null)
   if (!entry) return <p className="muted-copy">Tichá chvíľka len pre teba. Na tento deň zatiaľ nič nepribudlo.</p>
   if (entry.type === 'poem') {
     return (
@@ -108,12 +112,16 @@ export function AdventEntryView({ day, entry }: { day: number; entry?: AdventEnt
     return <RiddleGame key={`${day}:${entry.content}:${entry.answer}`} entry={entry} />
   }
   if (entry.type === 'fact') {
+    const src = entry.image ? safeMediaUrl(entry.image) : null
     return (
       <div className="surprise-card surprise-fact">
         <span className="surprise-icon-wrap"><Lightbulb size={24} aria-hidden="true" /></span>
         <span className="surprise-kicker">RANDOM FACT</span>
-        <h3>Vedela si?</h3>
-        <p className="surprise-card-text">{entry.content}</p>
+        <h3 className={entry.title ? 'fact-title' : undefined}>{entry.title || 'Vedela si?'}</h3>
+        <p className={`surprise-card-text${entry.content.includes('\n') ? ' fact-text-multiline' : ''}`}>{entry.content}</p>
+        {entry.image && (src && !imageError
+          ? <img src={src} alt={`Obrázok k zaujímavosti na deň ${day}`} className="fact-image" onError={() => setImageError(true)} />
+          : <p role="alert">Obrázok k zaujímavosti sa nepodarilo načítať.</p>)}
       </div>
     )
   }
@@ -157,13 +165,22 @@ export function AdventEntryView({ day, entry }: { day: number; entry?: AdventEnt
     return (
       <div className="surprise-card surprise-coupon">
         <span className="surprise-icon-wrap"><Gift size={24} aria-hidden="true" /></span>
-        <span className="surprise-kicker">MALIČKOSŤ PRE TEBA</span>
-        <h3>Darček pre teba</h3>
+        <span className="surprise-kicker">KUPÓNIK PRE NINKU</span>
         <p className="surprise-card-text">{entry.content}</p>
         {src && !imageError
           ? <>
-              <img src={src} alt={`Obrázok kupónu na deň ${day}`} className="coupon-image" onError={() => setImageError(true)} />
-              <a href={src} download className="primary-button"><Download size={16} aria-hidden="true" /> Stiahnuť kupón</a>
+              <img ref={couponImage} src={src} alt={`Obrázok kupónu na deň ${day}`} className="coupon-image" onLoad={() => setImageLoaded(true)} onError={() => setImageError(true)} />
+              <button type="button" className="primary-button" disabled={!imageLoaded} onClick={() => {
+                try {
+                  if (!couponImage.current) throw new Error('Coupon image is unavailable')
+                  downloadCouponPng(couponImage.current, day)
+                  setDownloadError(false)
+                } catch (error) {
+                  console.error('Could not download coupon', error)
+                  setDownloadError(true)
+                }
+              }}><Download size={16} aria-hidden="true" /> Stiahnuť kupón</button>
+              {downloadError && <p role="alert">Kupón sa nepodarilo stiahnuť. Skús to prosím znova.</p>}
             </>
           : <p role="alert">Obrázok kupónu sa nepodarilo načítať. Použi lokálnu cestu k obrázku.</p>}
       </div>
