@@ -49,7 +49,7 @@ function parseDateOnly(value: unknown): { year: number; month: number; day: numb
 export function isAdventDayAvailable(day: number, now: Date = new Date(), unlockDate?: unknown): boolean {
   if (!Number.isInteger(day) || day < 1 || day > ADVENT_DAYS) return false
   const configured = parseDateOnly(unlockDate)
-  const target = configured ?? { year: now.getFullYear(), month: 11, day }
+  const target = configured ?? { year: now.getFullYear(), month: 12, day }
   const today = { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() }
   if (today.year !== target.year) return today.year > target.year
   if (today.month !== target.month) return today.month > target.month
@@ -60,7 +60,7 @@ export const isDayAvailable = isAdventDayAvailable
 
 export function isMorningMessageTime(day: number, now: Date = new Date(), unlockDate?: string): boolean {
   if (!Number.isInteger(day) || day < 1 || day > ADVENT_DAYS || now.getHours() >= 8) return false
-  const target = parseDateOnly(unlockDate) ?? { year: now.getFullYear(), month: 11, day }
+  const target = parseDateOnly(unlockDate) ?? { year: now.getFullYear(), month: 12, day }
   return now.getFullYear() === target.year && now.getMonth() + 1 === target.month && now.getDate() === target.day
 }
 
