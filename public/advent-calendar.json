@@ -198,7 +198,7 @@
       "15": {
         "type": "crossword",
         "secretColumn": 6,
-        "resultMessage": "Viera, nádej {answer}",
+        "resultMessage": "Viera, nádej, {answer}",
         "clues": [
           {
             "clue": "Zem je",
@@ -215,17 +215,17 @@
             "direction": "across"
           },
           {
-            "clue": "Pripravovaná pochutina pred Vianocami u Samuela doma",
+            "clue": "Pripravovaná pochutina pred Vianocami u Samuela doma (pl)",
             "answer": "KLOBÁSKY",
             "row": 3,
-            "column": 6,
+            "column": 1,
             "direction": "across"
           },
           {
-            "clue": "Mesto kde býva Samuelov brat Ivan",
-            "answer": "TRENČÍN",
+            "clue": "Pozícia na ktorej hrá Samuelov brat Bartolomej",
+            "answer": "BRANKÁR",
             "row": 4,
-            "column":5,
+            "column":2,
             "direction": "across"
           },
           {
@@ -239,7 +239,7 @@
       },
       "16": {
         "type": "sudoku",
-        "content": "05760004000000513000490060050037600080000070000458002001007900029500000030001760"
+        "content": "057600040000005130004900600500376000080000070000458002001007900029500000030001760"
       },
       "17": {
         "type": "coupon",
