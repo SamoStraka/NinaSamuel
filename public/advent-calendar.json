@@ -184,70 +184,149 @@
         "content": "819000700000380005004000000600000090975108260431002500180034906290807300000006017"
       },
       "12": {
+        "type": "fact",
+        "content": "Vombaty kakajú kocky. Ich črevá vytvarujú trus do hranatých kúskov, ktoré sa potom nekotúľajú z kameňov a kopčekov, keď si nimi vombaty značkujú svoje územie."
+      },
+      "13": {
         "type": "puzzle",
         "content": "/images/hazafa.webp"
       },
-      "13": {
+      "14": {
+        "type": "poem",
+        "content": "Decembrová vločka padá,\nSamko si na zadok sadá.\nNinku na WhatsAppe vytočí,\ntá len očičkami pretočí.\nNo aj tak mu zodvihne,\nčo jemu náladu podvihne.\nVeľa vecí si neustále vravia,\npre seba toho mnoho spravia.\nNevedia sa na seba dočkať,\nno musia ešte chvíľu počkať.."
+      },
+      "15": {
+        "type": "crossword",
+        "secretColumn": 5,
+        "resultMessage": "Ďakujem ti za krásny prvý {answer} spolu. ... predbežne, keďže som zlý pamätník",
+        "clues": [
+          {
+            "clue": "Ninkina aktuálne najobľúbenejšia zelenina",
+            "answer": "MRKVA",
+            "row": 1,
+            "column": 5,
+            "direction": "across"
+          },
+          {
+            "clue": "Jednotka rádioaktivity založená na banánoch",
+            "answer": "BED",
+            "row": 2,
+            "column": 4,
+            "direction": "across"
+          },
+          {
+            "clue": "Barbora je patrónkou",
+            "answer": "DELOSTRELCOV",
+            "row": 3,
+            "column": 1,
+            "direction": "across"
+          },
+          {
+            "clue": "Miesto kde sme sa oficiálne dali dokopy",
+            "answer": "CINTORÍN",
+            "row": 4,
+            "column": 4,
+            "direction": "across"
+          },
+          {
+            "clue": "Stredné meno Samuelovej sestry Sofie",
+            "answer": "KLÁRA",
+            "row": 5,
+            "column": 1,
+            "direction": "across"
+          },
+          {
+            "clue": "Ninka si myslí, že je (aj reálne je)",
+            "answer": "COOL",
+            "row": 6,
+            "column": 5,
+            "direction": "across"
+          }
+        ]
+      },
+      "16": {
+        "type": "sudoku",
+        "content": "05760004000000513000490060050037600080000070000458002001007900029500000030001760"
+      },
+      "17": {
         "type": "coupon",
         "content": "Spoločný YES DAY - deň, kedy sa všetko, čo navrhneš, stane. Žiadne výhovorky a obmedzenia. Len radosť a randomness.",
         "image": "/images/yes-day-badge.svg"
       },
-      "14": {
+      "18": {
         "type": "fact",
         "title": "Muchy majú vlastný gyroskop",
         "content": "Predkovia múch mali dva páry krídel. Zadný pár sa počas evolúcie zmenil na kyvadielka (halteres) – drobné paličky s guľôčkou, ktoré pri lete kmitajú.\n\nAKO FUNGUJÚ?\nPri pohybe citlivé receptory zachytia vychýlenie a pomáhajú muche stabilizovať telo a upraviť pohyb krídel.\n\nV PODSTATE PRETO JE ŤAŽKÉ CHYTIŤ MUCHU\n• Oči zachytia pohyb ruky.\n• Kyvadielka pomôžu stabilizovať telo.\n• Krídla rýchlo upravia smer letu.\n\nBTW\nTieto kyvadielka skúmajú vedci pre inšpiráciu pri vývoji mikrodronov.",
         "image": "/images/fly.webp"
       },
-      "15": {
-        "type": "challenge",
-        "content": "Dnešná bruselská výprava má jedinú úlohu: všimnúť si tri malé pekné veci. Svetielka v okne, vôňu z pekárne alebo niekoho úsmev. Jednu si odfoť alebo zapíš, nech ti z dneška zostane malý kúsok radosti."
-      },
-      "16": {
-        "type": "riddle",
-        "content": "Nemám nohy, predsa letím,\nna rukáve chvíľku svietim.\nStačí teplá dlaň a zrazu\nniet ma ani na obrázku.\nČo som?",
-        "answer": "Snehová vločka. Ak sa nejaká objaví aj v Bruseli, skús ju na chvíľku zachytiť pohľadom.",
-        "acceptedAnswers": [
-          "Snehová vločka",
-          "Vločka"
-        ]
-      },
-      "17": {
-        "type": "quote",
-        "content": "Domov nemusí byť vždy miesto na mape. Niekedy je to hlas, pri ktorom si vydýchneš, a človek, pri ktorom môžeš byť celkom sama sebou."
-      },
-      "18": {
-        "type": "joke",
-        "content": "Čo povie vianočná oblátka, keď jej niekto ponúkne ďalší med?",
-        "punchline": "Tak toto je na mňa už príliš sladké. Ale dobre, ešte kvapku."
-      },
       "19": {
-        "type": "challenge",
-        "content": "Dnes si dopraj adventnú prestávku bez výčitiek. Priprav si čaj alebo kakao, zabaľ sa do deky a na desať minút odlož mobil. Nič nemusíš stihnúť, nič nemusíš vymyslieť. Len nech je ti chvíľku dobre."
+        "type": "riddle",
+        "content": "Keď stojím, kolíšem sa.\nKeď idem, nekráčam.\nAj keď ho nemáš moc rada\nJakub Kováč ma ovláda\n Čo som?",
+        "answer": "LOĎ",
+        "acceptedAnswers": [
+          "Loď",
+          "Lod",
+          "Loďka",
+          "Lodka",
+          "plachetnica"
+        ],
+        "image": "/images/ship.svg",
+        "morningMessage": "Ak si toto čítaš, tak si ešte pospinkaj"
       },
       "20": {
         "type": "poem",
-        "content": "Štyri sviečky tíško hrejú,\nmalé plamienky sa smejú.\nKaždá stráži kúsok priania,\npokojného očakávania.\nNech ich svetlo Ninku hladí,\nnech jej žiadny zhon nevadí."
+        "content": "Štvrtá sviečka zľahka vzplá,\nčoraz bližšie je Vianočný čas.\nMalé svetlá pod oknom spievajú,\nno najteplejší je domov, kde môžeš dýchať bez námahy.\n\nDnes si dovol trochu spomaliť,\ndýchaj pokojne a nič neobviňuj.\nVianoce nech ťa nenúdia do napätia,\nich prísľubom je oddych aj blízkosť."
       },
       "21": {
-        "type": "audio",
-        "content": "/audio/christmas-message.wav",
-        "morningMessage": "Ranné vtáčiky spievajú, víkendové ránko je tu .. btw vstávaš skoro na víkend"
+        "type": "quiz",
+        "content": "Malá zimná kontrola",
+        "questions": [
+          {
+            "question": "Aké je ideálne počasie na pokojný vankúšový večer?",
+            "options": [
+              "Sneženie s čajom",
+              "Vietor bez dôvodu",
+              "Silný dážď a rýchly beh",
+              "Letná tropická horúčava"
+            ],
+            "answer": "Sneženie s čajom"
+          },
+          {
+            "question": "Čo je najlepšia zimná spoločnosť?",
+            "options": [
+              "Ďalší pracovný email",
+              "Človek, pri ktorom môžeš byť sama sebou",
+              "Polievka, ktorá ešte dýcha",
+              "Budík nastavený na 4:30"
+            ],
+            "answer": "Človek, pri ktorom môžeš byť sama sebou"
+          },
+          {
+            "question": "Koľko adventných sviečok máme, keď zapália štvrtú?",
+            "options": [
+              "2",
+              "3",
+              "4",
+              "12"
+            ],
+            "answer": "4"
+          }
+        ]
       },
       "22": {
-        "type": "riddle",
-        "content": "Som zabalený, no nie je mi zima.\nNiekedy ma prezradí mašľa jediná.\nNemusím byť veľký, aby radosť bola,\nnajviac poteším, keď je vo mne pozornosť schovaná.\nČo som?",
-        "answer": "Darček. A občas ním môže byť aj čas, objatie alebo pár úprimných slov.",
-        "acceptedAnswers": [
-          "Darček"
-        ]
+        "type": "coupon",
+        "content": "Kupón na spoločné jedlo podľa tvojej voľby – miesto, jedlo aj čas si môžeš navrhnúť ty.",
+        "image": "/images/yes-day-badge.svg"
       },
       "23": {
         "type": "challenge",
-        "content": "Už len jedno vyspatie. Dnes pošli niekomu, na kom ti záleží, jednu konkrétnu vec, za ktorú si mu vďačná. Nemusí to byť veľký prejav. Stačí veta, ktorú by bolo škoda nechať si pre seba."
+        "content": "Predposledná misia: napíš si tri vety. Jednu o tom, za čo si dnes vďačná. Jednu o tom, čo by ti zajtra uľahčilo deň. A jednu o tom, čo ťa teší na náš nasledujúci spoločný deň.",
+        "funFact": "Nie je to zoznam úloh – je to malý most medzi dneškom a zajtrajškom."
       },
       "24": {
         "type": "poem",
-        "content": "Posledné sa dvierka otvárajú,\nsvetielka sa v očiach ligotajú.\nNinka, nech ťa pokoj objíme,\nvšetko ťažké nech dnes odplynie.\nJežiško nech radosť k tebe nesie,\nnech ti láska v srdci ticho plesá.\nNech je večer plný svetla, smiechu,\nnech máš blízko lásku aj útechu.\nKrásne Vianoce."
+        "content": "Posledné dvierka sa pomaly otvárajú,\nsvieti svetlo všade tam, kde je pokoj.\nNech je dnešok plný tepla a smiechu,\nnech ti nič ľahšie nedá ťažkú chvíľku.\n\nNinka, nech ťa objíma to najlepšie,\nčo si dnes zaslúžiš – pokoj, lásku aj nové chvíle.\nKrásne Vianoce.",
+        "morningMessage": "Krásne a pokojné Vianoce. Nech sa ti deň splní presne tak, ako potrebuješ."
       }
     }
   ]
