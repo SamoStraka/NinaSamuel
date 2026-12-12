@@ -197,49 +197,42 @@
       },
       "15": {
         "type": "crossword",
-        "secretColumn": 5,
-        "resultMessage": "Ďakujem ti za krásny prvý {answer} spolu. ... predbežne, keďže som zlý pamätník",
+        "secretColumn": 6,
+        "resultMessage": "Viera, nádej {answer}",
         "clues": [
           {
-            "clue": "Ninkina aktuálne najobľúbenejšia zelenina",
-            "answer": "MRKVA",
+            "clue": "Zem je",
+            "answer": "LÁVA",
             "row": 1,
+            "column": 6,
+            "direction": "across"
+          },
+          {
+            "clue": "Nič moc nápoj",
+            "answer": "KÁVA",
+            "row": 2,
             "column": 5,
             "direction": "across"
           },
           {
-            "clue": "Jednotka rádioaktivity založená na banánoch",
-            "answer": "BED",
-            "row": 2,
-            "column": 4,
-            "direction": "across"
-          },
-          {
-            "clue": "Barbora je patrónkou",
-            "answer": "DELOSTRELCOV",
+            "clue": "Pripravovaná pochutina pred Vianocami u Samuela doma",
+            "answer": "KLOBÁSKY",
             "row": 3,
-            "column": 1,
+            "column": 6,
             "direction": "across"
           },
           {
-            "clue": "Miesto kde sme sa oficiálne dali dokopy",
-            "answer": "CINTORÍN",
+            "clue": "Mesto kde býva Samuelov brat Ivan",
+            "answer": "TRENČÍN",
             "row": 4,
-            "column": 4,
+            "column":5,
             "direction": "across"
           },
           {
-            "clue": "Stredné meno Samuelovej sestry Sofie",
-            "answer": "KLÁRA",
+            "clue": "Ulica",
+            "answer": "TIGRIA",
             "row": 5,
             "column": 1,
-            "direction": "across"
-          },
-          {
-            "clue": "Ninka si myslí, že je (aj reálne je)",
-            "answer": "COOL",
-            "row": 6,
-            "column": 5,
             "direction": "across"
           }
         ]
