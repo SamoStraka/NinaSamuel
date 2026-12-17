@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="title desc">
+  <title id="title">Passenger airplane crossing a border</title>
+  <desc id="desc">A white airliner with a coral tail flies over a dashed border between green and golden hills.</desc>
+  <defs>
+    <clipPath id="frame">
+      <rect width="480" height="320" rx="24"/>
+    </clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#b9ddf2"/>
+      <stop offset="1" stop-color="#eef8fc"/>
+    </linearGradient>
+    <linearGradient id="fuselage" x2="0" y2="1">
+      <stop offset=".45" stop-color="#fff"/>
+      <stop offset="1" stop-color="#c5dae8"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <path d="M0 0h480v320H0Z" fill="url(#sky)"/>
+    <g fill="#fff" opacity=".75">
+      <path d="M29 81a12 12 0 0 1 11-12 19 19 0 0 1 36 2 11 11 0 0 1-2 22H41a12 12 0 0 1-12-12Z"/>
+      <path d="M341 53a10 10 0 0 1 10-10 16 16 0 0 1 30 1 10 10 0 1 1 2 19h-32a10 10 0 0 1-10-10Z"/>
+      <path d="M358 192a10 10 0 0 1 10-10 15 15 0 0 1 28 1 9 9 0 1 1 1 18h-29a10 10 0 0 1-10-9Z"/>
+    </g>
+
+    <path d="M0 259Q55 217 121 239T225 247Q286 211 353 237T480 234V320H0Z" fill="#91b9a2"/>
+    <path d="M0 278Q62 244 124 259T222 253L253 267 219 289 260 320H0Z" fill="#6ba188"/>
+    <path d="M222 253Q285 225 348 256T480 250V320H260l-41-31 34-22Z" fill="#e1bd81"/>
+    <path d="M241 306Q307 274 369 285T480 278V320H260Z" fill="#d1a26b"/>
+    <path d="m222 253 31 14-34 22 41 31" fill="none" stroke="#fff9e7" stroke-width="3"
+      stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+
+    <g transform="rotate(-12 240 155)">
+      <path d="M19 157h48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 8"/>
+      <g stroke="#28495e" stroke-width="3.5" stroke-linejoin="round">
+        <path d="m244 141-66-63 21 3 97 60Z" fill="#a5becf"/>
+        <path d="m113 150-30-63 23 3 53 60Z" fill="#e6785c"/>
+        <path d="M77 150c23-1 48-6 71-11 18-4 40-6 67-6h138c21 0 36 4 49 12l18 11c11 8 1 18-18 20l-39 4H169c-31 0-58-8-92-24-4-2-4-5 0-6Z"
+          fill="url(#fuselage)"/>
+        <path d="m124 163-47 10-16-5 43-14Z" fill="#a5becf"/>
+        <path d="M217 184h34c9 0 14 5 14 13s-5 13-14 13h-34c-11 0-18-5-18-13s7-13 18-13Z" fill="#d5e5ee"/>
+        <ellipse cx="251" cy="197" rx="9" ry="13" fill="#28495e"/>
+        <path d="M238 163h59l-128 67-29 3 76-61c8-6 15-9 22-9Z" fill="#e1edf4"/>
+        <path d="m149 226-9 7 29-3 15-8Z" fill="#e6785c"/>
+      </g>
+      <g fill="#28495e">
+        <path d="M370 142c11 1 19 4 27 9l8 5h-20l-17-8Z"/>
+        <path d="M157 151h179" fill="none" stroke="#45677c" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 13"/>
+      </g>
+    </g>
+  </g>
+</svg>

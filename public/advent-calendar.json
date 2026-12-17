@@ -225,7 +225,7 @@
             "clue": "Pozícia na ktorej hrá Samuelov brat Bartolomej",
             "answer": "BRANKÁR",
             "row": 4,
-            "column":2,
+            "column": 2,
             "direction": "across"
           },
           {
@@ -254,66 +254,323 @@
       },
       "19": {
         "type": "riddle",
-        "content": "Keď stojím, kolíšem sa.\nKeď idem, nekráčam.\nAj keď ho nemáš moc rada\nJakub Kováč ma ovláda\n Čo som?",
-        "answer": "LOĎ",
+        "content": "Ninka ma zo mňa strach,\nže z nej urobím prach.\nPredvčerom sme sa s ňou stretli,\nhranice sme spolu pretli.\n Čo som?",
+        "answer": "LIETADLO",
         "acceptedAnswers": [
-          "Loď",
-          "Lod",
-          "Loďka",
-          "Lodka",
-          "plachetnica"
+          "lietadlo",
+          "Lietadlo",
+          "LIETADLO",
+          "lietadielko"
         ],
-        "image": "/images/ship.svg",
+        "image": "/images/plane.svg",
         "morningMessage": "Ak si toto čítaš, tak si ešte pospinkaj"
       },
       "20": {
-        "type": "poem",
-        "content": "Štvrtá sviečka zľahka vzplá,\nčoraz bližšie je Vianočný čas.\nMalé svetlá pod oknom spievajú,\nno najteplejší je domov, kde môžeš dýchať bez námahy.\n\nDnes si dovol trochu spomaliť,\ndýchaj pokojne a nič neobviňuj.\nVianoce nech ťa nenúdia do napätia,\nich prísľubom je oddych aj blízkosť."
-      },
-      "21": {
-        "type": "quiz",
-        "content": "Malá zimná kontrola",
-        "questions": [
+        "type": "crossword",
+        "secretColumn": 6,
+        "resultMessage": "Viera, nádej, {answer}",
+        "clues": [
           {
-            "question": "Aké je ideálne počasie na pokojný vankúšový večer?",
-            "options": [
-              "Sneženie s čajom",
-              "Vietor bez dôvodu",
-              "Silný dážď a rýchly beh",
-              "Letná tropická horúčava"
-            ],
-            "answer": "Sneženie s čajom"
+            "clue": "Zem je",
+            "answer": "LÁVA",
+            "row": 1,
+            "column": 6,
+            "direction": "across"
           },
           {
-            "question": "Čo je najlepšia zimná spoločnosť?",
-            "options": [
-              "Ďalší pracovný email",
-              "Človek, pri ktorom môžeš byť sama sebou",
-              "Polievka, ktorá ešte dýcha",
-              "Budík nastavený na 4:30"
-            ],
-            "answer": "Človek, pri ktorom môžeš byť sama sebou"
+            "clue": "Nič moc nápoj",
+            "answer": "KÁVA",
+            "row": 2,
+            "column": 5,
+            "direction": "across"
           },
           {
-            "question": "Koľko adventných sviečok máme, keď zapália štvrtú?",
-            "options": [
-              "2",
-              "3",
-              "4",
-              "12"
-            ],
-            "answer": "4"
+            "clue": "Pripravovaná pochutina pred Vianocami u Samuela doma (pl)",
+            "answer": "KLOBÁSKY",
+            "row": 3,
+            "column": 1,
+            "direction": "across"
+          },
+          {
+            "clue": "Pozícia na ktorej hrá Samuelov brat Bartolomej",
+            "answer": "BRANKÁR",
+            "row": 4,
+            "column": 2,
+            "direction": "across"
+          },
+          {
+            "clue": "Ulica",
+            "answer": "TIGRIA",
+            "row": 5,
+            "column": 1,
+            "direction": "across"
           }
         ]
       },
+      "21": {
+        "type": "poem",
+        "content": "Štvrtá sviečka zľahka vzplá,\nčoraz bližšie je Vianočný čas.\nMalé svetlá pod oknom spievajú,\nno najteplejší je domov, kde môžeš dýchať bez námahy.\n\nDnes si dovol trochu spomaliť,\ndýchaj pokojne a nič neobviňuj.\nVianoce nech ťa nenúdia do napätia,\nich prísľubom je oddych aj blízkosť."
+      },
       "22": {
-        "type": "coupon",
-        "content": "Kupón na spoločné jedlo podľa tvojej voľby – miesto, jedlo aj čas si môžeš navrhnúť ty.",
-        "image": "/images/yes-day-badge.svg"
+        "type": "quiz",
+        "content": "Poznáš ma?",
+        "questions": [
+          {
+            "question": "Akej farby mám oči?",
+            "options": [
+              "Modro-sivé",
+              "Olivovozelené s modrým okrajom",
+              "Hnedé",
+              "Hnedo-sivé s modrým okrajom",
+              "Zeleno-hnedé",
+              "Sivozelené s jantárovým stredom",
+              "Hnedo-modré"
+            ],
+            "answer": "Sivozelené s jantárovým stredom",
+            "proof": {
+              "type": "image",
+              "url": "/images/pf1.webp",
+              "comment": "toto tvrdi AI"
+            }
+          },
+          {
+            "question": "Akú veľkosť topánok nosím?",
+            "options": [
+              "38",
+              "39",
+              "40",
+              "41",
+              "42",
+              "43",
+              "44",
+              "45"
+            ],
+            "answer": "43"
+          },
+          {
+            "question": "Obľúbený futbalový tím?",
+            "options": [
+              "FC Barcelona",
+              "Real Madrid",
+              "Manchester United",
+              "Liverpool",
+              "Juventus",
+              "Bayern Munich",
+              "Paris Saint-Germain",
+              "Chelsea",
+              "Manchester City",
+              "Arsenal"
+            ],
+            "answer": "FC Barcelona",
+            "proof": {
+              "comment": "Aj keď som Arsenal fan, tak Braca je Barca"
+            }
+          },
+          {
+            "question": "Ktorý film je podľa mňa topka?",
+            "options": [
+              "Gladiátor",
+              "Pán prsteňov",
+              "Harry Potter",
+              "Matrix",
+              "Inception",
+              "Interstellar",
+              "The Dark Knight",
+              "The Godfather",
+              "The Shawshank Redemption",
+              "The Lord of the Rings: The Return of the King"
+            ],
+            "answer": "Gladiátor",
+            "proof": {
+              "comment": "Awwww fantastic movie"
+            }
+          },
+          {
+            "question": "Ktorý šport je podľa mňa najviac cool z vybraných?",
+            "options": [
+              "Gymnastika",
+              "Krasokorčuľovanie",
+              "Skok do vody",
+              "Sánkovanie",
+              "Vrh kladivom",
+              "Beh na 100m",
+              "Plávanie",
+              "Biatlon",
+              "Basketbal",
+              "Curling"
+            ],
+            "answer": "Curling",
+            "proof": {
+              "comment": "Taaa presnosť a tie nervy a taktika .. je to nenápadné ale mega cool"
+            }
+          },
+          {
+            "question": "Do ktorej krajiny by som šiel radšej?",
+            "options": [
+              "Japonsko",
+              "Austrália",
+              "Nový Zéland",
+              "Kanada",
+              "Island",
+              "Nórsko",
+              "Brazília",
+              "Mexico",
+              "Nepál",
+              "Kazachstan",
+              "Grónsko"
+            ],
+            "answer": "Brazília",
+            "proof": {
+              "comment": "Brasil .. ou jeea .. That's actually my dream destination to see at least once"
+            }
+          },
+          {
+            "question": "Ktoré zviera by som bol, ak by som si mohol vybrať?",
+            "options": [
+              "vlk",
+              "had",
+              "korytnačka",
+              "slon",
+              "delfín",
+              "medveď",
+              "jašterica",
+              "kosatka",
+              "kôň",
+              "lev",
+              "žralok"
+            ],
+            "answer": "kosatka",
+            "proof": {
+              "comment": "Kosatka je mega cool .. je to apex predator, ktorý zabije aj žraloka ale neútočí na ľudí .. je inteligentná, silná, rýchla, hravá a mega vynaliezavá no zároveň je úzko spätá so svojou rodinou. A k tomu je aj cute"
+            }
+          },
+          {
+            "question": "Keby som sa mal stať slávnym, čo by bol dôvod?",
+            "options": [
+              "Vynálezca",
+              "Hudobník",
+              "Herec",
+              "Spisovateľ",
+              "Politik",
+              "Filozof",
+              "Vedec",
+              "Športovec",
+              "Tiktoker",
+              "Manžel"
+            ],
+            "answer": "Manžel",
+            "proof": {
+              "comment": "I just don't want to be famous"
+            }
+          },
+          {
+            "question": "Keby som na deň mal byť zviera s fóbiou, ktorý scenár by som si vybral?",
+            "options": [
+              "Mravec so strachom z obrov",
+              "Včela s alergiou na peľ",
+              "Mucha s Alzheimerom",
+              "Korytnačka s ADHD",
+              "Žirafa so strachom z výšok",
+              "Vegánsky krokodíl"
+            ],
+            "answer": "Mucha s Alzheimerom",
+            "proof": {
+              "comment": "I would just fly around and forget what I was doing and where I was going and then bump into things and then fly away again"
+            }
+          },
+          {
+            "question": "Kde by som radšej strávil týždeň sám?",
+            "options": [
+              "Sahara",
+              "Džungľa",
+              "Antarktída",
+              "Pod vodou",
+              "Pláž",
+              "Vesmír",
+              "Hory"
+            ],
+            "answer": "Vesmír",
+            "proof": {
+              "comment": "Iam a dreamer .. Ofc, že by som bol vo vesmíre .. by som si chilloval a kukal na zem jak sa má."
+            }
+          },
+          {
+            "question": "Keby som bol žena, ako by som sa chcel volať?",
+            "options": [
+              "Nina",
+              "Sofia",
+              "Barbora",
+              "Jessica",
+              "Michaela",
+              "Katarína",
+              "Lucia",
+              "Veronika",
+              "Lea",
+              "Emma"
+            ],
+            "answer": "Veronika",
+            "proof": {
+              "comment": "Soo beautiful name .. elegant, classy, strong and cute at the same time. I would be a Veronika."
+            }
+          },
+          {
+            "question": "Keby zomriem a nepochovajú ma ale ma spália aký tvar by mala mať urna, pred tým ako ma vysypú do vesmíru?",
+            "options": [
+              "Kocka",
+              "Srdce",
+              "Guľa",
+              "Hranol",
+              "Pyramída",
+              "Hviezda",
+              "Slza"
+            ],
+            "answer": "Guľa",
+            "proof": {
+              "comment": "Stále by som sa mohol kotúľať a byť jak na kolotoči"
+            }
+          },
+          {
+            "question": "Keby som si mal vybrať jedno miesto na svete na život, kde by to bolo?",
+            "options": [
+              "Kanárske ostrovy",
+              "USA",
+              "Brussel",
+              "Žilina",
+              "Bratislava",
+              "Filipíny",
+              "Zákamenné",
+              "Tam kde dobre bude"
+            ],
+            "answer": "Tam kde dobre bude",
+            "proof": {
+              "comment": "Tam kde dobre bude, tam bude aj Ninka"
+            }
+          },
+          {
+            "question": "Keby som mal ohodnotiť Ninku ako partnerku na stupnici od 1 do 10, aké číslo by som jej dal?",
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "viac ako 10"
+            ],
+            "answer": "8",
+            "proof": {
+              "comment": "Actually 8.5 .. aby ti to nestúplo do hlavy a nech tam je priestor na zlapšovanie ... but you are amazing"
+            }
+          }
+        ]
       },
       "23": {
         "type": "challenge",
-        "content": "Predposledná misia: napíš si tri vety. Jednu o tom, za čo si dnes vďačná. Jednu o tom, čo by ti zajtra uľahčilo deň. A jednu o tom, čo ťa teší na náš nasledujúci spoločný deň.",
+        "content": "Napíš si tri vety. Za čo si dnes vďačná. Čo by ti zajtra uľahčilo deň. Na čo sa tešíš v najbližších dňoch.",
         "funFact": "Nie je to zoznam úloh – je to malý most medzi dneškom a zajtrajškom."
       },
       "24": {
