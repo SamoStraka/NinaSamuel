@@ -254,7 +254,7 @@
       },
       "19": {
         "type": "riddle",
-        "content": "Ninka ma zo mňa strach,\nže z nej urobím prach.\nPredvčerom sme sa s ňou stretli,\nhranice sme spolu pretli.\n Čo som?",
+        "content": "Ninka má zo mňa strach,\nže z nej urobím prach.\nPredvčerom sme sa s ňou stretli,\nhranice sme spolu pretli.\n Čo som?",
         "answer": "LIETADLO",
         "acceptedAnswers": [
           "lietadlo",
@@ -267,49 +267,77 @@
       },
       "20": {
         "type": "crossword",
-        "secretColumn": 6,
-        "resultMessage": "Viera, nádej, {answer}",
+        "secretColumn": 7,
+        "resultMessage": "Keby ženy boli dobré, ty by si bola tá {answer}",
         "clues": [
           {
-            "clue": "Zem je",
-            "answer": "LÁVA",
+            "clue": "Ninkina mamka",
+            "answer": "MONIKA",
             "row": 1,
-            "column": 6,
-            "direction": "across"
-          },
-          {
-            "clue": "Nič moc nápoj",
-            "answer": "KÁVA",
-            "row": 2,
             "column": 5,
             "direction": "across"
           },
           {
-            "clue": "Pripravovaná pochutina pred Vianocami u Samuela doma (pl)",
-            "answer": "KLOBÁSKY",
+            "clue": "Ďakujem (HR)",
+            "answer": "HVALA",
+            "row": 2,
+            "column": 3,
+            "direction": "across"
+          },
+          {
+            "clue": "Samuelova babka",
+            "answer": "JANA",
             "row": 3,
+            "column": 7,
+            "direction": "across"
+          },
+          {
+            "clue": "Zviera (cool)",
+            "answer": "LAMA",
+            "row": 4,
+            "column": 7,
+            "direction": "across"
+          },
+          {
+            "clue": "Samuelova obľúbená koleda",
+            "answer": "PLESAJTE",
+            "row": 5,
+            "column": 5,
+            "direction": "across"
+          },
+          {
+            "clue": "Krajina, kde možno pojdeme",
+            "answer": "NEPÁL",
+            "row": 6,
+            "column": 5,
+            "direction": "across"
+          },
+          {
+            "clue": "Samuelove birmovné meno",
+            "answer": "FRANTIŠEK",
+            "row": 7,
             "column": 1,
             "direction": "across"
           },
           {
-            "clue": "Pozícia na ktorej hrá Samuelov brat Bartolomej",
-            "answer": "BRANKÁR",
-            "row": 4,
+            "clue": "Zuzka a Blanka",
+            "answer": "FEMINISTKY",
+            "row": 8,
             "column": 2,
             "direction": "across"
           },
           {
-            "clue": "Ulica",
-            "answer": "TIGRIA",
-            "row": 5,
-            "column": 1,
+            "clue": "Ninkine birmovné meno",
+            "answer": "AGÁTA",
+            "row": 9,
+            "column": 3,
             "direction": "across"
           }
         ]
       },
       "21": {
-        "type": "poem",
-        "content": "Štvrtá sviečka zľahka vzplá,\nčoraz bližšie je Vianočný čas.\nMalé svetlá pod oknom spievajú,\nno najteplejší je domov, kde môžeš dýchať bez námahy.\n\nDnes si dovol trochu spomaliť,\ndýchaj pokojne a nič neobviňuj.\nVianoce nech ťa nenúdia do napätia,\nich prísľubom je oddych aj blízkosť."
+        "type": "puzzle",
+        "content": "/images/us.webp"
       },
       "22": {
         "type": "quiz",
@@ -330,7 +358,7 @@
             "proof": {
               "type": "image",
               "url": "/images/pf1.webp",
-              "comment": "toto tvrdi AI"
+              "comment": "Toto tvrdí AI"
             }
           },
           {
@@ -378,7 +406,7 @@
               "The Dark Knight",
               "The Godfather",
               "The Shawshank Redemption",
-              "The Lord of the Rings: The Return of the King"
+              "Titanic"
             ],
             "answer": "Gladiátor",
             "proof": {
@@ -421,7 +449,7 @@
             ],
             "answer": "Brazília",
             "proof": {
-              "comment": "Brasil .. ou jeea .. That's actually my dream destination to see at least once"
+              "comment": "Brasil .. ou yeeeah baby .. That's actually my dream destination to see at least once - Rio mainly"
             }
           },
           {
@@ -460,7 +488,7 @@
             ],
             "answer": "Manžel",
             "proof": {
-              "comment": "I just don't want to be famous"
+              "comment": "I just don't want to be famous, so if I would, it would be because of you"
             }
           },
           {
@@ -491,7 +519,7 @@
             ],
             "answer": "Vesmír",
             "proof": {
-              "comment": "Iam a dreamer .. Ofc, že by som bol vo vesmíre .. by som si chilloval a kukal na zem jak sa má."
+              "comment": "I am a dreamer .. Ofc, že by som bol vo vesmíre .. by som si chilloval a kukal na Zem jak sa má."
             }
           },
           {
@@ -563,7 +591,7 @@
             ],
             "answer": "8",
             "proof": {
-              "comment": "Actually 8.5 .. aby ti to nestúplo do hlavy a nech tam je priestor na zlapšovanie ... but you are amazing"
+              "comment": "Actually 8.5 .. 10 - 1.5 za vzdialenosť ... but you are amazing"
             }
           }
         ]
@@ -571,11 +599,11 @@
       "23": {
         "type": "challenge",
         "content": "Napíš si tri vety. Za čo si dnes vďačná. Čo by ti zajtra uľahčilo deň. Na čo sa tešíš v najbližších dňoch.",
-        "funFact": "Nie je to zoznam úloh – je to malý most medzi dneškom a zajtrajškom."
+        "funFact": "Just for a realizations ..  love you"
       },
       "24": {
         "type": "poem",
-        "content": "Posledné dvierka sa pomaly otvárajú,\nsvieti svetlo všade tam, kde je pokoj.\nNech je dnešok plný tepla a smiechu,\nnech ti nič ľahšie nedá ťažkú chvíľku.\n\nNinka, nech ťa objíma to najlepšie,\nčo si dnes zaslúžiš – pokoj, lásku aj nové chvíle.\nKrásne Vianoce.",
+        "content": "Decembrových dvadsaťštyri\nviedlo nás práve k tejto chvíli.\nNinka bude konečne\nprežívať čas vianočne.\nDnes Ježiško predsa príde,\nhádam žiaden dom neobíde.\nNech je to samej lásky čas,\nveď Ježiško všetkých ľúbi nás.\n",
         "morningMessage": "Krásne a pokojné Vianoce. Nech sa ti deň splní presne tak, ako potrebuješ."
       }
     }

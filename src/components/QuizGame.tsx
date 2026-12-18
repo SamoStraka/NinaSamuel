@@ -28,7 +28,7 @@ export default function QuizGame({ day, questions, content }: { day: number; que
   const question = questions[progress.index]
   const answered = !completed && progress.answers.length > progress.index
   const score = progress.answers.filter((answer, index) => isQuizAnswerCorrect(questions[index], answer)).length
-  const proofUrl = question?.proof
+  const proofUrl = question?.proof && 'url' in question.proof
     ? question.proof.type === 'image' ? safeMediaUrl(question.proof.url) : safeHttpUrl(question.proof.url)
     : null
 
@@ -63,7 +63,7 @@ export default function QuizGame({ day, questions, content }: { day: number; que
                 ? 'Správne! ŠIKULKAA, bodík je doma!'
                 : 'Nesprávne. Ups, táto nás nachytala! Ideme ďalej.'}</p>
               <p>Správna odpoveď: {question.answer}</p>
-              {question.proof && (proofUrl ? question.proof.type === 'image'
+              {question.proof && 'url' in question.proof && (proofUrl ? question.proof.type === 'image'
                 ? imageError
                   ? <p role="alert">Obrázok dôkazu sa nepodarilo načítať.</p>
                   : <img className="quiz-proof-image" src={proofUrl} alt="Dôkaz k odpovedi" onError={() => setImageError(true)} />

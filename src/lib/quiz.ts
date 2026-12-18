@@ -5,7 +5,7 @@ export type QuizQuestion = {
   answer: string
   options?: string[]
   acceptedAnswers?: string[]
-  proof?: { type: 'image' | 'link'; url: string; comment?: string }
+  proof?: { type: 'image' | 'link'; url: string; comment?: string } | { comment: string }
 }
 
 export type QuizProgress = { index: number; answers: string[] }
@@ -34,10 +34,16 @@ export function parseQuizQuestions(value: unknown): QuizQuestion[] | null {
     if (proof !== undefined) {
       if (!proof || typeof proof !== 'object' || Array.isArray(proof)) return null
       const { type, url, comment } = proof as Record<string, unknown>
-      if ((type !== 'image' && type !== 'link') || typeof url !== 'string' || !url.trim()) return null
       if (comment !== undefined && typeof comment !== 'string') return null
-      parsed.proof = { type, url: url.trim() }
-      if (typeof comment === 'string' && comment.trim()) parsed.proof.comment = comment.trim()
+      const trimmedComment = typeof comment === 'string' ? comment.trim() : ''
+      if (type === undefined && url === undefined) {
+        if (!trimmedComment) return null
+        parsed.proof = { comment: trimmedComment }
+      } else {
+        if ((type !== 'image' && type !== 'link') || typeof url !== 'string' || !url.trim()) return null
+        parsed.proof = { type, url: url.trim() }
+        if (trimmedComment) parsed.proof.comment = trimmedComment
+      }
     }
     questions.push(parsed)
   }

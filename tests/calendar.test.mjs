@@ -356,27 +356,59 @@ test('boat riddle configures a ship reward that is hidden along with the answer 
   assert.equal(parsed.image, '/images/ship.svg')
 })
 
-test('quiz parses and scores choice and typed questions', async () => {
+test('quiz parses and scores the configured quiz and typed answers', async () => {
   const sample = JSON.parse(await readFile(new URL('../public/advent-calendar.json', import.meta.url), 'utf8'))
-  const entry = advent.parseAdventContent(sample)[8]
+  const entry = advent.parseAdventContent(sample)[22]
   assert.equal(entry.type, 'quiz')
-  assert.ok(entry.questions, 'Day 8 must contain a valid quiz')
-  assert.equal(entry.questions.length, 5)
+  assert.ok(entry.questions, 'Day 22 must contain a valid quiz')
+  assert.ok(entry.questions.length > 0)
   for (const question of entry.questions) {
     assert.equal(quiz.isQuizAnswerCorrect(question, question.answer), true)
-    if (question.options) assert.ok(question.options.includes(question.answer))
+    if (question.options) {
+      assert.ok(question.options.includes(question.answer))
+      assert.equal(quiz.isQuizAnswerCorrect(question, question.options.find((option) => option !== question.answer)), false)
+    }
   }
-  assert.equal(quiz.isQuizAnswerCorrect(entry.questions[0], 'Luki food'), true)
-  assert.equal(quiz.isQuizAnswerCorrect(entry.questions[0], 'Cuki food'), false)
-  assert.equal(quiz.isQuizAnswerCorrect(entry.questions[3], '14'), true)
-  assert.equal(quiz.isQuizAnswerCorrect(entry.questions[3], '15'), true)
-  assert.equal(quiz.isQuizAnswerCorrect(entry.questions[3], '16'), false)
+  const typed = quiz.parseQuizQuestions([{ question: 'Q', answer: 'Luki food', acceptedAnswers: ['Cuki food'] }])
+  assert.equal(quiz.isQuizAnswerCorrect(typed[0], 'Luki food'), true)
+  assert.equal(quiz.isQuizAnswerCorrect(typed[0], 'Cuki food'), true)
+  assert.equal(quiz.isQuizAnswerCorrect(typed[0], 'Random answer'), false)
   assert.equal(quiz.parseQuizQuestions([]), null)
   assert.equal(quiz.parseQuizQuestions([{ question: 'Q', answer: 'A', options: ['B', 'C'] }]), null)
   assert.equal(quiz.parseQuizQuestions([{ question: 'Q', answer: 'A', options: ['A', 'A'] }]), null)
   assert.equal(quiz.parseQuizQuestions([{ question: 'Q', answer: 'A', proof: { type: 'video', url: 'https://example.com' } }]), null)
   assert.equal(quiz.parseQuizQuestions([{ question: 'Q', answer: 'A', proof: { type: 'link', url: 'https://example.com', comment: 42 } }]), null)
+  assert.deepEqual(quiz.parseQuizQuestions([{ question: 'Q', answer: 'A', proof: { comment: '  Extra context.  ' } }])[0].proof, {
+    comment: 'Extra context.',
+  })
+  assert.equal(quiz.parseQuizQuestions([{ question: 'Q', answer: 'A', proof: { comment: ' ' } }]), null)
   assert.equal(advent.parseAdventContent({ days: { 8: { type: 'quiz', questions: [] } } })[8].questions, null)
+})
+
+test('day 22 quiz renders correctly with comment-only proof', async () => {
+  const sample = JSON.parse(await readFile(new URL('../public/advent-calendar.json', import.meta.url), 'utf8'))
+  const entry = advent.parseAdventContent(sample)[22]
+  assert.equal(entry.type, 'quiz')
+  assert.ok(entry.questions, 'Day 22 must contain a valid quiz')
+
+  const records = new Map()
+  const storage = { getItem: (key) => records.get(key) ?? null, setItem: (key, value) => records.set(key, value) }
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: storage })
+  try {
+    const render = () => renderToString(createElement(AdventEntryView, { day: 22, entry }))
+    assert.ok(render().includes('Akej farby mám oči?'))
+    assert.equal(quiz.saveQuizProgress(22, entry.questions, {
+      index: 2,
+      answers: ['Sivozelené s jantárovým stredom', '43', 'FC Barcelona'],
+    }, storage), true)
+    const feedback = render()
+    assert.ok(feedback.includes('Aj keď som Arsenal fan'))
+    assert.ok(!feedback.includes('Odkaz na dôkaz nie je platný.'))
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
+    else delete globalThis.localStorage
+  }
 })
 
 test('quiz saves each slide, validates saved answers and isolates configurations', () => {
